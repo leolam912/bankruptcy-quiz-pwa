@@ -12,27 +12,9 @@ var crypto = require("crypto");
 
 var MAX_PLAYERS = 2000;
 
-function redisConfig() {
-  var url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
-  var token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || "";
-  if (!url || !token) return null;
-  return { url: url.replace(/\/+$/, ""), token: token };
-}
-
-async function redisPipeline(cfg, commands) {
-  var res = await fetch(cfg.url + "/pipeline", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + cfg.token, "Content-Type": "application/json" },
-    body: JSON.stringify(commands)
-  });
-  if (!res.ok) throw new Error("redis_http_" + res.status);
-  var out = await res.json();
-  if (!Array.isArray(out)) throw new Error("redis_bad_response");
-  return out.map(function (r) {
-    if (r && r.error) throw new Error("redis_error");
-    return r ? r.result : null;
-  });
-}
+var _redis = require("./_redis");
+var redisConfig = _redis.redisConfig;
+var redisPipeline = _redis.redisPipeline;
 
 /* Constant-time compare via fixed-length digests, so neither the
    password length nor a matching prefix leaks through timing. */
