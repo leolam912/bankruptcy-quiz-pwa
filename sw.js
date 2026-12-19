@@ -16,7 +16,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v4.5.2";
+var CACHE_VERSION = "bo-quiz-v4.5.3";
 var SHELL = [
   "./",
   "index.html",
