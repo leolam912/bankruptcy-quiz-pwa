@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>破產清盤Quiz · 管理員回報</title>
+<style>
+  :root{color-scheme:light dark;--bg:#eef6ea;--card:#fffdf4;--ink:#17301f;--soft:#4c6455;--line:#cfe0c8;--gold:#b8860b;--btn:#1d6b3a;--btn-ink:#fff;--bad:#b3261e}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d1f13;--card:#16281b;--ink:#e8f3e4;--soft:#a9c2ab;--line:#2c4a33;--gold:#e3b341;--btn:#2e8b52}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+  main{max-width:1180px;margin:0 auto}
+  h1{font-size:1.35rem;margin:4px 0 2px}
+  .sub{color:var(--soft);font-weight:700;margin:0 0 14px;font-size:.92rem}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  label{font-weight:800;display:block;margin-bottom:6px}
+  input[type="password"],input[type="search"],select{min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:8px 12px;min-width:0}
+  input[type="password"]{width:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row>*{flex:0 1 auto}
+  .grow{flex:1 1 200px}
+  button{min-height:44px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:900;padding:9px 18px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .msg{font-weight:800;margin:10px 0 0;min-height:1.2em}
+  .msg.bad{color:var(--bad)}
+  .summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .summary div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800}
+  .summary b{font-size:1.3rem;display:block}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;font-size:.92rem}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+  th{background:var(--bg);font-size:.82rem}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .nick{font-weight:900;white-space:normal;word-break:break-word}
+  .anon{color:var(--soft);font-weight:700}
+  .when{white-space:normal;min-width:118px}
+  .empty{padding:22px;text-align:center;font-weight:800;color:var(--soft)}
+  @media (max-width:860px){
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-bottom:3px solid var(--line);padding:8px 4px}
+    td{border-bottom:0;padding:4px 10px;display:flex;justify-content:space-between;gap:14px;white-space:normal}
+    td::before{content:attr(data-label);font-weight:800;color:var(--soft);flex:0 0 auto}
+    td.num{text-align:right}
+    .when{min-width:0}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>🛡️ 破產清盤Quiz · 管理員回報</h1>
+  <p class="sub">參加者暱稱、最後遊玩時間、進度、分數同掌握數量（時間以香港時間顯示）。</p>
+
+  <section class="card" id="loginCard">
+    <label for="pw">管理員密碼</label>
+    <div class="row">
+      <input class="grow" type="password" id="pw" autocomplete="current-password" placeholder="輸入 ADMIN_PASSWORD">
+      <button type="button" id="loginBtn">登入睇回報</button>
+    </div>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="summary" id="summary"></div>
+    <div class="card">
+      <div class="row">
+        <input class="grow" type="search" id="search" placeholder="🔍 搜尋暱稱／寵物" aria-label="搜尋暱稱或寵物">
+        <select id="sort" aria-label="排序">
+          <option value="lastDesc">最後遊玩：新 → 舊</option>
+          <option value="lastAsc">最後遊玩：舊 → 新</option>
+          <option value="masteredDesc">掌握數量：多 → 少</option>
+          <option value="scoreDesc">最佳分數：高 → 低</option>
+          <option value="attemptsDesc">答題數：多 → 少</option>
+        </select>
+        <button type="button" class="ghost" id="refreshBtn">↻ 重新整理</button>
+        <button type="button" class="ghost" id="csvBtn">⬇️ 匯出 CSV</button>
+        <button type="button" class="ghost" id="logoutBtn">登出</button>
+      </div>
+      <p class="msg" id="panelMsg" role="status"></p>
+    </div>
+    <div id="tableWrap"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+var PW_KEY = "boqAdminPw";
+var players = [];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function fmtTime(ts){
+  if(!ts) return "—";
+  try{
+    return new Date(ts).toLocaleString("zh-HK", {
+      timeZone:"Asia/Hong_Kong", year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", hour12:false
+    });
+  }catch(e){ return new Date(ts).toISOString(); }
+}
+function petText(p){
+  if(!p || !p.name) return "未揀寵物";
+  return p.name + (p.stageName ? " · " + p.stageName : "") +
+    (p.level ? " Lv." + p.level : "") + (p.stage ? "（第 " + p.stage + " 階段）" : "");
+}
+function masteredText(p){
+  var m = p.mastered || {};
+  return (m.total || 0) + " / " + (m.totalProvisions || 1023);
+}
+
+function visiblePlayers(){
+  var q = $("search").value.trim().toLowerCase();
+  var list = players.filter(function(p){
+    if(!q) return true;
+    return String(p.nickname || "").toLowerCase().indexOf(q) >= 0 ||
+           petText(p.pet).toLowerCase().indexOf(q) >= 0;
+  });
+  var mode = $("sort").value;
+  list.sort(function(a, b){
+    if(mode === "lastAsc") return (a.lastSeen || 0) - (b.lastSeen || 0);
+    if(mode === "masteredDesc") return ((b.mastered || {}).total || 0) - ((a.mastered || {}).total || 0);
+    if(mode === "scoreDesc") return (b.bestScore || 0) - (a.bestScore || 0);
+    if(mode === "attemptsDesc") return (b.attempts || 0) - (a.attempts || 0);
+    return (b.lastSeen || 0) - (a.lastSeen || 0);
+  });
+  return list;
+}
+
+function render(){
+  var now = Date.now();
+  var active24 = players.filter(function(p){ return now - (p.lastSeen || 0) < 24 * 3600 * 1000; }).length;
+  var active7 = players.filter(function(p){ return now - (p.lastSeen || 0) < 7 * 24 * 3600 * 1000; }).length;
+  $("summary").innerHTML =
+    "<div><b>" + players.length + "</b>參加者（裝置）</div>" +
+    "<div><b>" + active24 + "</b>過去 24 小時玩過</div>" +
+    "<div><b>" + active7 + "</b>過去 7 日玩過</div>";
+
+  var list = visiblePlayers();
+  if(!list.length){
+    $("tableWrap").innerHTML = '<div class="card empty">' +
+      (players.length ? "搜尋唔到符合嘅參加者。" : "暫時未有回報。參加者開 app 填暱稱（或跳過）之後，呢度就會出現。") +
+      "</div>";
+    return;
+  }
+  var html = "<table><thead><tr>" +
+    "<th>暱稱</th><th>最後遊玩</th><th>首次</th><th class='num'>開啟</th>" +
+    "<th class='num'>答題</th><th class='num'>答啱</th><th class='num'>準確率</th>" +
+    "<th class='num'>最佳分數</th><th class='num'>掌握（總）</th>" +
+    "<th class='num'>👤個人</th><th class='num'>🏢公司</th><th class='num'>錯題</th>" +
+    "<th>寵物</th><th class='num'>金幣</th><th>版本</th><th>裝置</th>" +
+    "</tr></thead><tbody>";
+  list.forEach(function(p){
+    var m = p.mastered || {};
+    html += "<tr>" +
+      "<td data-label='暱稱' class='nick'>" + (p.nickname ? esc(p.nickname) : "<span class='anon'>（匿名）</span>") + "</td>" +
+      "<td data-label='最後遊玩' class='when'>" + esc(fmtTime(p.lastSeen)) + "</td>" +
+      "<td data-label='首次' class='when'>" + esc(fmtTime(p.firstSeen)) + "</td>" +
+      "<td data-label='開啟次數' class='num'>" + (p.opens || 0) + "</td>" +
+      "<td data-label='答題' class='num'>" + (p.attempts || 0) + "</td>" +
+      "<td data-label='答啱' class='num'>" + (p.correct || 0) + "</td>" +
+      "<td data-label='準確率' class='num'>" + (p.accuracy == null ? "—" : p.accuracy + "%") + "</td>" +
+      "<td data-label='最佳分數' class='num'>" + (p.bestScore || 0) + "</td>" +
+      "<td data-label='掌握（總）' class='num'>" + esc(masteredText(p)) + "</td>" +
+      "<td data-label='👤個人破產' class='num'>" + (m.bk || 0) + " / " + (m.bkTotal || 482) + "</td>" +
+      "<td data-label='🏢公司清盤' class='num'>" + (m.co || 0) + " / " + (m.coTotal || 541) + "</td>" +
+      "<td data-label='錯題' class='num'>" + (p.wrong || 0) + "</td>" +
+      "<td data-label='寵物'>" + esc(petText(p.pet)) + "</td>" +
+      "<td data-label='金幣' class='num'>🪙 " + (p.coins || 0) + "</td>" +
+      "<td data-label='版本'>" + esc(p.appVersion || "—") + "</td>" +
+      "<td data-label='裝置'>" + (p.standalone ? "📱 主畫面" : "🌐 瀏覽器") + "</td>" +
+      "</tr>";
+  });
+  $("tableWrap").innerHTML = html + "</tbody></table>";
+}
+
+function load(pw){
+  $("loginMsg").textContent = "載入緊…";
+  $("loginMsg").className = "msg";
+  return fetch("api/admin", { headers: { "x-admin-password": pw }, cache: "no-store" })
+    .then(function(res){
+      if(res.status === 401) throw new Error("密碼唔啱，請再試。");
+      if(res.status === 503) throw new Error("後台未設定好：請喺 Vercel 加 Upstash Redis 儲存同 ADMIN_PASSWORD 環境變數，再重新部署。");
+      if(!res.ok) throw new Error("載入失敗（HTTP " + res.status + "），請稍後再試。");
+      return res.json();
+    })
+    .then(function(data){
+      players = Array.isArray(data.players) ? data.players : [];
+      try{ sessionStorage.setItem(PW_KEY, pw); }catch(e){}
+      $("loginCard").hidden = true;
+      $("panel").hidden = false;
+      $("loginMsg").textContent = "";
+      $("panelMsg").textContent = "更新時間：" + fmtTime(data.generatedAt || Date.now());
+      render();
+    })
+    .catch(function(err){
+      $("loginMsg").textContent = err.message || "載入失敗，請檢查網絡再試。";
+      $("loginMsg").className = "msg bad";
+      try{ sessionStorage.removeItem(PW_KEY); }catch(e){}
+    });
+}
+
+function exportCsv(){
+  var head = ["暱稱","最後遊玩","首次","開啟次數","答題","答啱","準確率%","最佳分數",
+    "掌握總數","掌握總條數","個人破產掌握","個人破產總條數","公司清盤掌握","公司清盤總條數",
+    "錯題","寵物","寵物等級","進化階段","金幣","App版本","裝置","deviceId"];
+  function cell(v){
+    var s = String(v == null ? "" : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  var lines = [head.map(cell).join(",")];
+  visiblePlayers().forEach(function(p){
+    var m = p.mastered || {}, pet = p.pet || {};
+    lines.push([
+      p.nickname || "（匿名）", fmtTime(p.lastSeen), fmtTime(p.firstSeen), p.opens || 0,
+      p.attempts || 0, p.correct || 0, p.accuracy == null ? "" : p.accuracy,
+      p.bestScore || 0, m.total || 0, m.totalProvisions || 1023,
+      m.bk || 0, m.bkTotal || 482, m.co || 0, m.coTotal || 541,
+      p.wrong || 0, petText(pet), pet.level || 0, pet.stage || 0,
+      p.coins || 0, p.appVersion || "", p.standalone ? "主畫面" : "瀏覽器",
+      p.deviceId || ""
+    ].map(cell).join(","));
+  });
+  var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "quiz-admin-report.csv";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+$("loginBtn").addEventListener("click", function(){ load($("pw").value); });
+$("pw").addEventListener("keydown", function(e){ if(e.key === "Enter") load($("pw").value); });
+$("refreshBtn").addEventListener("click", function(){
+  var pw = "";
+  try{ pw = sessionStorage.getItem(PW_KEY) || ""; }catch(e){}
+  if(pw) load(pw);
+});
+$("csvBtn").addEventListener("click", exportCsv);
+$("logoutBtn").addEventListener("click", function(){
+  try{ sessionStorage.removeItem(PW_KEY); }catch(e){}
+  players = [];
+  $("panel").hidden = true;
+  $("loginCard").hidden = false;
+  $("pw").value = "";
+});
+$("search").addEventListener("input", render);
+$("sort").addEventListener("change", render);
+
+try{
+  var saved = sessionStorage.getItem(PW_KEY);
+  if(saved) load(saved);
+}catch(e){}
+</script>
+</body>
+</html>

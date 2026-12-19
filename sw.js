@@ -1,4 +1,4 @@
-/* 破產清盤Quiz service worker (v4.4.1)
+/* 破產清盤Quiz service worker (v4.5.0)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
@@ -16,7 +16,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v4.4.1";
+var CACHE_VERSION = "bo-quiz-v4.5.0";
 var SHELL = [
   "./",
   "index.html",
@@ -70,6 +70,10 @@ self.addEventListener("fetch", function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+
+  /* Admin reporting is never cached: /api/* and the admin page
+     always go to the network so the admin sees fresh data. */
+  if (url.pathname.indexOf("/api/") >= 0 || /\/admin\.html$/.test(url.pathname)) return;
 
   if (isImage(url)) {
     /* Cache-first for artwork; refresh in the background so a
