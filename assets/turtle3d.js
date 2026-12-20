@@ -43,16 +43,16 @@ function angleLerp(a,b,t){
 var texCache = {};
 function makeCanvas(w,h){ var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
 
-/* Colours follow the approved effect preview: pale-green skin, teal-green
-   patterned shell, cream plastron; stage 4 turns dusky purple-grey with
-   coral, stage 5 deep blue-grey with glowing cyan runes. */
+/* Colours follow the approved effect preview (v4.6.0): mint skin,
+   teal patterned shell, cream belly; stage 4 turns deep sea-blue with
+   coral, stage 5 royal blue with gold trim and glowing cyan runes. */
 var STAGE_LOOK = [
   null,
-  { skin:0xf6e3c2, skinD:0xe8cf9f, belly:0xfdf0dd, shell:"#f6e3c2", scute:"#eed9ae", line:"#d9bd85", rim:0xe8cf9f, rimD:0xd9bd85 },
-  { skin:0xa4dc8b, skinD:0x6db36a, belly:0xf6e3b4, shell:"#4fae7d", scute:"#35855f", line:"#1e5c3e", rim:0x2e7d55, rimD:0x226544 },
-  { skin:0xa8de8d, skinD:0x6db36a, belly:0xf8e7b8, shell:"#43a878", scute:"#2e8560", line:"#1a5c40", rim:0xe0aa3e, rimD:0xb9822a },
-  { skin:0x9ad68c, skinD:0x5da866, belly:0xf3dfae, shell:"#7d79a3", scute:"#5f5b85", line:"#403d5c", rim:0x5d5a7d, rimD:0x484563, glow:true },
-  { skin:0x7fc9a8, skinD:0x4a9683, belly:0xeed9a8, shell:"#46688f", scute:"#33506e", line:"#1d3249", rim:0x3a5878, rimD:0x2b435c, glow:true, runes:true }
+  { skin:0xa8e6c0, skinD:0x6fc48e, belly:0xfdf0d2, muzzle:0xd8f4dc, shell:"#f6e3c2", scute:"#eed9ae", line:"#d9bd85", rim:0xe8cf9f, rimD:0xd9bd85 },
+  { skin:0x9fe3b8, skinD:0x5cb887, belly:0xfdf0d2, muzzle:0xd2f2da, shell:"#35b598", scute:"#1f8a6e", line:"#14604c", rim:0x1f8a6e, rimD:0x14604c },
+  { skin:0xa5e6b4, skinD:0x5cb887, belly:0xfdf0d2, muzzle:0xd8f4dc, shell:"#2fae8f", scute:"#1c8266", line:"#125c46", rim:0xe0aa3e, rimD:0xb9822a },
+  { skin:0x7fd4b8, skinD:0x3f9e8a, belly:0xf6e7c2, muzzle:0xc2ecdc, shell:"#1f6f8f", scute:"#175a78", line:"#0f3f57", rim:0xe0aa3e, rimD:0x1d4e6e },
+  { skin:0x6fd4b0, skinD:0x2f9e86, belly:0xf2e3ba, muzzle:0xb8ecd4, shell:"#1d4e9e", scute:"#173f82", line:"#c9a13e", rim:0xe0aa3e, rimD:0x173f82, glow:true, runes:true }
 ];
 
 function shellTextures(stage){
@@ -75,7 +75,7 @@ function shellTextures(stage){
       g.closePath();
       g.fillStyle = (r + q) % 2 ? look.scute : look.shell;
       g.fill();
-      g.lineWidth = 9; g.strokeStyle = look.line; g.stroke();
+      g.lineWidth = 6; g.strokeStyle = look.line; g.stroke();
       g.beginPath();
       g.ellipse(cx - w*0.13, cy - h*0.16, w*0.17, h*0.11, -0.5, 0, Math.PI*2);
       g.fillStyle = "rgba(255,255,255,.20)"; g.fill();
@@ -132,10 +132,10 @@ function eggTexture(){
   var grad = g.createLinearGradient(0,0,0,512);
   grad.addColorStop(0,"#fff6e6"); grad.addColorStop(1,"#f3dfba");
   g.fillStyle = grad; g.fillRect(0,0,512,512);
-  var spots = [[80,120,26,"rgba(94,200,180,.5)"],[420,90,20,"rgba(255,170,190,.55)"],
-    [150,330,30,"rgba(94,200,180,.4)"],[380,300,24,"rgba(255,200,120,.55)"],
-    [260,180,17,"rgba(94,200,180,.45)"],[60,440,20,"rgba(255,170,190,.45)"],
-    [460,450,28,"rgba(94,200,180,.4)"],[300,460,18,"rgba(255,200,120,.5)"]];
+  var spots = [[80,120,30,"rgba(64,190,170,.75)"],[420,90,24,"rgba(255,140,175,.8)"],
+    [150,330,34,"rgba(64,190,170,.65)"],[380,300,28,"rgba(255,180,90,.8)"],
+    [260,180,20,"rgba(64,190,170,.7)"],[60,440,24,"rgba(255,140,175,.7)"],
+    [460,450,32,"rgba(64,190,170,.65)"],[300,460,22,"rgba(255,180,90,.75)"]];
   spots.forEach(function(s){
     g.beginPath(); g.ellipse(s[0], s[1], s[2], s[2]*0.78, 0.4, 0, Math.PI*2);
     g.fillStyle = s[3]; g.fill();
@@ -327,7 +327,10 @@ function buildFace(parent, opt){
   /* big glossy brown eyes, pink blush, lashes — as in the effect preview */
   var eyeMat = mat(opt.eyeColor || 0x3a2113, 0.12, 0);
   var hiMat = new THREE.MeshBasicMaterial({ color:0xffffff });
-  var cheekMat = mat(0xff9db0, 0.75, 0);
+  var cheekMat = opt.toy
+    ? new THREE.MeshStandardMaterial({ color:0xffa8bc, roughness:0.7, metalness:0,
+        transparent:true, opacity:0.88 })
+    : mat(0xff9db0, 0.75, 0);
   var eyes = [];
   [-1,1].forEach(function(s){
     if(opt.closed){
@@ -340,9 +343,18 @@ function buildFace(parent, opt){
       eyes.push(arc);
     } else {
       var eye = ball(parent, opt.eyeR, eyeMat, s*opt.eyeX, opt.eyeY, opt.eyeZ, 0.92, 1.12, 0.7);
-      ball(eye, opt.eyeR*0.38, hiMat, -opt.eyeR*0.32, opt.eyeR*0.42, opt.eyeR*0.78).castShadow = false;
-      ball(eye, opt.eyeR*0.19, hiMat, opt.eyeR*0.38, -opt.eyeR*0.36, opt.eyeR*0.82).castShadow = false;
-      ball(eye, opt.eyeR*0.34, mat(0x8a5a2a, 0.25, 0), 0, -opt.eyeR*0.5, opt.eyeR*0.72, 1, 0.7, 0.5).castShadow = false;
+      if(opt.toy){
+        /* coloured iris glow at the bottom of the eye + twin sparkle */
+        ball(eye, opt.eyeR*0.62, mat(opt.iris || 0x8a5a2a, 0.2, 0,
+          { emissive:opt.iris || 0x8a5a2a, emissiveIntensity:0.45 }),
+          0, -opt.eyeR*0.42, opt.eyeR*0.52, 1, 0.78, 0.55).castShadow = false;
+        ball(eye, opt.eyeR*0.42, hiMat, -opt.eyeR*0.34, opt.eyeR*0.46, opt.eyeR*0.8).castShadow = false;
+        ball(eye, opt.eyeR*0.2, hiMat, opt.eyeR*0.4, -opt.eyeR*0.3, opt.eyeR*0.86).castShadow = false;
+      } else {
+        ball(eye, opt.eyeR*0.38, hiMat, -opt.eyeR*0.32, opt.eyeR*0.42, opt.eyeR*0.78).castShadow = false;
+        ball(eye, opt.eyeR*0.19, hiMat, opt.eyeR*0.38, -opt.eyeR*0.36, opt.eyeR*0.82).castShadow = false;
+        ball(eye, opt.eyeR*0.34, mat(0x8a5a2a, 0.25, 0), 0, -opt.eyeR*0.5, opt.eyeR*0.72, 1, 0.7, 0.5).castShadow = false;
+      }
       eye.userData.baseY = 1.12;
       eyes.push(eye);
       if(opt.lashes){
@@ -354,7 +366,8 @@ function buildFace(parent, opt){
         }
       }
     }
-    var cheek = ball(parent, opt.eyeR*1.45, cheekMat, s*opt.cheekX, opt.cheekY, opt.cheekZ, 1, 0.62, 0.38);
+    var cheek = ball(parent, opt.eyeR*(opt.toy ? 1.32 : 1.45), cheekMat,
+      s*opt.cheekX, opt.cheekY, opt.cheekZ, 1, 0.62, 0.38);
     cheek.castShadow = false;
   });
   var mouth;
@@ -409,328 +422,424 @@ function shellPendant(parent, x, y, z, s, color){
   return p;
 }
 
-/* ---------- the turtle (one model, five stages) ---------- */
+/* ---------- toy-like material shortcut (smooth vinyl figure) ---------- */
+function toy(color, rough, metal, extra){
+  return mat(color, rough == null ? 0.36 : rough, metal || 0, extra);
+}
+function starfishMesh(parent, x, y, z, color, rot, s){
+  var star = new THREE.Shape();
+  for(var i = 0; i < 10; i++){
+    var a = i/10 * Math.PI*2 - Math.PI/2, rr = i % 2 ? 0.13 : 0.3;
+    var px = Math.cos(a)*rr, py = Math.sin(a)*rr;
+    if(i === 0) star.moveTo(px, py); else star.lineTo(px, py);
+  }
+  star.closePath();
+  var sf = add(parent, new THREE.ExtrudeGeometry(star,
+    { depth:0.09, bevelEnabled:true, bevelSize:0.04, bevelThickness:0.04 }),
+    toy(color, 0.5, 0), x, y, z);
+  sf.rotation.set(-Math.PI/2 + 0.3, 0, rot || 0);
+  sf.scale.setScalar(s || 1);
+  ball(sf, 0.045, toy(0xffe0b8, 0.5, 0), 0, 0, 0.14).castShadow = false;
+  [[0.14,0.05],[-0.13,0.08],[0.02,-0.16]].forEach(function(p){
+    ball(sf, 0.03, toy(0xfff3dd, 0.5, 0), p[0], p[1], 0.13).castShadow = false;
+  });
+  return sf;
+}
+
+/* ---------- 🌊 海洋小海龜 (water, v4.6.0 redesign) ----------
+   Upright chibi toy turtle, following the approved effect preview:
+   huge glossy eyes, pink blush, mint skin, cream belly and a rounded
+   patterned shell worn like a backpack. Five stages read as five
+   different characters: hatching egg waving from the shell, standing
+   baby waving, sitting treasure turtle with pearls + coins, tall
+   deep-sea guardian with coral + cape + anchor, and a dragon turtle
+   with gold horns, white mane, whiskers and a glowing rune shell. */
 function buildTurtle(stage){
   var look = STAGE_LOOK[stage];
-  var root = new THREE.Group();
-  var body = new THREE.Group();
-  root.add(body);
   var refs = newRefs("turtle", stage);
-  refs.root = root; refs.body = body;
-  refs.mouth = stage === 1 ? { x:0, y:0.17, z:1.0 } : { x:0, y:0.72, z:1.15 };
-
-  if(stage === 1){
-    /* 龜蛋: cracked egg with the baby turtle peeking out of the opening,
-       little arms gripping the shell edge, feet + starfish at the base */
-    var pts = [];
-    [[0.01,-0.98],[0.5,-0.92],[0.78,-0.62],[0.9,-0.15],[0.85,0.34],[0.64,0.74],[0.34,0.99],[0.01,1.09]]
-      .forEach(function(p){ pts.push(new THREE.Vector2(p[0], p[1])); });
-    var eggMat = new THREE.MeshStandardMaterial({ map:eggTexture(), roughness:0.42, metalness:0 });
-    var egg = add(body, new THREE.LatheGeometry(pts, 44), eggMat, 0, 0.02, 0, 0.94, 0.94, 0.94);
-    refs.egg = egg;
-    /* dark cracked opening on the front, jagged rim of shell shards */
-    var hole = ball(body, 0.43, mat(0x977950, 0.85, 0), 0, 0.17, 0.6, 0.9, 1.0, 0.52);
-    hole.castShadow = false;
-    var shardMat = mat(0xfdf3dd, 0.5, 0, { emissive:0x8a7a5a, emissiveIntensity:0.25 });
-    for(var si = 0; si < 9; si++){
-      var sa = si/9 * Math.PI*2;
-      var shard = cone(body, 0.085, 0.2, shardMat,
-        Math.cos(sa)*0.44, 0.19 + Math.sin(sa)*0.5, 0.74 - Math.abs(Math.cos(sa))*0.14);
-      shard.rotation.z = sa - Math.PI/2;
-      shard.rotation.x = -0.5;
-      shard.scale.z = 0.45;
-      shard.castShadow = false;
-    }
-    /* baby head peeking out, happy closed eyes */
-    var babySkin = mat(0xc4d98a, 0.55, 0);
-    var baby = ball(body, 0.39, babySkin, 0, 0.17, 0.67, 1, 0.94, 0.9);
-    baby.castShadow = false;
-    [[-0.14,0.46,0.82,0.055],[0.15,0.48,0.8,0.045],[0.02,0.52,0.74,0.04]].forEach(function(sp){
-      ball(body, sp[3], mat(0x9db56a, 0.6, 0), sp[0], sp[1], sp[2], 1, 0.5, 1).castShadow = false;
-    });
-    var face = buildFace(body, { eyeR:0.085, eyeX:0.16, eyeY:0.22, eyeZ:0.97, closed:true,
-      cheekX:0.28, cheekY:0.06, cheekZ:0.9, mouthR:0.06, mouthY:0.12, mouthZ:1.0 });
-    refs.eyes = face.eyes;
-    var flipMat = mat(0xa8b56a, 0.6, 0);
-    [-1,1].forEach(function(s){
-      /* tiny arm gripping the shell edge */
-      var arm = ball(body, 0.16, babySkin, s*0.44, -0.06, 0.72, 0.75, 1.15, 0.7);
-      arm.rotation.z = s*0.5;
-      limb(refs, arm, s, true, { baseZ:s*0.5, ampZ:s*0.22, ampX:0 });
-      /* foot at the base front, spotted */
-      var foot = ball(body, 0.3, flipMat, s*0.5, -0.9, 0.5, 1.05, 0.42, 1.25);
-      foot.rotation.y = s*0.35;
-      ball(foot, 0.07, mat(0x7d8c46, 0.6, 0), 0.18, 0.42, 0.22).castShadow = false;
-      ball(foot, 0.055, mat(0x7d8c46, 0.6, 0), -0.2, 0.44, -0.08).castShadow = false;
-      /* side flipper poking out of the shell */
-      var side = ball(body, 0.3, flipMat, s*0.84, -0.42, 0.06, 0.42, 1.05, 0.8);
-      side.rotation.z = s*0.35;
-    });
-    /* fallen shell cap fragment + pebbles */
-    var capFrag = ball(body, 0.34, shardMat, -0.78, -0.92, 0.72, 1, 0.42, 1);
-    capFrag.rotation.z = 0.4;
-    [[0.68,-0.98,0.86,0.09],[-0.35,-1.0,0.92,0.07],[0.15,-1.0,0.98,0.06]].forEach(function(pb){
-      ball(body, pb[3], mat(0xcbb59a, 0.8, 0), pb[0], pb[1], pb[2], 1, 0.6, 1).castShadow = false;
-    });
-    /* starfish, one each side (green + orange, as in the preview) */
-    [[1.04,0.62,0xff9d5c,0.5],[-1.06,0.58,0x8fd66a,-0.4]].forEach(function(cfg){
-      var star = new THREE.Shape();
-      for(var i = 0; i < 10; i++){
-        var a = i/10 * Math.PI*2 - Math.PI/2, rr = i % 2 ? 0.13 : 0.3;
-        var px = Math.cos(a)*rr, py = Math.sin(a)*rr;
-        if(i === 0) star.moveTo(px, py); else star.lineTo(px, py);
-      }
-      star.closePath();
-      var sf = add(body, new THREE.ExtrudeGeometry(star, { depth:0.09, bevelEnabled:true, bevelSize:0.035, bevelThickness:0.035 }),
-        mat(cfg[2], 0.6, 0), cfg[0], -0.94, cfg[1]);
-      sf.rotation.set(-Math.PI/2 + 0.25, 0, cfg[3]);
-      ball(sf, 0.045, mat(0xffe0b8, 0.6, 0), 0, 0, 0.13).castShadow = false;
-    });
-    /* seaweed */
-    [-0.95,-0.8].forEach(function(x,i){
-      var weed = cone(body, 0.11, 0.85 - i*0.2, mat(0x3fae6a, 0.65, 0), x, -0.62 + i*0.1, -0.25 - i*0.12);
-      weed.rotation.z = 0.22 - i*0.3;
-      weed.scale.z = 0.45;
-    });
-    body.rotation.y = -0.12; /* keep the baby face centred in thumbnails */
-    return refs;
-  }
-  var skin = mat(look.skin, 0.52, 0);
-  var skinD = mat(look.skinD, 0.58, 0);
-  var belly = mat(look.belly, 0.6, 0);
-
-  /* shell dome + rim + underbody */
+  var body = refs.body;
+  refs.retractScale = 0.5;
+  refs.mouth = stage === 1 ? { x:0, y:0.3, z:0.72 } : { x:0, y:0.36, z:0.74 };
+  var skin = toy(look.skin, 0.38), skinD = toy(look.skinD, 0.42);
+  var bellyM = toy(look.belly, 0.46), muzzleM = toy(look.muzzle, 0.44);
   var shellTex = shellTextures(stage);
   var shellMat = new THREE.MeshStandardMaterial({
-    map:shellTex.map, roughness:0.38, metalness:0.06,
-    emissive:0xffffff, emissiveIntensity:shellTex.emissiveMap ? 0.55 : 0,
+    map:shellTex.map, roughness:0.3, metalness:0.05,
+    emissive:0xffffff, emissiveIntensity:shellTex.emissiveMap ? 0.6 : 0,
     emissiveMap:shellTex.emissiveMap || null
   });
-  ball(body, 1, shellMat, 0, 0.3, -0.2, 1.02, 0.74, 1.22);
-  var rim = torus(body, 1.0, 0.09, mat(look.rim, stage === 3 ? 0.3 : 0.5, stage === 3 ? 0.4 : 0.05),
-    0, 0.04, -0.2);
-  rim.rotation.x = Math.PI/2;
-  rim.scale.set(1.02, 1.2, 0.62);
-  /* segmented shell rim (marginal scutes), alternating shades;
-     stage 5 grows spikes along the rim instead */
-  var rimMats = [mat(look.rim, stage === 3 ? 0.3 : 0.48, stage === 3 ? 0.4 : 0.05),
-                 mat(look.rimD, stage === 3 ? 0.34 : 0.52, stage === 3 ? 0.38 : 0.05)];
-  var rimSegs = 18;
-  for(var ri = 0; ri < rimSegs; ri++){
-    var ra = ri/rimSegs * Math.PI*2;
-    var rx = Math.cos(ra)*1.03, rz = -0.2 + Math.sin(ra)*1.22;
-    if(stage === 5 && Math.sin(ra) < 0.55){
-      var rspike = cone(body, 0.1, 0.3, mat(0x8fd8c8, 0.42, 0.08), rx, 0.16, rz);
-      rspike.rotation.set(Math.sin(ra)*0.55, 0, -Math.cos(ra)*0.55);
-      rspike.scale.x = 0.62;
+  var rimM = toy(look.rim, stage >= 3 ? 0.28 : 0.38, stage >= 3 ? 0.38 : 0.05);
+  var rimDM = toy(look.rimD, 0.4, 0.05);
+  var goldM = toy(0xf5b921, 0.28, 0.45);
+
+  function makeHead(x, y, z, r, opt){
+    opt = opt || {};
+    var head = new THREE.Group();
+    head.position.set(x, y, z);
+    body.add(head);
+    refs.head = head;
+    refs.headBase = { y:y, z:z };
+    ball(head, r, skin, 0, 0, 0, 1.04, 0.97, 0.96);
+    /* patterned shell-pattern crown, as in the preview */
+    var cap = add(head, new THREE.SphereGeometry(r*1.015, 36, 18, 0, Math.PI*2, 0, 0.98),
+      shellMat, 0, r*0.03, -r*0.04, 1.04, 0.97, 0.96);
+    cap.rotation.x = -0.32;
+    cap.castShadow = false;
+    ball(head, r*0.6, muzzleM, 0, -r*0.4, r*0.6, 1.08, 0.74, 0.82).castShadow = false;
+    var face = buildFace(head, { toy:true, eyeR:r*0.275, eyeX:r*0.47, eyeY:r*0.1,
+      eyeZ:r*0.84, cheekX:r*0.7, cheekY:-r*0.36, cheekZ:r*0.68,
+      mouthR:r*0.21, mouthY:-r*0.56, mouthZ:r*1.0,
+      lashes:!!opt.lashes, open:!!opt.open, iris:opt.iris,
+      eyeColor:opt.eyeColor || 0x2c1c10 });
+    refs.eyes = face.eyes;
+    [-1,1].forEach(function(s){
+      ball(head, r*0.035, toy(0x4a6d52, 0.6, 0), s*r*0.13, -r*0.3, r*1.06).castShadow = false;
+    });
+    return head;
+  }
+  function shellBack(cx, cy, cz, s){
+    var g = new THREE.Group();
+    g.position.set(cx, cy, cz);
+    g.rotation.x = 0.1;
+    body.add(g);
+    ball(g, 0.84*s, shellMat, 0, 0, -0.12*s, 1.18, 1.12, 0.62);
+    var rim = torus(g, 0.86*s, 0.09*s, rimM, 0, 0, 0.06*s);
+    rim.scale.set(1.02, 1.12, 1);
+    /* marginal scutes around the rim */
+    for(var i = 0; i < 16; i++){
+      var a = i/16 * Math.PI*2;
+      var seg = ball(g, 0.11*s, i % 2 ? rimDM : rimM,
+        Math.cos(a)*0.88*s, Math.sin(a)*0.96*s, 0.08*s, 1, 1, 0.55);
+      seg.rotation.z = a;
+      seg.castShadow = false;
+    }
+    return g;
+  }
+  function arm(side, x, y, z, baseZ, ampZ, len, claw){
+    var pivot = new THREE.Group();
+    pivot.position.set(x, y, z);
+    body.add(pivot);
+    var flip = ball(pivot, 0.3, skin, side*0.1, -0.26*(len || 1), 0.02,
+      0.58, 1.05*(len || 1), 0.44);
+    flip.rotation.z = side*0.18;
+    [[0.02,-0.12,0.09],[0.1,-0.34,0.075],[-0.06,-0.42,0.06]].forEach(function(sp){
+      var spot = ball(pivot, sp[2]*0.8, skinD, side*(0.1 + sp[0]), sp[1]*(len || 1), 0.14,
+        1, 1, 0.4);
+      spot.castShadow = false;
+    });
+    if(claw) [-0.07,0,0.07].forEach(function(tx){
+      var c = cone(pivot, 0.032, 0.13, toy(0xfff6e0, 0.4, 0),
+        side*0.16 + tx, -0.56*(len || 1), 0.08);
+      c.rotation.x = Math.PI - 0.3;
+      c.castShadow = false;
+    });
+    limb(refs, pivot, side, true,
+      { baseZ:baseZ, ampZ:ampZ, ampX:0.22, retract:0.35 });
+    return pivot;
+  }
+  function leg(side, x, y, z, sitting, claw){
+    var pivot = new THREE.Group();
+    pivot.position.set(x, y, z);
+    body.add(pivot);
+    if(sitting){
+      var thigh = ball(pivot, 0.3, skin, side*0.16, -0.1, 0.18, 0.8, 0.72, 1.15);
+      thigh.rotation.y = side*0.5;
+      var footS = ball(pivot, 0.24, skin, side*0.3, -0.2, 0.48, 0.95, 0.5, 1.25);
+      footS.rotation.y = side*0.45;
+      ball(pivot, 0.16, bellyM, side*0.3, -0.13, 0.52, 0.8, 0.32, 1.05).castShadow = false;
+      [-0.09,0,0.09].forEach(function(tx){
+        ball(pivot, 0.05, toy(0xfff6e0, 0.45, 0),
+          side*0.3 + tx, -0.24, 0.74).castShadow = false;
+      });
     } else {
-      var seg = ball(body, 0.155, rimMats[ri % 2], rx*0.985, 0.03, -0.2 + (rz + 0.2)*0.985, 1, 0.5, 1);
-      seg.rotation.y = -ra;
-      seg.scale.set(1.3, 0.5, 0.72);
+      ball(pivot, 0.27, skin, side*0.05, -0.14, 0, 0.82, 1.05, 0.9);
+      var foot = ball(pivot, 0.25, skin, side*0.06, -0.36, 0.14, 0.95, 0.48, 1.35);
+      foot.castShadow = false;
+      [-0.1,0,0.1].forEach(function(tx){
+        if(claw){
+          var c = cone(pivot, 0.04, 0.16, toy(0xfff6e0, 0.4, 0),
+            side*0.06 + tx, -0.4, 0.44);
+          c.rotation.x = Math.PI/2 - 0.2;
+          c.castShadow = false;
+        } else {
+          ball(pivot, 0.052, toy(0xfff6e0, 0.45, 0),
+            side*0.06 + tx, -0.42, 0.42).castShadow = false;
+        }
+      });
+    }
+    limb(refs, pivot, side, false,
+      { baseZ:side*(sitting ? 0.34 : 0.1), ampZ:side*0.14, ampX:sitting ? 0.1 : 0.4,
+        phase:(side > 0 ? 0 : Math.PI) + 0.4, retract:0.3 });
+    return pivot;
+  }
+  function bellyGrooves(cy, cz, r){
+    [-0.16,0.02,0.2].forEach(function(dy){
+      var groove = torus(body, r*(1 - Math.abs(dy)*0.7), 0.016, toy(0xe3c184, 0.55, 0),
+        0, cy + dy, cz);
+      groove.rotation.x = Math.PI/2 - 0.5;
+      groove.scale.set(1, 1.25, 1);
+      groove.castShadow = false;
+    });
+  }
+  function coinPile(x, z, n, s){
+    for(var i = 0; i < n; i++){
+      var pc = goldCoin(body, x + (i % 3 - 1)*0.17*s, -0.94 + Math.floor(i/3)*0.07,
+        z + ((i*7) % 3 - 1)*0.1*s, 0.12*(i % 2), 0.3*i);
+      pc.scale.setScalar(0.8);
     }
   }
-  ball(body, 1, skinD, 0, -0.3, -0.16, 0.88, 0.52, 1.08);
-  /* cream plastron with segmented grooves, visible from the front */
-  ball(body, 1, belly, 0, -0.33, 0.24, 0.66, 0.48, 0.8);
-  [0.04,-0.24,-0.5].forEach(function(y){
-    var groove = torus(body, 0.6, 0.018, mat(0xd9b978, 0.6, 0), 0, y, 0.3);
-    groove.rotation.x = Math.PI/2 - 0.42;
-    groove.scale.set(1.0, 1.28, 1);
-    groove.castShadow = false;
-  });
 
-  /* neck + head (pivot at neck base so it can bob / retract) */
-  var neck = cyl(body, 0.23, 0.3, 0.55, skin, 0, 0.4, 0.74);
-  neck.rotation.x = 1.05;
-  var head = new THREE.Group();
-  head.position.set(0, 0.56, 0.8);
-  body.add(head);
-  refs.head = head;
-  refs.headBase = { y:0.56, z:0.8 };
-  /* big cute head, as in the preview */
-  ball(head, 0.5, skin, 0, 0.3, 0.3, 1, 0.95, 0.97);
-  ball(head, 0.3, mat(0xc2ecb0, 0.55, 0), 0, 0.14, 0.66, 1.06, 0.74, 0.82);
-  var face2 = buildFace(head, { eyeR:0.118, eyeX:0.225, eyeY:0.42, eyeZ:0.71,
-    cheekX:0.4, cheekY:0.17, cheekZ:0.6, mouthR:0.09, mouthY:0.13, mouthZ:0.9,
-    lashes:stage <= 4, open:stage === 3,
-    eyeColor:stage === 5 ? 0x14486b : 0x3a2113 });
-  refs.eyes = face2.eyes;
-  [-1,1].forEach(function(s){
-    ball(head, 0.017, mat(0x3a5a42, 0.6, 0), s*0.06, 0.23, 0.905).castShadow = false;
-  });
-  /* spotted head (all stages; stage 4 spots glow, stage 5 turns cyan) */
-  var headSpotMat = stage >= 4
-    ? mat(0x7deef5, 0.3, 0, { emissive:0x1db8d8, emissiveIntensity:1.5 })
-    : mat(0x7fbf74, 0.58, 0);
-  [[0,0.76,0.36,0.095],[0.22,0.7,0.44,0.07],[-0.22,0.7,0.44,0.07],
-   [0.12,0.78,0.12,0.06],[-0.12,0.78,0.12,0.06],
-   [0.34,0.56,0.3,0.055],[-0.34,0.56,0.3,0.055]].forEach(function(sp){
-    var spot = ball(head, sp[3], headSpotMat, sp[0], sp[1], sp[2], 1, 0.45, 1);
-    spot.castShadow = false;
-  });
-
-  /* flippers: pivots at the shoulders / hips for swim strokes */
-  [[-1,true],[1,true],[-1,false],[1,false]].forEach(function(cfg){
-    var s = cfg[0], front = cfg[1];
-    var pivot = new THREE.Group();
-    pivot.position.set(s*(front ? 0.76 : 0.7), front ? -0.2 : -0.36, front ? 0.52 : -0.8);
-    body.add(pivot);
-    var flip = ball(pivot, 0.5, skin, s*0.34, -0.06, front ? 0.06 : -0.08,
-      front ? 1.0 : 0.82, 0.3, front ? 0.58 : 0.5);
-    flip.rotation.y = s*(front ? -0.3 : 0.45);
-    /* spotted flippers / legs (cyan-glowing on the dragon turtle) */
-    var flipSpotMat = stage === 5
-      ? mat(0x7dd8f5, 0.3, 0, { emissive:0x1499c8, emissiveIntensity:1.3 })
-      : skinD;
-    [[0.05,0.12,0.09],[0.42,-0.16,0.11],[0.68,0.16,0.085],[0.3,0.3,0.07],[-0.25,-0.2,0.075]]
-      .forEach(function(sp){
-        var spot = ball(flip, sp[2], flipSpotMat, s*sp[0]*0.8, 0.52, sp[1], 1, 0.35, 1);
-        spot.castShadow = false;
-      });
-    if(front) [-0.15,0,0.15].forEach(function(tz){
-      ball(flip, 0.04, mat(0xfff6e0, 0.5, 0), s*0.44, -0.1, tz).castShadow = false;
+  if(stage === 1){
+    /* 龜蛋: baby hatching out of the bottom shell, waving, with the
+       top shell fragment perched on its head like a hat */
+    refs.egg = true;
+    refs.bobAmp = 0.03;
+    var pts = [];
+    [[0.01,-0.96],[0.42,-0.92],[0.68,-0.72],[0.82,-0.4],[0.86,-0.08],[0.82,0.1],[0.74,0.16]]
+      .forEach(function(p){ pts.push(new THREE.Vector2(p[0], p[1])); });
+    var eggMat = new THREE.MeshStandardMaterial({ map:eggTexture(), roughness:0.38, metalness:0 });
+    add(body, new THREE.LatheGeometry(pts, 44), eggMat, 0, 0, 0, 0.96, 1, 0.96);
+    var shardM = toy(0xfdf3dd, 0.45, 0);
+    for(var si = 0; si < 11; si++){
+      var sa = si/11 * Math.PI*2;
+      var shard = cone(body, 0.11, 0.24 + (si % 2)*0.12, shardM,
+        Math.cos(sa)*0.78, 0.16 + (si % 2)*0.05, Math.sin(sa)*0.78);
+      shard.rotation.set(Math.sin(sa)*0.35, 0, -Math.cos(sa)*0.35);
+      shard.scale.z = 0.5;
+      shard.castShadow = false;
+    }
+    /* little torso + cream belly inside the shell */
+    ball(body, 0.42, skin, 0, 0.02, 0.08, 0.95, 1.05, 0.85);
+    ball(body, 0.34, bellyM, 0, -0.02, 0.3, 0.85, 1.05, 0.7).castShadow = false;
+    var head1 = makeHead(0, 0.52, 0.16, 0.47, { lashes:true, open:true, iris:0x1d6d8a });
+    /* shell-cap hat, tilted */
+    var hat = add(head1, new THREE.SphereGeometry(0.52, 36, 18, 0, Math.PI*2, 0, 1.25),
+      eggMat, -0.06, 0.1, -0.06, 1, 0.92, 1);
+    hat.rotation.z = 0.34;
+    hat.rotation.x = -0.18;
+    for(var hi = 0; hi < 7; hi++){
+      var ha = hi/7 * Math.PI*2;
+      var hshard = cone(head1, 0.07, 0.16, shardM,
+        -0.06 + Math.cos(ha)*0.47, -0.08 + Math.sin(ha)*0.1, -0.06 + Math.sin(ha)*0.47);
+      hshard.rotation.x = Math.PI;
+      hshard.scale.z = 0.5;
+      hshard.castShadow = false;
+    }
+    arm(-1, -0.4, 0.16, 0.34, -0.85, -0.2, 0.8, false);   /* gripping the rim */
+    arm(1, 0.42, 0.22, 0.3, 2.35, 0.28, 0.85, false);     /* waving hello */
+    leg(-1, -0.34, -0.62, 0.42, true, false);
+    leg(1, 0.34, -0.62, 0.42, true, false);
+    starfishMesh(body, 0.92, -0.9, 0.62, 0xff9d5c, 0.5, 1);
+    starfishMesh(body, -0.95, -0.92, 0.5, 0xff8fa8, -0.4, 0.8);
+    [[0.6,-0.98,0.85,0.09],[-0.4,-1.0,0.9,0.07],[0.1,-1.0,0.98,0.06]].forEach(function(pb){
+      ball(body, pb[3], toy(0xcbb59a, 0.75, 0), pb[0], pb[1], pb[2], 1, 0.6, 1).castShadow = false;
     });
-    limb(refs, pivot, s, front, { baseZ:s*0.16, ampZ:s*0.4, ampX:0.3, retract:0.5 });
-  });
+    [-0.9,-0.76].forEach(function(x,i){
+      var weed = cone(body, 0.1, 0.8 - i*0.18, toy(0x3fae6a, 0.6, 0), x, -0.64 + i*0.08, -0.3 - i*0.1);
+      weed.rotation.z = 0.2 - i*0.28;
+      weed.scale.z = 0.45;
+    });
+    return refs;
+  }
 
-  /* tail (+ blue flame for the dragon turtle) */
+  /* stages 2–5: upright chibi body, shell worn behind */
+  var P = [null, null,
+    { headR:0.55, headY:0.54, bodyY:-0.36, shellS:0.94, shellY:0.02 },
+    { headR:0.56, headY:0.5, bodyY:-0.44, shellS:1.0, shellY:-0.04 },
+    { headR:0.53, headY:0.6, bodyY:-0.3, shellS:1.06, shellY:0.06 },
+    { headR:0.54, headY:0.58, bodyY:-0.32, shellS:1.09, shellY:0.04 }][stage];
+  var sitting = stage === 3;
+
+  if(stage === 4){
+    /* navy guardian cape flowing behind the shell */
+    var cape = cone(body, 1.0, 1.75, toy(0x24509e, 0.55, 0.05), 0, -0.16, -0.58);
+    cape.scale.set(1.32, 1, 0.42);
+    cape.rotation.x = 0.32;
+    var capeTrim = torus(body, 0.92, 0.035, goldM, 0, -0.92, -0.42);
+    capeTrim.rotation.x = Math.PI/2 - 0.32;
+    capeTrim.scale.set(1.12, 0.5, 1);
+    capeTrim.castShadow = false;
+  }
+  shellBack(0, P.shellY + 0.06, -0.3, P.shellS);
+  /* torso + cream belly */
+  ball(body, 0.56, skin, 0, P.bodyY, -0.02, 0.98, 1.12, 0.88);
+  ball(body, 0.47, bellyM, 0, P.bodyY - 0.04, 0.26, 0.88, 1.12, 0.72).castShadow = false;
+  bellyGrooves(P.bodyY - 0.02, 0.3, 0.4);
+  /* neck */
+  cyl(body, 0.24, 0.32, 0.4, skin, 0, P.headY - P.headR*0.82, 0.06);
+
+  var head = makeHead(0, P.headY, 0.14, P.headR, {
+    lashes:stage !== 4, open:stage === 3 || stage === 2,
+    iris:stage === 5 ? 0x1d5fd8 : 0x1d6d8a });
+
+  /* arms + legs, pose differs per stage */
+  if(stage === 2){
+    arm(-1, -0.5, -0.12, 0.14, -0.55, -0.3, 1, false);
+    arm(1, 0.5, -0.06, 0.16, 2.3, 0.3, 1, false);        /* waving */
+    leg(-1, -0.3, -0.68, 0.06, false, false);
+    leg(1, 0.3, -0.68, 0.06, false, false);
+  } else if(stage === 3){
+    arm(-1, -0.52, -0.2, 0.2, -0.7, -0.22, 1, false);
+    var raised = arm(1, 0.52, -0.14, 0.2, 1.85, 0.18, 1, false);
+    var held = goldCoin(raised, 0.3, -0.62, 0.14, Math.PI/2 - 0.25, 0.2);
+    held.scale.setScalar(1.05);
+    leg(-1, -0.34, -0.66, 0.1, true, false);
+    leg(1, 0.34, -0.66, 0.1, true, false);
+  } else if(stage === 4){
+    arm(-1, -0.54, -0.06, 0.14, -0.42, -0.2, 1.12, true);
+    arm(1, 0.54, -0.06, 0.14, 0.42, 0.2, 1.12, true);
+    leg(-1, -0.32, -0.62, 0.06, false, true);
+    leg(1, 0.32, -0.62, 0.06, false, true);
+  } else {
+    arm(-1, -0.54, -0.1, 0.16, -0.6, -0.22, 1.05, true);
+    arm(1, 0.54, -0.1, 0.16, 0.6, 0.22, 1.05, true);
+    leg(-1, -0.32, -0.64, 0.08, false, true);
+    leg(1, 0.32, -0.64, 0.08, false, true);
+  }
+
+  /* tail */
   var tail = new THREE.Group();
-  tail.position.set(0, -0.22, -1.3);
+  tail.position.set(0, P.bodyY - 0.34, -0.5);
   body.add(tail);
   refs.tail = tail;
-  var tailMesh = cone(tail, stage === 5 ? 0.2 : 0.15, stage === 5 ? 0.95 : 0.55, skinD, 0, -0.02, -0.3);
-  tailMesh.rotation.x = -Math.PI/2 - 0.5;
   if(stage === 5){
-    /* segmented dragon tail curling up to the blue flame */
-    [[0.05,-0.62,0.16],[0.22,-0.82,0.13],[0.44,-0.92,0.105]].forEach(function(tp){
-      ball(tail, tp[2], skinD, 0, tp[0], tp[1]).castShadow = false;
-      var tspike = cone(tail, 0.06, 0.18, mat(0x8fd8c8, 0.42, 0.08), 0, tp[0] + 0.14, tp[1]);
-      tspike.rotation.x = -0.5;
-      tspike.scale.x = 0.6;
+    /* flowing dragon tail curling round the side to a blue flame */
+    [[0.1,-0.05,-0.3,0.2],[0.42,-0.18,-0.42,0.17],[0.74,-0.24,-0.3,0.14],
+     [0.98,-0.12,0.06,0.115],[1.06,0.14,0.38,0.09]].forEach(function(tp,i){
+      ball(tail, tp[3], i % 2 ? skinD : skin, tp[0], tp[1], tp[2]).castShadow = false;
+      var fin = cone(tail, 0.09, 0.3, toy(0x7dd8f5, 0.35, 0.05,
+        { emissive:0x1499c8, emissiveIntensity:0.9 }), tp[0], tp[1] + tp[3] + 0.08, tp[2] - 0.05);
+      fin.rotation.x = -0.55;
+      fin.scale.z = 0.35;
+      fin.castShadow = false;
     });
-    var flame = new THREE.Group();
-    flame.position.set(0, 0.72, -0.95);
-    tail.add(flame);
-    refs.flame = flame;
-    var flameCols = [0x2fb9ff, 0x6fe3ff, 0xe8fbff];
-    flameCols.forEach(function(col, i){
-      var f = cone(flame, 0.21 - i*0.055, 0.8 - i*0.15,
-        new THREE.MeshBasicMaterial({ color:col, transparent:true, opacity:0.75 - i*0.12,
-          blending:THREE.AdditiveBlending, depthWrite:false }),
-        (i - 1)*0.05, 0.14 + i*0.05, -0.1 - i*0.05);
-      f.rotation.x = -0.9;
-      f.castShadow = false;
-    });
-    var fl = new THREE.PointLight(0x4fd8ff, 5, 4.5, 2);
-    fl.position.set(0, 0.25, -0.2);
-    flame.add(fl);
-    refs.flameLight = fl;
-    refs.flames.push({ g:flame, light:fl });
+    var tflame = flameGroup(tail, 1.08, 0.3, 0.44, 0.9,
+      [0x2fb9ff, 0x6fe3ff, 0xe8fbff], 0x4fd8ff);
+    refs.flames.push(tflame);
+    refs.flame = tflame.g; refs.flameLight = tflame.light;
+  } else {
+    var tailMesh = cone(tail, 0.15, 0.5, skinD, 0, -0.06, -0.24);
+    tailMesh.rotation.x = -Math.PI/2 - 0.45;
   }
 
   /* ---- stage dressing ---- */
   if(stage === 3){
-    /* treasure: pile of gold coins on the shell, pearl + shell necklace */
-    goldCoin(body, -0.34, 1.04, -0.5, 0.5, 0.3);
-    goldCoin(body, 0.3, 1.08, -0.72, 0.9, -0.4);
-    goldCoin(body, 0.02, 1.14, -0.18, 0.25, 0.9);
-    goldCoin(body, -0.62, 0.92, 0.05, 1.2, 0.5);
-    goldCoin(body, 0.64, 0.9, -0.12, 1.35, -0.6);
-    goldCoin(body, -0.14, 1.1, -0.86, 0.7, 1.2);
-    goldCoin(body, 0.52, 0.94, -0.32, 1.05, 0.2);
-    goldCoin(body, -0.55, 0.94, -0.78, 0.85, -0.9);
-    goldCoin(body, 0.16, 1.18, -0.52, 0.15, 0.4);
-    goldCoin(body, -0.58, 0.7, 0.42, 1.45, 0.4);
-    goldCoin(body, 0.6, 0.68, 0.38, 1.5, -0.5);
-    goldCoin(body, -0.3, 0.96, 0.28, 0.9, 0.8);
-    /* individual pearls strung round the neck + shell pendant */
-    var pearlMat = mat(0xfff6ec, 0.18, 0.2);
-    for(var pi = 0; pi < 11; pi++){
-      var pa = Math.PI*(0.08 + pi/10*0.84);
-      ball(body, 0.072, pearlMat, Math.cos(pa)*0.42, 0.36 - Math.sin(pa)*0.38,
-        0.78 + Math.sin(pa)*0.3).castShadow = false;
+    /* pearl necklace + big pearl pendant */
+    var pearlM = toy(0xfff6ec, 0.16, 0.25);
+    for(var pi = 0; pi < 13; pi++){
+      var pa = Math.PI*(0.06 + pi/12*0.88);
+      ball(body, 0.062, pearlM, Math.cos(pa)*0.4, 0.08 - Math.sin(pa)*0.34,
+        0.34 + Math.sin(pa)*0.3).castShadow = false;
     }
-    shellPendant(body, 0, -0.1, 1.12, 0.95, 0xffd9e0);
-    coral(body, -0.88, 0.5, -0.8, 0xff8fa8, 0.85, 0.4);
-    coral(body, 0.9, 0.46, -0.88, 0xff7a6e, 0.75, -0.45);
-    ball(body, 0.09, pearlMat, -0.62, 0.98, -0.28).castShadow = false;
-    ball(body, 0.075, pearlMat, 0.66, 0.9, -0.62).castShadow = false;
+    ball(body, 0.13, pearlM, 0, -0.34, 0.66).castShadow = false;
+    ball(body, 0.05, toy(0xffffff, 0.1, 0.3), -0.04, -0.29, 0.76).castShadow = false;
+    /* treasure chest at its side + coin piles all round */
+    var chest = new THREE.Group();
+    chest.position.set(-0.95, -0.8, 0.42);
+    chest.scale.setScalar(1.15);
+    chest.rotation.y = 0.5;
+    body.add(chest);
+    var woodM = toy(0x8a5a34, 0.55, 0), woodD = toy(0x6e4525, 0.6, 0);
+    add(chest, new THREE.BoxGeometry(0.62, 0.36, 0.44), woodM, 0, 0, 0);
+    var lid = cyl(chest, 0.23, 0.23, 0.62, woodD, 0, 0.2, -0.02);
+    lid.rotation.z = Math.PI/2;
+    lid.scale.set(1, 1, 0.95);
+    [-0.2,0.2].forEach(function(bx){
+      add(chest, new THREE.BoxGeometry(0.09, 0.42, 0.47), goldM, bx, 0.04, 0).castShadow = false;
+    });
+    add(chest, new THREE.BoxGeometry(0.14, 0.18, 0.06), goldM, 0, 0.08, 0.24).castShadow = false;
+    ball(chest, 0.09, pearlM, 0.12, 0.34, 0.08).castShadow = false;
+    goldCoin(chest, -0.14, 0.36, 0.1, 0.4, 0.6);
+    coinPile(0.92, 0.72, 7, 0.85);
+    coinPile(-0.42, 0.95, 5, 0.8);
+    coinPile(0.45, 0.98, 4, 0.75);
+    goldCoin(body, 0.95, -0.6, 0.1, 1.2, 0.4);
+    coral(body, -0.92, -0.95, -0.3, 0xff8fa8, 0.8, 0.4);
+    starfishMesh(body, 1.0, -0.92, 0.55, 0xff9d5c, 0.4, 0.85);
   }
   if(stage === 4){
-    /* deep-sea guardian: colourful coral garden, anchor pendant, gems */
-    coral(body, -0.84, 0.66, -0.62, 0xff7a6e, 1.45, 0.42);
-    coral(body, 0.88, 0.62, -0.7, 0xff8fa8, 1.35, -0.45);
-    coral(body, 0.5, 0.94, -1.02, 0x4ecf8a, 1.2, -0.2);
-    coral(body, -0.46, 0.98, -1.06, 0xffd166, 1.1, 0.25);
-    coral(body, 0.05, 1.06, -1.14, 0xb48ce8, 1.05, 0.05);
-    coral(body, -0.95, 0.34, -0.2, 0x4ecf8a, 0.7, 0.6);
-    coral(body, 0.97, 0.3, -0.28, 0xffd166, 0.65, -0.6);
-    shellPendant(body, -0.58, 0.82, -0.34, 0.8, 0xffe3c2);
-    shellPendant(body, 0.62, 0.78, -0.42, 0.72, 0xffd9e8);
-    /* cord + anchor pendant worn centre-chest */
-    var cord = torus(body, 0.38, 0.026, mat(0x8a5a34, 0.7, 0), 0, 0.36, 0.8);
-    cord.rotation.x = 1.25;
+    /* coral garden growing on the shell + starfish badge */
+    coral(body, 0.58, 0.6, -0.58, 0xff7a9e, 0.95, -0.35);
+    coral(body, 0.84, 0.3, -0.5, 0xff9d5c, 0.75, -0.6);
+    coral(body, -0.68, 0.48, -0.56, 0xb48ce8, 0.72, 0.45);
+    coral(body, 0.14, 0.84, -0.62, 0xff8fa8, 0.68, -0.1);
+    starfishMesh(body, -0.55, 0.28, -0.18, 0x7dd3fc, 0.3, 0.75);
+    shellPendant(body, 0.66, -0.32, -0.2, 0.8, 0xffe3c2);
+    /* gold chain + anchor pendant */
+    var chain = torus(body, 0.36, 0.028, goldM, 0, 0.16, 0.34);
+    chain.rotation.x = 1.2;
+    chain.castShadow = false;
     var anchor = new THREE.Group();
-    anchor.position.set(0, -0.12, 1.08);
-    anchor.scale.setScalar(0.88);
-    anchor.rotation.x = -0.12;
+    anchor.position.set(0, -0.3, 0.68);
+    anchor.rotation.x = -0.1;
     body.add(anchor);
-    var anchorMat = mat(0xd4dee6, 0.3, 0.45);
-    torus(anchor, 0.085, 0.027, anchorMat, 0, 0.32, 0);
-    cyl(anchor, 0.034, 0.034, 0.56, anchorMat, 0, 0, 0);
-    var cross = cyl(anchor, 0.027, 0.027, 0.36, anchorMat, 0, 0.17, 0);
+    torus(anchor, 0.075, 0.026, goldM, 0, 0.3, 0);
+    cyl(anchor, 0.032, 0.032, 0.52, goldM, 0, 0, 0);
+    var cross = cyl(anchor, 0.026, 0.026, 0.34, goldM, 0, 0.15, 0);
     cross.rotation.z = Math.PI/2;
     [-1,1].forEach(function(s){
-      var fluke = cone(anchor, 0.09, 0.26, anchorMat, s*0.2, -0.23, 0);
+      var fluke = cone(anchor, 0.085, 0.24, goldM, s*0.19, -0.21, 0);
       fluke.rotation.z = s*2.25;
-      var arm = cyl(anchor, 0.029, 0.029, 0.32, anchorMat, s*0.12, -0.28, 0);
-      arm.rotation.z = Math.PI/2 - s*0.5;
+      var aarm = cyl(anchor, 0.028, 0.028, 0.3, goldM, s*0.11, -0.26, 0);
+      aarm.rotation.z = Math.PI/2 - s*0.5;
+      ball(body, 0.055, toy(0x35c8e8, 0.2, 0.3,
+        { emissive:0x0e6d8a, emissiveIntensity:0.9 }), s*0.3, 0.02, 0.62).castShadow = false;
     });
-    [-1,1].forEach(function(s){
-      ball(body, 0.07, mat(0x35c8e8, 0.2, 0.3, { emissive:0x0e6d8a, emissiveIntensity:0.8 }),
-        s*0.34, 0.14, 1.0).castShadow = false;
-    });
+    coral(body, -0.95, -0.95, 0.3, 0xff8fa8, 0.9, 0.45);
+    coral(body, 0.98, -0.95, 0.2, 0x4ecf8a, 0.8, -0.5);
   }
   if(stage === 5){
-    /* dragon turtle: big beige horns, head spikes, whiskers, fierce brows */
-    var hornMat = mat(0xe8cf9f, 0.42, 0.05);
-    var hornTeal = mat(0x8fd8c8, 0.4, 0.1);
+    /* dragon turtle: gold horns, ice-white mane, long whiskers */
+    var maneM = toy(0xbfe9ff, 0.4, 0.05, { emissive:0x2ba8cc, emissiveIntensity:0.35 });
     [-1,1].forEach(function(s){
-      var horn = cone(head, 0.13, 0.62, hornMat, s*0.32, 0.8, 0.1);
-      horn.rotation.set(-0.6, 0, s*-0.42);
-      var hornTip = cone(head, 0.08, 0.4, hornMat, s*0.47, 0.98, -0.16);
-      hornTip.rotation.set(-0.95, 0, s*-0.55);
-      var horn2 = cone(head, 0.1, 0.42, hornTeal, s*0.47, 0.58, -0.02);
-      horn2.rotation.set(-0.75, 0, s*-0.78);
-      var cheekSpike = cone(head, 0.07, 0.32, hornMat, s*0.5, 0.22, 0.08);
-      cheekSpike.rotation.z = s*-1.4;
-      var jawSpike = cone(head, 0.055, 0.24, hornTeal, s*0.44, 0.0, 0.22);
-      jawSpike.rotation.z = s*-1.9;
-      var brow = add(head, new THREE.BoxGeometry(0.22, 0.04, 0.06), mat(0x3a5a4a, 0.6, 0),
-        s*0.225, 0.58, 0.72);
-      brow.rotation.z = s*-0.42;
-      brow.castShadow = false;
-      /* long whisker curling out and up */
+      var horn = cone(head, 0.12, 0.72, goldM, s*0.32, 0.56, -0.12);
+      horn.rotation.set(-0.55, 0, s*-0.38);
+      var hornTip = cone(head, 0.075, 0.42, goldM, s*0.46, 0.82, -0.32);
+      hornTip.rotation.set(-0.95, 0, s*-0.5);
+      /* mane spikes fanning behind the cheeks */
+      [0.34,0.08,-0.18].forEach(function(my,i){
+        var mane = cone(head, 0.1, 0.5 - i*0.07, maneM, s*(0.44 + i*0.04), my, -0.3);
+        mane.rotation.set(-0.5, 0, s*-0.85);
+        mane.scale.z = 0.4;
+        mane.castShadow = false;
+      });
       var curve = new THREE.CubicBezierCurve3(
-        new THREE.Vector3(s*0.2, 0.14, 0.86),
-        new THREE.Vector3(s*0.72, 0.02, 1.02),
-        new THREE.Vector3(s*0.95, 0.3, 0.62),
-        new THREE.Vector3(s*0.82, 0.52, 0.42));
-      var whisker = add(head, new THREE.TubeGeometry(curve, 24, 0.027, 8),
-        mat(0xcff4ff, 0.3, 0, { emissive:0x2ba8cc, emissiveIntensity:1.1 }), 0, 0, 0);
+        new THREE.Vector3(s*0.18, -0.24, 0.52),
+        new THREE.Vector3(s*0.68, -0.4, 0.62),
+        new THREE.Vector3(s*0.88, -0.08, 0.32),
+        new THREE.Vector3(s*0.78, 0.28, 0.08));
+      var whisker = add(head, new THREE.TubeGeometry(curve, 24, 0.026, 8),
+        toy(0xe8fbff, 0.3, 0, { emissive:0x2ba8cc, emissiveIntensity:0.9 }), 0, 0, 0);
       whisker.castShadow = false;
+      swayPart(refs, whisker, "z", 0.05, 2.1, s);
     });
-    /* crest spikes down the centre of the head */
-    [[0.84,0.34,0.4],[0.8,0.08,0.34],[0.72,-0.16,0.28]].forEach(function(sp){
-      var crest = cone(head, 0.11, sp[2], hornTeal, 0, sp[0], sp[1]);
-      crest.rotation.x = -0.4;
-      crest.scale.x = 0.55;
+    /* centre mane crest */
+    [[0.56,0.06,0.52],[0.5,-0.22,0.44],[0.42,-0.46,0.36]].forEach(function(sp){
+      var crest = cone(head, 0.11, sp[2], maneM, 0, sp[0], sp[1]);
+      crest.rotation.x = -0.5;
+      crest.scale.z = 0.4;
+      crest.castShadow = false;
     });
-    /* shell ridge spikes */
-    [[0.45,0.42],[0.05,0.5],[-0.38,0.48],[-0.8,0.4],[-1.15,0.3]].forEach(function(sp){
-      var spike = cone(body, 0.12, sp[1], hornTeal, 0, 1.0 - Math.abs(sp[0])*0.22, sp[0] - 0.2);
-      spike.rotation.x = -0.42;
-      spike.scale.x = 0.6;
+    /* gold collar + blue gem */
+    var collar = torus(body, 0.38, 0.05, goldM, 0, 0.14, 0.3);
+    collar.rotation.x = 1.2;
+    collar.castShadow = false;
+    var gem = add(body, new THREE.OctahedronGeometry(0.13),
+      toy(0x35b6ff, 0.18, 0.25, { emissive:0x0e7dc8, emissiveIntensity:1.1 }),
+      0, -0.26, 0.68);
+    gem.scale.y = 1.45;
+    gem.castShadow = false;
+    refs.flames.push({ g:gem, light:null, crystal:true });
+    coral(body, -0.95, -0.95, 0.25, 0xff8fa8, 0.85, 0.45);
+    starfishMesh(body, -0.85, -0.92, 0.62, 0xff9d5c, -0.3, 0.8);
+  }
+  if(stage === 2){
+    starfishMesh(body, 0.88, -0.92, 0.5, 0xff9d5c, 0.45, 0.85);
+    coral(body, -0.9, -0.95, 0.1, 0xff8fa8, 0.75, 0.45);
+    [-0.78,0.82].forEach(function(x,i){
+      var weed = cone(body, 0.09, 0.62, toy(0x3fae6a, 0.6, 0), x, -0.72, -0.35);
+      weed.rotation.z = i ? -0.25 : 0.25;
+      weed.scale.z = 0.45;
     });
   }
   return refs;
@@ -823,18 +932,18 @@ function wingMesh(parent, kind, len, color, opacity, edgeColor){
   var s = new THREE.Shape();
   if(kind === "dragon"){
     s.moveTo(0, 0);
-    s.quadraticCurveTo(len*0.45, len*0.62, len, len*0.78);
-    s.quadraticCurveTo(len*0.82, len*0.3, len*0.68, len*0.34);
-    s.quadraticCurveTo(len*0.6, len*0.02, len*0.46, len*0.06);
-    s.quadraticCurveTo(len*0.36, -len*0.22, len*0.2, -len*0.14);
-    s.quadraticCurveTo(len*0.08, -len*0.3, 0, -len*0.18);
+    s.quadraticCurveTo(len*0.5, len*0.55, len, len*0.6);
+    s.quadraticCurveTo(len*0.84, len*0.16, len*0.7, len*0.2);
+    s.quadraticCurveTo(len*0.62, -len*0.12, len*0.47, -len*0.06);
+    s.quadraticCurveTo(len*0.37, -len*0.36, len*0.2, -len*0.24);
+    s.quadraticCurveTo(len*0.08, -len*0.42, 0, -len*0.26);
     s.closePath();
   } else if(kind === "crystal"){
     s.moveTo(0, 0);
-    s.lineTo(len*0.5, len*0.72); s.lineTo(len*0.62, len*0.3);
-    s.lineTo(len, len*0.52); s.lineTo(len*0.78, len*0.05);
-    s.lineTo(len*0.92, -len*0.3); s.lineTo(len*0.45, -len*0.18);
-    s.lineTo(len*0.4, -len*0.48); s.lineTo(0, -len*0.2);
+    s.lineTo(len*0.42, len*0.58); s.lineTo(len*0.56, len*0.24);
+    s.lineTo(len, len*0.46); s.lineTo(len*0.8, len*0.02);
+    s.lineTo(len*0.9, -len*0.34); s.lineTo(len*0.48, -len*0.16);
+    s.lineTo(len*0.38, -len*0.44); s.lineTo(0, -len*0.22);
     s.closePath();
   } else {
     s.moveTo(0, 0);
@@ -847,14 +956,14 @@ function wingMesh(parent, kind, len, color, opacity, edgeColor){
   var m = add(parent, new THREE.ShapeGeometry(s, 12),
     new THREE.MeshStandardMaterial({ color:color, roughness:0.35, metalness:0.05,
       side:THREE.DoubleSide, transparent:true, opacity:opacity,
-      depthWrite:false, emissive:color, emissiveIntensity:0.18 }), 0, 0, 0);
+      depthWrite:false, emissive:color, emissiveIntensity:kind === "crystal" ? 0.55 : 0.18 }), 0, 0, 0);
   m.castShadow = false;
   m.renderOrder = 3;
   if(edgeColor){
     /* leading-edge bone */
-    var bone = cyl(parent, 0.03, 0.045, len*1.06, mat(edgeColor, 0.5, 0.05),
-      len*0.46, len*0.34, 0.01);
-    bone.rotation.z = -1.05;
+    var bone = cyl(parent, 0.028, 0.045, len*0.88, mat(edgeColor, 0.5, 0.05),
+      len*0.4, len*0.26, 0.01);
+    bone.rotation.z = -1.12;
     bone.castShadow = false;
   }
   return m;
@@ -1342,438 +1451,477 @@ function buildFairy(stage){
   return refs;
 }
 
-/* ---------- 🔥 小龍 (fire): egg → baby dragon → flying dragon →
-   giant dragon → legendary dragon. Posture flips from egg to all
-   fours to upright flight to a grounded giant to a blue-gold
-   serpentine legend among clouds. */
+/* ---------- 🔥 小龍 (fire, v4.6.1 redesign) ----------
+   Chibi toy dragon: oversized round head, pear-shaped body, huge
+   glossy eyes, pink blush, cream belly, smooth vinyl finish and
+   layered scalloped wings. Every stage is a different silhouette:
+   a baby peeking out of its cracked spotted egg, a chubby sitting
+   coral baby with nub wings, a slim upright flyer with a flame
+   crest, a bulky grounded giant with big curved gold horns, and a
+   crimson legendary dragon — deep red body, gold horns and
+   whiskers, gold-red flame mane and wings, floating red crystals
+   and warm clouds (red, never blue). */
 function dragonEggTexture(){
   if(texCache.dragonEgg) return texCache.dragonEgg;
   var c = makeCanvas(512,512), g = c.getContext("2d");
   var grad = g.createLinearGradient(0,0,0,512);
-  grad.addColorStop(0,"#3fd0c2"); grad.addColorStop(1,"#1d8a94");
+  grad.addColorStop(0,"#fff6e2"); grad.addColorStop(1,"#f6dcae");
   g.fillStyle = grad; g.fillRect(0,0,512,512);
-  [[90,110,44],[300,80,34],[450,180,48],[160,280,52],[390,360,40],[80,430,38],
-   [270,470,30],[470,450,26],[210,170,26],[350,240,22]].forEach(function(s){
-    g.beginPath(); g.ellipse(s[0], s[1], s[2], s[2]*0.82, 0.3, 0, Math.PI*2);
-    g.fillStyle = "rgba(140,240,225,.55)"; g.fill();
+  [[90,110,46],[300,80,36],[450,180,50],[160,280,56],[390,360,44],[80,430,40],
+   [270,470,32],[470,450,28],[210,170,28],[350,240,24],[120,360,26],[430,300,30]]
+  .forEach(function(s,i){
+    var rg = g.createRadialGradient(s[0], s[1], 2, s[0], s[1], s[2]);
+    rg.addColorStop(0, i % 2 ? "rgba(255,150,60,.95)" : "rgba(244,84,58,.92)");
+    rg.addColorStop(0.75, i % 2 ? "rgba(255,120,50,.75)" : "rgba(230,70,45,.7)");
+    rg.addColorStop(1, "rgba(255,150,60,0)");
+    g.beginPath(); g.ellipse(s[0], s[1], s[2], s[2]*0.85, 0.3, 0, Math.PI*2);
+    g.fillStyle = rg; g.fill();
   });
-  g.strokeStyle = "rgba(10,70,80,.7)"; g.lineWidth = 5; g.lineCap = "round";
-  g.beginPath(); g.moveTo(240, 30); g.lineTo(262, 78); g.lineTo(238, 118); g.lineTo(266, 162);
-  g.stroke();
   var tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   texCache.dragonEgg = tex;
   return tex;
 }
-function dragonHead(refs, parent, opt){
-  /* shared dragon head: snout, horns, ear fins, eyes; opt scales mood */
-  var head = new THREE.Group();
-  head.position.set(opt.x || 0, opt.y, opt.z || 0);
-  parent.add(head);
-  var skin = mat(opt.skin, 0.52, 0), skinD = mat(opt.skinD, 0.58, 0);
-  var snout = mat(opt.snout || 0xf6e3b4, 0.58, 0);
-  ball(head, opt.r, skin, 0, 0, 0, 0.98, 0.94, 1);
-  ball(head, opt.r*0.62, snout, 0, -opt.r*0.34, opt.r*0.72, 1.02, 0.72, 0.95);
-  [-1,1].forEach(function(s){
-    ball(head, opt.r*0.07, mat(0x3a2a18, 0.6, 0), s*opt.r*0.3, -opt.r*0.14, opt.r*1.24).castShadow = false;
-    var horn = cone(head, opt.r*0.2, opt.hornLen, mat(opt.horn, 0.45, 0.08),
-      s*opt.r*0.62, opt.r*0.82, -opt.r*0.3);
-    horn.rotation.set(-0.65, 0, s*-0.5);
-    if(opt.horn2){
-      var horn2 = cone(head, opt.r*0.15, opt.hornLen*0.66, mat(opt.horn, 0.45, 0.08),
-        s*opt.r*0.92, opt.r*0.5, -opt.r*0.42);
-      horn2.rotation.set(-0.8, 0, s*-0.95);
-    }
-    var fin = cone(head, opt.r*0.34, opt.r*0.72, mat(opt.fin, 0.55, 0),
-      s*opt.r*0.98, opt.r*0.08, -opt.r*0.18);
-    fin.rotation.z = s*-1.35;
-    fin.scale.z = 0.32;
-    if(opt.brow){
-      var brow = add(head, new THREE.BoxGeometry(opt.r*0.52, opt.r*0.13, opt.r*0.16),
-        skinD, s*opt.r*0.44, opt.r*0.52, opt.r*0.82);
-      brow.rotation.z = s*-0.45;
-      brow.castShadow = false;
-    }
-  });
-  /* crest spikes */
-  (opt.crest || []).forEach(function(cp){
-    var spike = cone(head, opt.r*0.17, cp[2], mat(opt.fin, 0.5, 0.05), 0, cp[0], cp[1]);
-    spike.rotation.x = -0.45;
-    spike.scale.x = 0.55;
-  });
-  var face = buildFace(head, { eyeR:opt.r*0.24, eyeX:opt.r*0.46, eyeY:opt.r*0.16,
-    eyeZ:opt.r*0.86, cheekX:opt.r*0.78, cheekY:-opt.r*0.34, cheekZ:opt.r*0.68,
-    mouthR:opt.r*0.2, mouthY:-opt.r*0.52, mouthZ:opt.r*1.22,
-    lashes:!!opt.lashes, eyeColor:opt.eyeColor || 0x2a3a18 });
-  refs.eyes = face.eyes;
-  if(opt.teeth){
-    /* open jaw with fangs (giant dragon) */
-    var jaw = ball(head, opt.r*0.55, mat(0x8a3328, 0.6, 0), 0, -opt.r*0.78, opt.r*0.66, 0.95, 0.5, 1);
-    jaw.castShadow = false;
-    ball(head, opt.r*0.34, mat(0xff8fa5, 0.55, 0), 0, -opt.r*0.86, opt.r*0.8, 0.9, 0.4, 1).castShadow = false;
-    [-0.5,-0.18,0.18,0.5].forEach(function(tx){
-      var tooth = cone(head, opt.r*0.09, opt.r*0.34, mat(0xfff6e0, 0.45, 0),
-        tx*opt.r, -opt.r*0.62, opt.r*1.18);
-      tooth.rotation.x = Math.PI;
-      tooth.castShadow = false;
-      var tooth2 = cone(head, opt.r*0.08, opt.r*0.26, mat(0xfff6e0, 0.45, 0),
-        tx*opt.r*0.85, -opt.r*0.98, opt.r*1.1);
-      tooth2.castShadow = false;
-    });
-  }
-  if(opt.whiskers){
-    [-1,1].forEach(function(s){
-      var curve = new THREE.CubicBezierCurve3(
-        new THREE.Vector3(s*opt.r*0.5, -opt.r*0.3, opt.r*1.15),
-        new THREE.Vector3(s*opt.r*1.7, -opt.r*0.55, opt.r*1.3),
-        new THREE.Vector3(s*opt.r*2.1, opt.r*0.25, opt.r*0.6),
-        new THREE.Vector3(s*opt.r*1.85, opt.r*0.85, opt.r*0.2));
-      var whisker = add(head, new THREE.TubeGeometry(curve, 24, opt.r*0.055, 8),
-        mat(0xcff4ff, 0.3, 0, { emissive:0x2ba8cc, emissiveIntensity:1.1 }), 0, 0, 0);
-      whisker.castShadow = false;
-      swayPart(refs, whisker, "z", 0.05, 2.1, s);
-    });
-  }
-  return head;
-}
-function dragonTail(refs, parent, x, y, z, opt){
-  var tail = new THREE.Group();
-  tail.position.set(x, y, z);
-  parent.add(tail);
-  refs.tail = tail;
-  var skinD = mat(opt.skinD, 0.58, 0);
-  var segs = opt.segs || [[0, -0.3, 0.2], [0.06, -0.62, 0.16], [0.2, -0.88, 0.125], [0.42, -1.02, 0.095]];
-  segs.forEach(function(sp, i){
-    ball(tail, sp[2], i % 2 ? skinD : mat(opt.skin, 0.55, 0), sp[0]*(opt.side || 1), sp[1]*0.55, sp[1]).castShadow = false;
-    if(opt.spikes){
-      var spike = cone(tail, 0.06, 0.2, mat(opt.fin, 0.5, 0.05),
-        sp[0]*(opt.side || 1), sp[1]*0.55 + sp[2]*0.85, sp[1]);
-      spike.rotation.x = -0.5;
-      spike.scale.x = 0.6;
-    }
-  });
-  var last = segs[segs.length - 1];
-  var flame = flameGroup(tail, last[0]*(opt.side || 1), last[1]*0.55 + 0.12, last[1] - 0.12,
-    opt.flameScale || 1, opt.flameCols, opt.flameLight);
-  refs.flames.push(flame);
-  refs.flame = flame.g; refs.flameLight = flame.light;
-  return tail;
-}
 function buildDragon(stage){
   var refs = newRefs("dragon", stage);
   var body = refs.body;
   refs.retractScale = 0.5;
+  var goldM = toy(0xf5b921, 0.26, 0.5);
+  var creamM = toy(0xfff0d2, 0.44, 0);
 
-  if(stage === 1){
-    /* 龍蛋: spotted teal egg with a flame dancing on top */
-    refs.egg = true;
-    refs.mouth = { x:0, y:0.75, z:0.4 };
-    var pts = [];
-    [[0.01,-0.98],[0.52,-0.92],[0.8,-0.6],[0.9,-0.12],[0.84,0.38],[0.62,0.78],[0.32,1.02],[0.01,1.12]]
-      .forEach(function(p){ pts.push(new THREE.Vector2(p[0], p[1])); });
-    var egg = add(body, new THREE.LatheGeometry(pts, 44),
-      new THREE.MeshStandardMaterial({ map:dragonEggTexture(), roughness:0.4, metalness:0.05 }),
-      0, 0.02, 0, 0.94, 0.94, 0.94);
-    refs.eggMesh = egg;
-    var flame = flameGroup(body, 0.08, 1.06, 0, 1.15, null, 0xff8a3c);
+  /* per-stage palette: peach baby -> coral flyer -> rich red giant
+     -> crimson-and-gold legend */
+  var LOOK = [null,
+    { skin:0xffa06e, skinD:0xf07a4a, belly:0xffeec9, snout:0xffe0b8, horn:0xfff3dd,
+      crest:0xffa53c, crestIn:0xffe08a, wing:0xffb37a, wingD:0xf07a4a, iris:0x9a4410 },
+    { skin:0xff9a68, skinD:0xe86a42, belly:0xffeec9, snout:0xffdfb4, horn:0xfff3dd,
+      crest:0xff9a3c, crestIn:0xffe08a, wing:0xffab6e, wingD:0xe86a42, iris:0x9a4410 },
+    { skin:0xf96a48, skinD:0xd64a2e, belly:0xffe7ba, snout:0xffd3a0, horn:0xf6e3c2,
+      crest:0xff7a2a, crestIn:0xffc94d, wing:0xff8f57, wingD:0xd64a2e, iris:0x8a3410 },
+    { skin:0xe0442e, skinD:0xb52e1e, belly:0xf8e2b2, snout:0xf4c892, horn:0xf5b921,
+      crest:0xff6a2a, crestIn:0xffb35c, wing:0xf0703c, wingD:0xa82a1e, iris:0x7a2a0e },
+    { skin:0xc81e2e, skinD:0x96121f, belly:0xf6dfae, snout:0xf2c48d, horn:0xf5c94b,
+      crest:0xff5a2a, crestIn:0xffd964, wing:0xe83a30, wingD:0x8a1220, iris:0x8a1a10 }
+  ][stage];
+  var skin = toy(LOOK.skin, 0.34), skinD = toy(LOOK.skinD, 0.38);
+  var bellyM = toy(LOOK.belly, 0.44), snoutM = toy(LOOK.snout, 0.42);
+  var hornM = toy(LOOK.horn, stage >= 4 ? 0.26 : 0.42, stage >= 4 ? 0.5 : 0.05);
+  var crestM = toy(LOOK.crest, 0.38, 0.05,
+    stage === 5 ? { emissive:0xd83a12, emissiveIntensity:0.75 } : null);
+  var crestInM = toy(LOOK.crestIn, 0.38, 0.05,
+    stage === 5 ? { emissive:0xe89a1e, emissiveIntensity:0.8 } : null);
+
+  /* smooth curved horn: three tapering segments along an arc */
+  function curvedHorn(parent, side, x, y, z, len, r){
+    var g = new THREE.Group();
+    g.position.set(x, y, z);
+    parent.add(g);
+    [[0,0,0,1,-0.35],[0.32,0.42,-0.3,0.72,-0.75],[0.55,0.78,-0.62,0.45,-1.15]]
+    .forEach(function(seg){
+      var c = cone(g, r*seg[3], len*0.62*seg[3] + len*0.18, hornM,
+        side*seg[0]*len*0.55, seg[1]*len*0.55, seg[2]*len*0.55);
+      c.rotation.set(seg[4], 0, side*-0.5);
+      c.castShadow = false;
+    });
+    return g;
+  }
+  function makeHead(x, y, z, r, opt){
+    opt = opt || {};
+    var head = new THREE.Group();
+    head.position.set(x, y, z);
+    body.add(head);
+    refs.head = head;
+    refs.headBase = { y:y, z:z };
+    ball(head, r, skin, 0, 0, 0, 1.04, 0.98, 0.98);
+    /* chubby cheeks + wide rounded cream muzzle */
+    [-1,1].forEach(function(s){
+      ball(head, r*0.42, skin, s*r*0.66, -r*0.34, r*0.42, 0.9, 0.85, 0.85).castShadow = false;
+    });
+    ball(head, r*0.6, snoutM, 0, -r*0.44, r*0.6, 1.14, 0.74, 0.9).castShadow = false;
+    ball(head, r*0.34, snoutM, 0, -r*0.74, r*0.52, 1, 0.58, 0.85).castShadow = false;
+    [-1,1].forEach(function(s){
+      ball(head, r*0.045, toy(0x7a3a28, 0.6, 0), s*r*0.2, -r*0.28, r*1.12).castShadow = false;
+      curvedHorn(head, s, s*r*0.52, r*0.74, -r*0.24, opt.hornLen, r*0.2);
+      if(opt.horn2) curvedHorn(head, s, s*r*0.86, r*0.4, -r*0.34, opt.hornLen*0.55, r*0.14);
+      /* rounded ear fins, two soft lobes */
+      var fin = ball(head, r*0.4, toy(LOOK.wing, 0.42, 0.03),
+        s*r*1.0, r*0.06, -r*0.18, 0.55, 1.05, 0.22);
+      fin.rotation.z = s*-0.5;
+      fin.castShadow = false;
+      var finIn = ball(head, r*0.26, crestInM, s*r*1.0, r*0.04, -r*0.1, 0.5, 1, 0.2);
+      finIn.rotation.z = s*-0.5;
+      finIn.castShadow = false;
+      if(opt.brow){
+        var brow = ball(head, r*0.24, skinD, s*r*0.46, r*0.56, r*0.78, 1.3, 0.32, 0.5);
+        brow.rotation.z = s*-0.1;
+        brow.castShadow = false;
+      }
+    });
+    /* layered flame crest down the centre of the head */
+    (opt.crest || []).forEach(function(cp){
+      var spike = cone(head, r*0.22, cp[2], crestM, 0, cp[0], cp[1]);
+      spike.rotation.x = -0.4;
+      spike.scale.z = 0.42;
+      spike.castShadow = false;
+      var inner = cone(head, r*0.12, cp[2]*0.62, crestInM, 0, cp[0] - cp[2]*0.1, cp[1] + r*0.1);
+      inner.rotation.x = -0.4;
+      inner.scale.z = 0.42;
+      inner.castShadow = false;
+    });
+    var face = buildFace(head, { toy:true, eyeR:r*0.3, eyeX:r*0.48, eyeY:r*0.16,
+      eyeZ:r*0.82, cheekX:r*0.72, cheekY:-r*0.4, cheekZ:r*0.62,
+      mouthR:r*0.21, mouthY:-r*0.62, mouthZ:r*1.04,
+      lashes:!!opt.lashes, open:!!opt.open, iris:LOOK.iris, eyeColor:0x2c1408 });
+    refs.eyes = face.eyes;
+    if(opt.fang){
+      var fang = cone(head, r*0.07, r*0.26, creamM, r*0.26, -r*0.74, r*1.02);
+      fang.rotation.x = Math.PI;
+      fang.castShadow = false;
+    }
+    if(opt.whiskers){
+      [-1,1].forEach(function(s){
+        var curve = new THREE.CubicBezierCurve3(
+          new THREE.Vector3(s*r*0.42, -r*0.44, r*1.06),
+          new THREE.Vector3(s*r*1.4, -r*0.7, r*1.1),
+          new THREE.Vector3(s*r*1.72, r*0.02, r*0.42),
+          new THREE.Vector3(s*r*1.5, r*0.66, r*0.05));
+        var whisker = add(head, new THREE.TubeGeometry(curve, 24, r*0.042, 8),
+          toy(0xf5c94b, 0.28, 0.45, { emissive:0x9a6a10, emissiveIntensity:0.5 }), 0, 0, 0);
+        whisker.castShadow = false;
+        swayPart(refs, whisker, "z", 0.05, 2.1, s);
+        ball(head, r*0.07, goldM, s*r*1.5, r*0.66, r*0.05).castShadow = false;
+      });
+    }
+    return head;
+  }
+  /* layered scalloped wings: darker back layer + bright front layer,
+     finger struts and a little claw at the tip */
+  function wings(x, y, z, len, base, amp, speed){
+    [-1,1].forEach(function(s){
+      var pivot = new THREE.Group();
+      pivot.position.set(s*x, y, z);
+      pivot.rotation.y = s*0.18;
+      body.add(pivot);
+      var wg = new THREE.Group();
+      wg.scale.x = s;
+      pivot.add(wg);
+      var back = new THREE.Group();
+      back.position.z = -0.045;
+      back.rotation.z = 0.22;
+      back.scale.setScalar(0.84);
+      wg.add(back);
+      wingMesh(back, "dragon", len, LOOK.wingD, 0.97, LOOK.wingD);
+      wingMesh(wg, "dragon", len, LOOK.wing, 0.97, LOOK.wingD);
+      [[0.62,0.42,0.55],[0.48,0.15,0.45],[0.32,-0.08,0.34]].forEach(function(st){
+        var strut = cyl(wg, 0.02, 0.028, len*st[2], toy(LOOK.wingD, 0.45, 0.05),
+          len*st[0]*0.55, len*st[1]*0.55, 0.015);
+        strut.rotation.z = -Math.atan2(st[0], st[1]) + 0.35;
+        strut.castShadow = false;
+      });
+      var claw = cone(wg, 0.045, 0.2, creamM, len*0.98, len*0.62, 0.02);
+      claw.rotation.z = -0.7;
+      claw.castShadow = false;
+      ball(wg, 0.11, skin, 0.02, 0.02, 0.02).castShadow = false;
+      wing(refs, pivot, s, base, amp, speed);
+    });
+  }
+  function arm(side, x, y, z, baseZ, thick, band){
+    var pivot = new THREE.Group();
+    pivot.position.set(x, y, z);
+    body.add(pivot);
+    ball(pivot, 0.21*thick, skin, side*0.05, -0.08, 0, 1, 1.1, 1).castShadow = false;
+    var fore = cyl(pivot, 0.12*thick, 0.1*thick, 0.34, skin, side*0.13, -0.28, 0.03);
+    fore.rotation.z = side*0.3;
+    ball(pivot, 0.145*thick, skin, side*0.2, -0.46, 0.06, 1, 0.92, 1.05).castShadow = false;
+    [-0.075,0,0.075].forEach(function(tx){
+      var claw = cone(pivot, 0.032, 0.14, creamM, side*0.2 + tx, -0.58, 0.1);
+      claw.rotation.x = Math.PI - 0.25;
+      claw.castShadow = false;
+    });
+    if(band){
+      var b = torus(pivot, 0.135*thick, 0.038, goldM, side*0.16, -0.36, 0.04);
+      b.rotation.x = Math.PI/2 - 0.3;
+      b.castShadow = false;
+    }
+    limb(refs, pivot, side, true,
+      { baseZ:baseZ, ampZ:side*0.24, ampX:0.4, phase:side > 0 ? Math.PI : 0, retract:0.3 });
+    return pivot;
+  }
+  function leg(side, x, y, z, sitting, thick, band){
+    var pivot = new THREE.Group();
+    pivot.position.set(x, y, z);
+    body.add(pivot);
+    if(sitting){
+      ball(pivot, 0.31*thick, skin, side*0.14, -0.1, 0.14, 0.88, 0.8, 1.12);
+      var footS = ball(pivot, 0.26, skin, side*0.27, -0.25, 0.46, 0.98, 0.52, 1.32);
+      footS.rotation.y = side*0.4;
+      ball(pivot, 0.175, bellyM, side*0.27, -0.16, 0.5, 0.82, 0.34, 1.05).castShadow = false;
+      [-0.1,0,0.1].forEach(function(tx){
+        ball(pivot, 0.056, creamM, side*0.27 + tx, -0.31, 0.75).castShadow = false;
+      });
+    } else {
+      ball(pivot, 0.29*thick, skin, side*0.05, -0.14, 0, 0.92, 1.18, 0.95);
+      cyl(pivot, 0.135*thick, 0.115*thick, 0.32, skin, side*0.05, -0.38, 0.02);
+      var foot = ball(pivot, 0.25, skinD, side*0.05, -0.58, 0.17, 1.02, 0.5, 1.42);
+      foot.castShadow = false;
+      [-0.11,0,0.11].forEach(function(tx){
+        var claw = cone(pivot, 0.042, 0.18, creamM, side*0.05 + tx, -0.62, 0.48);
+        claw.rotation.x = Math.PI/2 - 0.2;
+        claw.castShadow = false;
+      });
+      if(band){
+        var b = torus(pivot, 0.155*thick, 0.04, goldM, side*0.05, -0.47, 0.03);
+        b.rotation.x = Math.PI/2 - 0.15;
+        b.castShadow = false;
+      }
+    }
+    limb(refs, pivot, side, false,
+      { baseZ:side*(sitting ? 0.3 : 0.08), ampZ:side*0.12, ampX:sitting ? 0.08 : 0.42,
+        phase:side > 0 ? 0.4 : Math.PI + 0.4, retract:0.3 });
+    return pivot;
+  }
+  function tailCurl(side, x, y, z, s, spikes){
+    var tail = new THREE.Group();
+    tail.position.set(x, y, z);
+    body.add(tail);
+    refs.tail = tail;
+    var pts = [[0,0,-0.22,0.23],[0.36,-0.15,-0.42,0.19],[0.7,-0.21,-0.36,0.155],
+               [0.95,-0.13,0.02,0.12],[1.04,0.05,0.38,0.095]];
+    pts.forEach(function(tp,i){
+      ball(tail, tp[3]*s, i % 2 ? skinD : skin, side*tp[0]*s, tp[1]*s, tp[2]*s).castShadow = false;
+      ball(tail, tp[3]*0.72*s, bellyM, side*tp[0]*s, tp[1]*s - tp[3]*0.45*s,
+        tp[2]*s + tp[3]*0.5*s, 0.85, 0.7, 0.8).castShadow = false;
+      if(spikes && i < 4){
+        var spike = cone(tail, 0.065*s, 0.24*s, crestM,
+          side*tp[0]*s, tp[1]*s + tp[3]*s + 0.05, tp[2]*s - 0.04);
+        spike.rotation.x = -0.5;
+        spike.scale.z = 0.45;
+        spike.castShadow = false;
+      }
+    });
+    var flame = flameGroup(tail, side*1.04*s, 0.18*s, 0.44*s, 0.9*s, null, 0xff8a3c);
     refs.flames.push(flame);
     refs.flame = flame.g; refs.flameLight = flame.light;
-    /* scorched rocks at the base */
-    [[-0.85,-0.88,0.42,0.3],[0.88,-0.9,0.3,0.26],[-0.55,-0.95,0.72,0.2],[0.6,-0.94,0.66,0.22],[0,-0.97,0.85,0.16]]
-      .forEach(function(r){
-        var rock = add(body, new THREE.DodecahedronGeometry(r[3], 0), mat(0x4a3a36, 0.9, 0),
-          r[0], r[1], r[2]);
-        rock.scale.y = 0.62;
-        rock.rotation.set(r[0]*2, r[2]*3, 0);
-      });
-    [[-0.4,-0.99,0.9],[0.42,-0.99,0.88]].forEach(function(p){
-      var ember = ball(body, 0.07, mat(0xff7a2a, 0.4, 0, { emissive:0xff5a12, emissiveIntensity:1.8 }),
-        p[0], p[1], p[2], 1, 0.55, 1);
-      ember.castShadow = false;
-    });
-    body.rotation.y = -0.1;
-    return refs;
+    return tail;
   }
-
-  if(stage === 2){
-    /* 幼龍: tiny chubby dragon on all fours, tiny wings, tail flame */
-    refs.mouth = { x:0, y:0.02, z:1.05 };
-    refs.bobAmp = 0.03;
-    var skin2 = mat(0x63c96e, 0.52, 0), belly2 = mat(0xf6e8b8, 0.6, 0);
-    ball(body, 0.58, skin2, 0, -0.34, -0.18, 0.95, 0.88, 1.18);
-    ball(body, 0.44, belly2, 0, -0.5, 0.12, 0.82, 0.78, 1.05).castShadow = false;
-    spotsOn(body, [[-0.3,0.08,-0.35,0.08],[0.28,0.12,-0.55,0.07],[0,0.16,-0.75,0.06]], 0x3f9e4d);
-    /* four short legs */
-    [[-1,true],[1,true],[-1,false],[1,false]].forEach(function(cfg){
-      var s = cfg[0], front = cfg[1];
-      var hip = new THREE.Group();
-      hip.position.set(s*0.42, -0.62, front ? 0.32 : -0.62);
-      body.add(hip);
-      cyl(hip, 0.13, 0.11, 0.4, skin2, 0, -0.16, 0);
-      var foot = ball(hip, 0.15, skin2, 0, -0.38, 0.07, 0.95, 0.55, 1.3);
-      foot.castShadow = false;
-      [-0.08,0,0.08].forEach(function(tx){
-        cone(hip, 0.032, 0.11, mat(0xfff6e0, 0.5, 0), tx, -0.42, 0.26).rotation.x = Math.PI/2;
-      });
-      limb(refs, hip, s, front, { baseZ:s*0.05, ampZ:s*0.05, ampX:0.55,
-        phase:(front ? 0 : Math.PI) + (s > 0 ? Math.PI : 0) });
-    });
-    /* tiny wings */
-    [-1,1].forEach(function(s){
-      var wp = new THREE.Group();
-      wp.position.set(s*0.34, 0.02, -0.42);
-      body.add(wp);
-      var w = wingMesh(wp, "dragon", 0.52, 0xf2b84b, 0.92, 0x3f9e4d);
-      if(s < 0) w.scale.x = -1;
-      wp.rotation.y = s*0.55;
-      wing(refs, wp, s, 0.35, 0.4, 8);
-    });
-    dragonTail(refs, body, 0, -0.42, -0.78,
-      { skin:0x63c96e, skinD:0x3f9e4d, fin:0xf2b84b, flameScale:0.85, flameLight:0xff8a3c });
-    var head2 = dragonHead(refs, body, { y:0.08, z:0.52, r:0.46,
-      skin:0x7dd87e, skinD:0x3f9e4d, snout:0xf6e8b8, horn:0xfdf3dd, hornLen:0.3,
-      fin:0xf2b84b, lashes:true, eyeColor:0x1e5c2a,
-      crest:[[0.42,-0.1,0.22],[0.38,-0.32,0.18]] });
-    refs.head = head2; refs.headBase = { y:0.08, z:0.52 };
-    return refs;
-  }
-
-  if(stage === 3){
-    /* 飛龍: upright, long neck, large wings — it flies */
-    refs.mouth = { x:0, y:0.72, z:0.95 };
-    refs.bobAmp = 0.09; refs.hoverY = 0.14;
-    var skin3 = mat(0x4cb85c, 0.52, 0), belly3 = mat(0xe8f2b8, 0.6, 0);
-    var torso = ball(body, 0.55, skin3, 0, -0.18, -0.08, 0.92, 1.15, 0.95);
-    torso.rotation.x = 0.18;
-    ball(body, 0.42, belly3, 0, -0.24, 0.24, 0.8, 1.1, 0.72).castShadow = false;
-    [-0.02,-0.3,-0.56].forEach(function(gy){
-      var groove = torus(body, 0.36, 0.018, mat(0xb8c98a, 0.6, 0), 0, gy, 0.32);
-      groove.rotation.x = Math.PI/2 - 0.35;
+  function bellyGrooves(cy, cz, r){
+    [-0.19,0,0.19].forEach(function(dy){
+      var groove = torus(body, r*(1 - Math.abs(dy)*0.65), 0.016, toy(0xe0b878, 0.55, 0),
+        0, cy + dy, cz);
+      groove.rotation.x = Math.PI/2 - 0.5;
+      groove.scale.set(1, 1.25, 1);
       groove.castShadow = false;
     });
-    /* long neck */
-    var neck = cyl(body, 0.2, 0.3, 0.72, skin3, 0, 0.48, 0.14);
-    neck.rotation.x = 0.32;
-    ball(body, 0.24, belly3, 0, 0.42, 0.34, 0.8, 1.3, 0.6).castShadow = false;
-    /* back spikes */
-    [[0.62,-0.28,0.3],[0.3,-0.44,0.34],[-0.05,-0.52,0.3],[-0.42,-0.5,0.24]].forEach(function(sp){
-      var spike = cone(body, 0.09, sp[2], mat(0xf2b84b, 0.5, 0.05), 0, sp[0], sp[1]);
-      spike.rotation.x = -0.5;
-      spike.scale.x = 0.55;
-    });
-    /* arms + dangling legs */
-    [-1,1].forEach(function(s){
-      var sh = new THREE.Group();
-      sh.position.set(s*0.44, 0.18, 0.1);
-      body.add(sh);
-      cyl(sh, 0.09, 0.075, 0.44, skin3, s*0.09, -0.2, 0.02).rotation.z = s*0.42;
-      ball(sh, 0.1, skin3, s*0.19, -0.44, 0.04).castShadow = false;
-      [-0.06,0.02,0.1].forEach(function(tx){
-        cone(sh, 0.028, 0.12, mat(0xfff6e0, 0.5, 0), s*0.19 + tx, -0.54, 0.08).rotation.x = Math.PI;
-      });
-      limb(refs, sh, s, true, { baseZ:s*0.3, ampZ:s*0.26, ampX:0.42,
-        phase:s > 0 ? Math.PI : 0 });
-      var hip = new THREE.Group();
-      hip.position.set(s*0.3, -0.62, 0.02);
-      body.add(hip);
-      cyl(hip, 0.14, 0.11, 0.48, skin3, 0, -0.22, 0.02);
-      var foot3 = ball(hip, 0.15, skin3, 0, -0.5, 0.1, 0.95, 0.55, 1.35);
-      foot3.castShadow = false;
-      [-0.08,0,0.08].forEach(function(tx){
-        cone(hip, 0.032, 0.12, mat(0xfff6e0, 0.5, 0), tx, -0.54, 0.3).rotation.x = Math.PI/2;
-      });
-      limb(refs, hip, s, false, { baseZ:s*0.08, ampZ:s*0.07, ampX:0.36,
-        phase:s > 0 ? 0.5 : Math.PI + 0.5 });
-    });
-    /* large wings */
-    [-1,1].forEach(function(s){
-      var wp = new THREE.Group();
-      wp.position.set(s*0.36, 0.34, -0.3);
-      body.add(wp);
-      var w = wingMesh(wp, "dragon", 1.3, 0xf2a83b, 0.94, 0x2e8a46);
-      if(s < 0) w.scale.x = -1;
-      wp.rotation.y = s*0.42;
-      wing(refs, wp, s, 0.3, 0.48, 6.4);
-    });
-    dragonTail(refs, body, 0, -0.66, -0.42,
-      { skin:0x4cb85c, skinD:0x2e8a46, fin:0xf2b84b, spikes:true,
-        flameScale:1.05, flameLight:0xff8a3c,
-        segs:[[0,-0.34,0.2],[0.1,-0.68,0.155],[0.3,-0.94,0.115],[0.58,-1.05,0.085]] });
-    var head3 = dragonHead(refs, body, { y:0.88, z:0.34, r:0.42,
-      skin:0x63c96e, skinD:0x2e8a46, snout:0xf6e8b8, horn:0xf2d492, hornLen:0.44, horn2:true,
-      fin:0xf2b84b, eyeColor:0x1e5c2a,
-      crest:[[0.4,-0.12,0.3],[0.36,-0.34,0.24]] });
-    refs.head = head3; refs.headBase = { y:0.88, z:0.34 };
-    return refs;
+  }
+  function necklace(gemColor, y, z, r){
+    var chain = torus(body, r, 0.034, goldM, 0, y, z);
+    chain.rotation.x = 1.18;
+    chain.castShadow = false;
+    var setting = cone(body, 0.12, 0.22, goldM, 0, y - r*0.78, z + r*0.72);
+    setting.rotation.x = Math.PI;
+    setting.castShadow = false;
+    var gem = add(body, new THREE.OctahedronGeometry(0.15),
+      toy(gemColor, 0.16, 0.25, { emissive:gemColor, emissiveIntensity:0.6 }),
+      0, y - r*0.94, z + r*0.78);
+    gem.scale.y = 1.5;
+    gem.castShadow = false;
+    refs.flames.push({ g:gem, light:null, crystal:true });
   }
 
-  if(stage === 4){
-    /* 巨龍: much larger, gold horns, huge wings, big tail flame —
-       grounded and roaring */
-    refs.mouth = { x:0, y:0.62, z:1.05 };
-    refs.bobAmp = 0.025;
-    var skin4 = mat(0x2e9e57, 0.52, 0), skin4D = mat(0x1e7a42, 0.58, 0);
-    var goldBelly = mat(0xe8c96a, 0.45, 0.25);
-    /* thick legs */
-    [-1,1].forEach(function(s){
-      var hip = new THREE.Group();
-      hip.position.set(s*0.4, -0.42, 0.02);
-      body.add(hip);
-      var thigh = ball(hip, 0.3, skin4, s*0.06, -0.18, 0, 0.95, 1.25, 1.05);
-      thigh.castShadow = false;
-      cyl(hip, 0.16, 0.13, 0.44, skin4, 0, -0.48, 0.02);
-      var foot4 = ball(hip, 0.2, skin4D, 0, -0.72, 0.12, 1, 0.55, 1.45);
-      foot4.castShadow = false;
-      [-0.12,0,0.12].forEach(function(tx){
-        cone(hip, 0.045, 0.2, mat(0xfff6e0, 0.45, 0), tx, -0.76, 0.42).rotation.x = Math.PI/2 - 0.2;
-      });
-      limb(refs, hip, s, false, { baseZ:s*0.05, ampZ:s*0.04, ampX:0.42,
-        phase:s > 0 ? 0 : Math.PI });
-    });
-    /* massive torso with gold belly plates */
-    ball(body, 0.66, skin4, 0, 0.02, -0.1, 1, 1.18, 0.98);
-    ball(body, 0.52, goldBelly, 0, -0.06, 0.3, 0.85, 1.12, 0.7).castShadow = false;
-    [0.34,0.05,-0.26,-0.54].forEach(function(gy){
-      var plate = torus(body, 0.44, 0.028, mat(0xb9822a, 0.4, 0.4), 0, gy, 0.42);
-      plate.rotation.x = Math.PI/2 - 0.3;
-      plate.castShadow = false;
-    });
-    spotsOn(body, [[-0.5,0.5,0.28,0.09],[0.52,0.42,0.3,0.08],[-0.58,-0.1,0.22,0.07]], 0xf2b84b);
-    /* back spikes */
-    [[0.78,-0.34,0.42],[0.42,-0.52,0.46],[0.02,-0.6,0.4],[-0.4,-0.58,0.32]].forEach(function(sp){
-      var spike = cone(body, 0.12, sp[2], mat(0xf2b84b, 0.45, 0.15), 0, sp[0], sp[1]);
-      spike.rotation.x = -0.5;
-      spike.scale.x = 0.55;
-    });
-    /* muscular arms with claws */
-    [-1,1].forEach(function(s){
-      var sh = new THREE.Group();
-      sh.position.set(s*0.58, 0.42, 0.08);
-      body.add(sh);
-      ball(sh, 0.26, skin4, s*0.08, -0.08, 0, 1, 1.2, 1).castShadow = false;
-      cyl(sh, 0.14, 0.11, 0.52, skin4, s*0.16, -0.42, 0.04).rotation.z = s*0.35;
-      ball(sh, 0.15, skin4D, s*0.27, -0.72, 0.08).castShadow = false;
-      [-0.1,0,0.1].forEach(function(tx){
-        cone(sh, 0.04, 0.2, mat(0xfff6e0, 0.45, 0), s*0.27 + tx, -0.88, 0.12).rotation.x = Math.PI - 0.3;
-      });
-      limb(refs, sh, s, true, { baseZ:s*0.28, ampZ:s*0.2, ampX:0.4,
-        phase:s > 0 ? Math.PI : 0 });
-    });
-    /* huge wings raised */
-    [-1,1].forEach(function(s){
-      var wp = new THREE.Group();
-      wp.position.set(s*0.44, 0.58, -0.36);
-      body.add(wp);
-      var w = wingMesh(wp, "dragon", 1.55, 0x2e8a46, 0.96, 0xf2b84b);
-      if(s < 0) w.scale.x = -1;
-      wp.rotation.y = s*0.45;
-      wing(refs, wp, s, 0.42, 0.3, 4.6);
-    });
-    dragonTail(refs, body, 0, -0.52, -0.58,
-      { skin:0x2e9e57, skinD:0x1e7a42, fin:0xf2b84b, spikes:true,
-        flameScale:1.5, flameLight:0xff7a2a,
-        segs:[[0,-0.4,0.26],[0.14,-0.78,0.2],[0.4,-1.05,0.15],[0.74,-1.14,0.11]] });
-    var neck4 = cyl(body, 0.3, 0.42, 0.55, skin4, 0, 0.72, 0.12);
-    neck4.rotation.x = 0.3;
-    var head4 = dragonHead(refs, body, { y:1.02, z:0.36, r:0.5,
-      skin:0x35a85e, skinD:0x1e7a42, snout:0xe8c96a, horn:0xf5b921, hornLen:0.66, horn2:true,
-      fin:0xf2b84b, brow:true, teeth:true, eyeColor:0x7a2a12,
-      crest:[[0.48,-0.14,0.4],[0.44,-0.4,0.32]] });
-    refs.head = head4; refs.headBase = { y:1.02, z:0.36 };
-    return refs;
-  }
-
-  /* 傳說神龍: blue-gold serpentine legend, whiskers, glowing crystal
-     wings, drifting among clouds */
-  refs.mouth = { x:0, y:0.72, z:0.95 };
-  refs.bobAmp = 0.1; refs.hoverY = 0.18;
-  var skin5 = mat(0x2a7fd8, 0.45, 0.08), skin5D = mat(0x1a5ca8, 0.5, 0.08);
-  var gold5 = mat(0xf5c94b, 0.32, 0.4);
-  /* serpentine body: tapering spheres along an S-curve */
-  var curvePts = [
-    [0, 0.62, 0.18, 0.34], [0.05, 0.28, 0.05, 0.4], [-0.12, -0.08, -0.05, 0.42],
-    [-0.38, -0.42, -0.12, 0.38], [-0.3, -0.74, 0.05, 0.32], [0.12, -0.88, 0.22, 0.26],
-    [0.52, -0.78, 0.3, 0.2], [0.78, -0.52, 0.28, 0.15], [0.88, -0.2, 0.18, 0.11]
-  ];
-  curvePts.forEach(function(p, i){
-    ball(body, p[3], i % 2 ? skin5D : skin5, p[0], p[1], p[2]);
-    ball(body, p[3]*0.78, gold5, p[0], p[1] - p[3]*0.32, p[2] + p[3]*0.55, 0.85, 0.8, 0.7).castShadow = false;
-    if(i < 7){
-      var spike = cone(body, 0.09, 0.34 - i*0.02, mat(0x6fe3ff, 0.35, 0.1,
-        { emissive:0x1db8d8, emissiveIntensity:0.9 }), p[0], p[1] + p[3]*0.95, p[2] - p[3]*0.4);
-      spike.rotation.x = -0.5;
-      spike.scale.x = 0.5;
-      spike.castShadow = false;
+  if(stage === 1){
+    /* 龍蛋: baby dragon peeking out of its cracked spotted egg,
+       tiny arms gripping the shell rim, flame dancing on its head */
+    refs.egg = true;
+    refs.mouth = { x:0, y:0.28, z:0.62 };
+    refs.bobAmp = 0.03;
+    var pts = [];
+    [[0.01,-0.98],[0.55,-0.92],[0.84,-0.62],[0.94,-0.18],[0.9,0.14],[0.78,0.3]]
+      .forEach(function(p){ pts.push(new THREE.Vector2(p[0], p[1])); });
+    var egg = add(body, new THREE.LatheGeometry(pts, 44),
+      new THREE.MeshStandardMaterial({ map:dragonEggTexture(), roughness:0.34, metalness:0.03 }),
+      0, -0.04, 0, 0.96, 0.96, 0.96);
+    refs.eggMesh = egg;
+    /* jagged shell rim */
+    for(var ri = 0; ri < 11; ri++){
+      var ra = ri/11 * Math.PI*2;
+      var shard = cone(body, 0.13, 0.24 + (ri % 3)*0.09, creamM,
+        Math.sin(ra)*0.74, 0.3, Math.cos(ra)*0.74);
+      shard.rotation.set(Math.cos(ra)*0.35, 0, -Math.sin(ra)*0.35);
+      shard.scale.z = 0.55;
+      shard.castShadow = false;
     }
-  });
-  /* glowing rune spots */
-  [[-0.3,0.42,0.34],[0.3,0.05,0.3],[-0.62,-0.3,0.18],[0.05,-0.68,0.42]].forEach(function(p){
-    ball(body, 0.06, mat(0x9ff3ff, 0.25, 0, { emissive:0x35c8e8, emissiveIntensity:1.8 }),
-      p[0], p[1], p[2]).castShadow = false;
-  });
-  /* small arms + legs with gold claws */
-  [[-1,0.32,0.3],[1,0.32,0.3],[-1,-0.52,0.18],[1,-0.6,0.3]].forEach(function(cfg, i){
-    var s = cfg[0];
-    var sh = new THREE.Group();
-    sh.position.set(s*0.38, cfg[1], cfg[2]);
-    body.add(sh);
-    cyl(sh, 0.09, 0.07, 0.42, skin5, s*0.1, -0.18, 0.02).rotation.z = s*0.5;
-    ball(sh, 0.1, skin5D, s*0.21, -0.4, 0.05).castShadow = false;
-    [-0.07,0.01,0.09].forEach(function(tx){
-      cone(sh, 0.032, 0.16, gold5, s*0.21 + tx, -0.54, 0.09).rotation.x = Math.PI - 0.25;
+    /* fallen shell cap beside the egg */
+    var cap = ball(body, 0.34, creamM, 0.92, -0.86, 0.42, 1, 0.55, 1);
+    cap.rotation.z = 0.5;
+    ball(body, 0.13, toy(0xf4543a, 0.45, 0), 0.86, -0.72, 0.62, 1, 0.5, 1).castShadow = false;
+    /* the baby: big head, tiny horns, arms on the rim */
+    var head1 = makeHead(0, 0.56, 0.12, 0.5, { hornLen:0.24, lashes:true, open:true,
+      crest:[[0.42,-0.12,0.3],[0.36,-0.34,0.22]] });
+    [-1,1].forEach(function(s){
+      var a = ball(body, 0.13, skin, s*0.52, 0.22, 0.5, 0.85, 1.15, 0.9);
+      a.rotation.z = s*0.5;
+      a.castShadow = false;
+      [-0.06,0.02,0.1].forEach(function(tx){
+        ball(body, 0.04, creamM, s*0.58 + tx, 0.1, 0.62).castShadow = false;
+      });
     });
-    limb(refs, sh, s, i < 2, { baseZ:s*0.3, ampZ:s*0.22, ampX:0.4,
-      phase:(i < 2 ? 0 : Math.PI) + (s > 0 ? Math.PI : 0) });
+    var flame1 = flameGroup(head1, 0, 0.52, -0.05, 0.85, null, 0xff8a3c);
+    refs.flames.push(flame1);
+    refs.flame = flame1.g; refs.flameLight = flame1.light;
+    [[-0.88,-0.9,0.4,0.3],[0.9,-0.92,0.28,0.25],[-0.56,-0.96,0.72,0.2],
+     [0.58,-0.95,0.68,0.21],[-0.98,-0.93,-0.2,0.24],[0.98,-0.93,-0.25,0.22]]
+    .forEach(function(r){
+      var rock = add(body, new THREE.DodecahedronGeometry(r[3], 0), toy(0x4a3a36, 0.85, 0),
+        r[0], r[1], r[2]);
+      rock.scale.y = 0.62;
+      rock.rotation.set(r[0]*2, r[2]*3, 0);
+    });
+    [[-0.42,-1.0,0.9],[0.4,-1.0,0.9],[0.02,-1.01,0.97]].forEach(function(p){
+      var ember = ball(body, 0.07, toy(0xff7a2a, 0.4, 0,
+        { emissive:0xff5a12, emissiveIntensity:1.9 }), p[0], p[1], p[2], 1, 0.55, 1);
+      ember.castShadow = false;
+    });
+    return refs;
+  }
+  if(stage === 2){
+    /* 幼龍: chubby sitting peach baby, nub wings, tail curled round */
+    refs.mouth = { x:0, y:0.1, z:0.8 };
+    refs.bobAmp = 0.03;
+    ball(body, 0.6, skin, 0, -0.42, -0.1, 1.02, 0.96, 0.96);
+    ball(body, 0.47, bellyM, 0, -0.48, 0.24, 0.88, 1.05, 0.75).castShadow = false;
+    bellyGrooves(-0.46, 0.28, 0.39);
+    spotsOn(body, [[-0.44,-0.06,0.32,0.085],[0.46,-0.14,0.28,0.075],[-0.52,-0.42,0.2,0.065]],
+      LOOK.skinD, 0.45);
+    wings(0.42, 0.08, -0.42, 0.66, 0.6, 0.45, 8.5);
+    arm(-1, -0.52, -0.22, 0.2, -0.55, 1, false);
+    arm(1, 0.52, -0.22, 0.2, 0.55, 1, false);
+    leg(-1, -0.36, -0.68, 0.14, true, 1.05, false);
+    leg(1, 0.36, -0.68, 0.14, true, 1.05, false);
+    tailCurl(1, 0.26, -0.64, -0.44, 0.95, false);
+    makeHead(0, 0.44, 0.16, 0.57, { hornLen:0.32, lashes:true, open:true, fang:true,
+      crest:[[0.52,-0.14,0.36],[0.46,-0.38,0.27]] });
+    return refs;
+  }
+  if(stage === 3){
+    /* 飛龍: slim upright flyer, big layered wings, flame crest and
+       glowing chest emblem, legs dangling */
+    refs.mouth = { x:0, y:0.44, z:0.82 };
+    refs.bobAmp = 0.09; refs.hoverY = 0.14;
+    ball(body, 0.53, skin, 0, -0.24, -0.06, 0.94, 1.2, 0.92);
+    ball(body, 0.43, bellyM, 0, -0.3, 0.24, 0.84, 1.16, 0.72).castShadow = false;
+    bellyGrooves(-0.36, 0.28, 0.36);
+    var emblem = cone(body, 0.14, 0.36, crestM, 0, 0.06, 0.52);
+    emblem.scale.z = 0.35;
+    emblem.castShadow = false;
+    var emblemIn = cone(body, 0.075, 0.23, crestInM, 0, 0.02, 0.56);
+    emblemIn.scale.z = 0.35;
+    emblemIn.castShadow = false;
+    cyl(body, 0.21, 0.29, 0.42, skin, 0, 0.34, 0.06);
+    /* flame collar */
+    for(var ci = 0; ci < 7; ci++){
+      var ca = -1.1 + ci*0.37;
+      var collar = cone(body, 0.09, 0.3, ci % 2 ? crestInM : crestM,
+        Math.sin(ca)*0.34, 0.32 - Math.abs(Math.sin(ca))*0.05, Math.cos(ca)*0.3 - 0.04);
+      collar.rotation.set(0.5, 0, -Math.sin(ca)*0.7);
+      collar.scale.z = 0.5;
+      collar.castShadow = false;
+    }
+    wings(0.38, 0.2, -0.36, 1.34, 0.1, 0.52, 6.4);
+    arm(-1, -0.5, 0.0, 0.14, -0.9, 0.95, false);
+    arm(1, 0.5, 0.0, 0.14, 0.9, 0.95, false);
+    leg(-1, -0.3, -0.64, 0.06, false, 0.95, false);
+    leg(1, 0.3, -0.64, 0.06, false, 0.95, false);
+    tailCurl(1, 0.2, -0.7, -0.42, 1.05, true);
+    makeHead(0, 0.7, 0.18, 0.53, { hornLen:0.48, horn2:true, open:true, fang:true,
+      crest:[[0.5,-0.12,0.46],[0.44,-0.36,0.38],[0.35,-0.56,0.29]] });
+    return refs;
+  }
+  if(stage === 4){
+    /* 巨龍: bulky grounded giant, huge raised wings, big curved gold
+       horns, ruby necklace and gold bands */
+    refs.mouth = { x:0, y:0.54, z:0.88 };
+    refs.bobAmp = 0.025;
+    ball(body, 0.68, skin, 0, -0.08, -0.08, 1.04, 1.16, 0.98);
+    ball(body, 0.55, bellyM, 0, -0.16, 0.32, 0.88, 1.14, 0.74).castShadow = false;
+    bellyGrooves(-0.22, 0.36, 0.45);
+    spotsOn(body, [[-0.56,0.34,0.32,0.095],[0.58,0.26,0.28,0.085]], LOOK.crest, 0.45);
+    cyl(body, 0.28, 0.38, 0.46, skin, 0, 0.52, 0.08);
+    necklace(0xe83a4d, 0.44, 0.32, 0.41);
+    wings(0.48, 0.36, -0.42, 1.46, 0.24, 0.34, 4.8);
+    arm(-1, -0.64, 0.22, 0.12, -0.45, 1.35, true);
+    arm(1, 0.64, 0.22, 0.12, 0.45, 1.35, true);
+    leg(-1, -0.4, -0.52, 0.06, false, 1.3, true);
+    leg(1, 0.4, -0.52, 0.06, false, 1.3, true);
+    tailCurl(1, 0.28, -0.58, -0.52, 1.2, true);
+    makeHead(0, 0.86, 0.2, 0.55, { hornLen:0.72, horn2:true, brow:true, fang:true,
+      crest:[[0.52,-0.14,0.54],[0.46,-0.4,0.44],[0.37,-0.62,0.33]] });
+    return refs;
+  }
+  /* 傳說神龍: crimson legend — deep red body, gold curved horns and
+     whiskers, gold-red flame mane and layered wings, floating red
+     crystals and flame orbs, warm clouds at its feet */
+  refs.mouth = { x:0, y:0.48, z:0.84 };
+  refs.bobAmp = 0.1; refs.hoverY = 0.18;
+  ball(body, 0.56, skin, 0, -0.2, -0.06, 0.96, 1.2, 0.92);
+  ball(body, 0.46, bellyM, 0, -0.26, 0.26, 0.85, 1.16, 0.72).castShadow = false;
+  bellyGrooves(-0.32, 0.3, 0.39);
+  [[-0.37,0.16,0.37],[0.39,-0.04,0.35],[-0.41,-0.36,0.29]].forEach(function(p){
+    ball(body, 0.055, toy(0xffd964, 0.25, 0.3,
+      { emissive:0xe89a1e, emissiveIntensity:1.6 }), p[0], p[1], p[2]).castShadow = false;
   });
-  /* crystal wings */
+  cyl(body, 0.22, 0.3, 0.42, skin, 0, 0.38, 0.06);
+  necklace(0xff2a3a, 0.36, 0.32, 0.39);
+  wings(0.42, 0.26, -0.36, 1.46, 0.26, 0.42, 5.2);
+  arm(-1, -0.54, 0.06, 0.14, -0.62, 1.1, true);
+  arm(1, 0.54, 0.06, 0.14, 0.62, 1.1, true);
+  leg(-1, -0.32, -0.6, 0.06, false, 1.1, true);
+  leg(1, 0.32, -0.6, 0.06, false, 1.1, true);
+  tailCurl(1, 0.22, -0.66, -0.44, 1.1, true);
+  var head5 = makeHead(0, 0.74, 0.18, 0.54, { hornLen:0.66, horn2:true, lashes:true,
+    whiskers:true, open:true,
+    crest:[[0.52,-0.12,0.58],[0.46,-0.38,0.48],[0.37,-0.6,0.37]] });
+  /* flame mane fanning behind the head, gold over crimson */
   [-1,1].forEach(function(s){
-    var wp = new THREE.Group();
-    wp.position.set(s*0.3, 0.52, -0.28);
-    body.add(wp);
-    var w = wingMesh(wp, "crystal", 1.45, 0x7dd3fc, 0.55, 0xf5c94b);
-    if(s < 0) w.scale.x = -1;
-    wp.rotation.y = s*0.4;
-    wing(refs, wp, s, 0.34, 0.34, 5);
+    [0.34,0.06,-0.22].forEach(function(my,i){
+      var mane = cone(head5, 0.12, 0.58 - i*0.08, i % 2 ? crestInM : crestM,
+        s*(0.44 + i*0.06), my, -0.38);
+      mane.rotation.set(-0.55, 0, s*-0.85);
+      mane.scale.z = 0.42;
+      mane.castShadow = false;
+      var maneIn = cone(head5, 0.065, 0.38 - i*0.05, crestInM,
+        s*(0.44 + i*0.06), my - 0.04, -0.3);
+      maneIn.rotation.set(-0.55, 0, s*-0.85);
+      maneIn.scale.z = 0.42;
+      maneIn.castShadow = false;
+    });
   });
-  /* tail fin + blue flame */
-  var tail5 = new THREE.Group();
-  tail5.position.set(0.88, -0.2, 0.18);
-  body.add(tail5);
-  refs.tail = tail5;
-  var fin5 = cone(tail5, 0.2, 0.55, mat(0x6fe3ff, 0.35, 0.1,
-    { emissive:0x1db8d8, emissiveIntensity:0.8 }), 0.1, 0.16, 0);
-  fin5.rotation.z = -0.7;
-  fin5.scale.z = 0.3;
-  var flame5 = flameGroup(tail5, 0.22, 0.34, 0, 0.95,
-    [0x2fb9ff, 0x6fe3ff, 0xe8fbff], 0x4fd8ff);
-  refs.flames.push(flame5);
-  /* clouds drifting at the base */
-  [[-0.72,-0.92,0.3,0.34],[0.05,-1.0,0.42,0.4],[0.8,-0.9,0.34,0.3],[-0.35,-0.82,-0.3,0.28],[0.55,-0.98,-0.25,0.26]]
-    .forEach(function(cl, i){
-      var cloud = new THREE.Group();
-      cloud.position.set(cl[0], cl[1], cl[2]);
-      body.add(cloud);
-      var cm = mat(0xfff6e0, 0.85, 0);
-      ball(cloud, cl[3], cm, 0, 0, 0, 1.35, 0.55, 1).castShadow = false;
-      ball(cloud, cl[3]*0.7, cm, cl[3]*0.75, cl[3]*0.22, 0.05, 1.2, 0.6, 1).castShadow = false;
-      ball(cloud, cl[3]*0.6, cm, -cl[3]*0.8, cl[3]*0.15, -0.03, 1.2, 0.55, 1).castShadow = false;
-      var swirl = torus(cloud, cl[3]*0.42, cl[3]*0.11, mat(0xf5d98a, 0.6, 0.2),
-        cl[3]*0.3, cl[3]*0.1, cl[3]*0.72, Math.PI*1.5);
-      swirl.castShadow = false;
-      swayPart(refs, cloud, "z", 0.03, 1.4, i*1.7);
-    });
-  var head5 = dragonHead(refs, body, { y:0.92, z:0.34, r:0.44,
-    skin:0x3a9ae8, skinD:0x1a5ca8, snout:0xf5e3b8, horn:0xf5c94b, hornLen:0.6, horn2:true,
-    fin:0x6fe3ff, whiskers:true, eyeColor:0x14486b,
-    crest:[[0.44,-0.14,0.42],[0.4,-0.38,0.34],[0.34,-0.58,0.26]] });
-  refs.head = head5; refs.headBase = { y:0.92, z:0.34 };
-  /* gold mane spikes behind the head */
-  [-1,1].forEach(function(s){
-    [0.3,0.05,-0.2].forEach(function(my, i){
-      var mane = cone(head5, 0.09, 0.44 - i*0.06, gold5, s*(0.34 + i*0.05), my, -0.34);
-      mane.rotation.set(-0.7, 0, s*-0.65);
-      mane.scale.x = 0.55;
-    });
+  /* floating red crystals + flame orbs */
+  [[-1.08,0.58,0.15,0.17],[1.1,0.32,0.05,0.14],[-0.95,-0.22,0.3,0.12],[0.98,0.88,-0.1,0.11]]
+  .forEach(function(cp){
+    var crystal = add(body, new THREE.OctahedronGeometry(cp[3]),
+      toy(0xe83a4d, 0.18, 0.2, { emissive:0xb8122a, emissiveIntensity:1.15 }),
+      cp[0], cp[1], cp[2]);
+    crystal.scale.y = 1.6;
+    crystal.castShadow = false;
+    refs.flames.push({ g:crystal, light:null, crystal:true });
+    swayPart(refs, crystal, "y", 0.5, 1.3, cp[0]*3);
+  });
+  [[-1.0,0.05,0.35],[1.02,0.62,0.3]].forEach(function(op,i){
+    var orb = flameGroup(body, op[0], op[1], op[2], 0.55, null, null);
+    refs.flames.push(orb);
+    swayPart(refs, orb.g, "z", 0.12, 1.8, i*2.2);
+  });
+  /* warm clouds drifting at the base */
+  [[-0.7,-1.02,0.28,0.33],[0.02,-1.1,0.42,0.39],[0.76,-1.0,0.3,0.3],
+   [-0.34,-0.94,-0.32,0.27],[0.52,-1.06,-0.28,0.25]].forEach(function(cl,i){
+    var cloud = new THREE.Group();
+    cloud.position.set(cl[0], cl[1], cl[2]);
+    body.add(cloud);
+    var cm = toy(0xfff1dc, 0.8, 0);
+    ball(cloud, cl[3], cm, 0, 0, 0, 1.35, 0.55, 1).castShadow = false;
+    ball(cloud, cl[3]*0.7, cm, cl[3]*0.75, cl[3]*0.22, 0.05, 1.2, 0.6, 1).castShadow = false;
+    ball(cloud, cl[3]*0.6, cm, -cl[3]*0.8, cl[3]*0.15, -0.03, 1.2, 0.55, 1).castShadow = false;
+    swayPart(refs, cloud, "z", 0.03, 1.4, i*1.7);
   });
   return refs;
 }
@@ -1790,8 +1938,13 @@ function buildPet(pet, stage){
    (stage 1 uses body space); body = [scarfY, scarfZ, scarfR,
    capeY, capeZ, medalY, medalZ]; s = overall scale. */
 var ACC_ANCHORS = {
-  turtle: { head:[0.72,0.42,0.8,0.82,0.76], body:[0.38,0.8,0.36,0.42,-1.18,0.34,0.78], s:1,
-            eggHead:[0.92,0.16,0.98,1.02,0.98], eggBody:[-0.28,0.05,0.72,0.1,-0.72,-0.1,0.1] },
+  turtle: [
+    { head:[0.95,0.58,0.62,1.04,0.98], body:[-0.05,0.1,0.62,0.12,-0.7,0.0,0.35], s:0.95 },
+    { head:[0.52,0.08,0.52,0.6,0.54], body:[0.02,0.3,0.42,0.06,-0.62,-0.02,0.5], s:0.95 },
+    { head:[0.53,0.08,0.53,0.61,0.55], body:[-0.02,0.3,0.42,0.02,-0.66,-0.06,0.52], s:0.95 },
+    { head:[0.5,0.08,0.5,0.58,0.52], body:[0.1,0.3,0.44,0.14,-0.7,0.06,0.54], s:0.95 },
+    { head:[0.51,0.08,0.51,0.59,0.53], body:[0.08,0.3,0.44,0.12,-0.72,0.04,0.54], s:0.95 }
+  ],
   fairy: [
     { head:[0.62,-0.08,0.56,0.72,0.68], body:[-0.42,0.18,0.52,-0.1,-0.62,-0.3,0.0], s:0.9 },
     { head:[0.66,0.1,0.48,0.78,0.72], body:[-0.02,0.3,0.4,0.05,-0.5,-0.05,0.42], s:0.9 },
@@ -1801,17 +1954,15 @@ var ACC_ANCHORS = {
   ],
   dragon: [
     { head:[0.92,0.1,0.86,1.04,1.0], body:[-0.3,0.08,0.7,0.05,-0.72,-0.14,0.14], s:0.95 },
-    { head:[0.5,0.1,0.5,0.62,0.56], body:[-0.05,0.42,0.5,0.05,-0.85,-0.12,0.62], s:0.9 },
-    { head:[0.46,0.08,0.46,0.58,0.52], body:[0.32,0.3,0.38,0.3,-0.55,0.26,0.48], s:0.88 },
-    { head:[0.56,0.14,0.54,0.7,0.64], body:[0.48,0.42,0.5,0.46,-0.72,0.42,0.62], s:1.02 },
-    { head:[0.5,0.1,0.5,0.64,0.58], body:[0.44,0.34,0.4,0.42,-0.6,0.4,0.52], s:0.92 }
+    { head:[0.52,0.1,0.52,0.6,0.54], body:[0.0,0.34,0.5,0.04,-0.8,-0.06,0.6], s:0.95 },
+    { head:[0.48,0.1,0.48,0.56,0.5], body:[0.28,0.3,0.4,0.28,-0.6,0.24,0.52], s:0.9 },
+    { head:[0.5,0.1,0.5,0.58,0.52], body:[0.42,0.36,0.46,0.4,-0.72,0.38,0.6], s:1.0 },
+    { head:[0.49,0.1,0.49,0.57,0.51], body:[0.34,0.32,0.42,0.32,-0.64,0.3,0.54], s:0.92 }
   ]
 };
 function accAnchors(pet, stage){
-  if(pet === "fairy" || pet === "dragon") return ACC_ANCHORS[pet][clamp(stage,1,5)-1];
-  var t = ACC_ANCHORS.turtle;
-  return stage === 1 ? { head:t.eggHead, body:t.eggBody, s:1 }
-                     : { head:t.head, body:t.body, s:1 };
+  var A = ACC_ANCHORS[pet] || ACC_ANCHORS.turtle;
+  return A[clamp(stage,1,5)-1];
 }
 function buildAccessory(acc, pet, stage){
   var A = accAnchors(pet, stage);
