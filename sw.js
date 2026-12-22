@@ -1,8 +1,9 @@
-/* 破產清盤Quiz service worker (v4.6.4)
+/* 破產清盤Quiz service worker (v4.7.12)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
-   scope is the whole app directory (the site root on external hosting) and it controls the main page. All shell URLs
+   scope is the whole app directory (whatever prefix the public link
+   is served under) and it controls the main page. All shell URLs
    below are relative to this file.
 
    Update policy — participants must never be stuck on an old build:
@@ -16,11 +17,11 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v4.6.4";
+var CACHE_VERSION = "bo-quiz-v4.7.12";
 var SHELL = [
   "./",
   "index.html",
-  "manifest.webmanifest",
+  "assets/manifest.webmanifest",
   "assets/pwa/icon-180.png",
   "assets/pwa/icon-192.png",
   "assets/pwa/icon-512.png",
