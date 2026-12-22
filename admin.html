@@ -35,6 +35,11 @@
   .anon{color:var(--soft);font-weight:700}
   .when{white-space:normal;min-width:118px}
   .empty{padding:22px;text-align:center;font-weight:800;color:var(--soft)}
+  .trend{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+  .trend div{flex:1;text-align:center;font-size:.78rem;font-weight:800;color:var(--soft)}
+  .trend i{display:block;background:var(--btn);border-radius:6px 6px 0 0;margin:0 auto 4px;width:70%;min-height:3px}
+  .trend b{display:block;color:var(--ink);font-size:.95rem}
+  button.del{background:transparent;color:var(--bad);border:2px solid var(--bad);min-height:36px;padding:4px 12px}
   @media (max-width:860px){
     table,thead,tbody,tr,td{display:block;width:100%}
     thead{display:none}
@@ -62,6 +67,7 @@
 
   <section id="panel" hidden>
     <div class="summary" id="summary"></div>
+    <div class="card" id="trendCard" hidden><b>📈 過去 7 日活躍（每日裝置數）</b><div class="trend" id="trend"></div></div>
     <div class="card">
       <div class="row">
         <input class="grow" type="search" id="search" placeholder="🔍 搜尋暱稱／寵物" aria-label="搜尋暱稱或寵物">
@@ -86,6 +92,7 @@
 "use strict";
 var PW_KEY = "boqAdminPw";
 var players = [];
+var trend = [];
 
 function $(id){ return document.getElementById(id); }
 function esc(s){
@@ -139,6 +146,15 @@ function render(){
     "<div><b>" + active24 + "</b>過去 24 小時玩過</div>" +
     "<div><b>" + active7 + "</b>過去 7 日玩過</div>";
 
+  var tc = $("trendCard");
+  if (trend.length) {
+    tc.hidden = false;
+    var maxA = Math.max.apply(null, trend.map(function(t){ return t.active; }).concat([1]));
+    $("trend").innerHTML = trend.map(function(t){
+      return "<div><b>" + t.active + "</b><i style='height:" + Math.max(3, Math.round(t.active / maxA * 64)) + "px'></i>" +
+        esc(t.date.slice(5)) + "</div>";
+    }).join("");
+  } else tc.hidden = true;
   var list = visiblePlayers();
   if(!list.length){
     $("tableWrap").innerHTML = '<div class="card empty">' +
@@ -151,7 +167,7 @@ function render(){
     "<th class='num'>答題</th><th class='num'>答啱</th><th class='num'>準確率</th>" +
     "<th class='num'>最佳分數</th><th class='num'>掌握（總）</th>" +
     "<th class='num'>👤個人</th><th class='num'>🏢公司</th><th class='num'>錯題</th>" +
-    "<th>寵物</th><th class='num'>金幣</th><th>版本</th><th>裝置</th>" +
+    "<th>寵物</th><th class='num'>金幣</th><th>版本</th><th>裝置</th><th>操作</th>" +
     "</tr></thead><tbody>";
   list.forEach(function(p){
     var m = p.mastered || {};
@@ -172,6 +188,7 @@ function render(){
       "<td data-label='金幣' class='num'>🪙 " + (p.coins || 0) + "</td>" +
       "<td data-label='版本'>" + esc(p.appVersion || "—") + "</td>" +
       "<td data-label='裝置'>" + (p.standalone ? "📱 主畫面" : "🌐 瀏覽器") + "</td>" +
+      "<td data-label='操作'><button type='button' class='del' data-del='" + esc(p.deviceId || "") + "'>🗑️ 刪除</button></td>" +
       "</tr>";
   });
   $("tableWrap").innerHTML = html + "</tbody></table>";
@@ -189,6 +206,7 @@ function load(pw){
     })
     .then(function(data){
       players = Array.isArray(data.players) ? data.players : [];
+      trend = Array.isArray(data.trend) ? data.trend : [];
       try{ sessionStorage.setItem(PW_KEY, pw); }catch(e){}
       $("loginCard").hidden = true;
       $("panel").hidden = false;
@@ -247,6 +265,27 @@ $("logoutBtn").addEventListener("click", function(){
   $("panel").hidden = true;
   $("loginCard").hidden = false;
   $("pw").value = "";
+});
+function deletePlayer(deviceId){
+  if (!deviceId) return;
+  var p = players.filter(function(x){ return x.deviceId === deviceId; })[0];
+  if (!window.confirm("刪除「" + ((p && p.nickname) || "匿名") + "」嘅回報紀錄？玩家自己部機嘅進度唔受影響。")) return;
+  var pw = "";
+  try{ pw = sessionStorage.getItem(PW_KEY) || ""; }catch(e){}
+  fetch("api/admin", { method:"DELETE",
+    headers:{ "x-admin-password": pw, "Content-Type":"application/json" },
+    body: JSON.stringify({ deviceId: deviceId }), cache:"no-store" })
+    .then(function(res){
+      if (!res.ok) throw new Error("刪除失敗（HTTP " + res.status + "）");
+      players = players.filter(function(x){ return x.deviceId !== deviceId; });
+      $("panelMsg").textContent = "已刪除一位參加者嘅回報紀錄。";
+      render();
+    })
+    .catch(function(err){ $("panelMsg").textContent = err.message || "刪除失敗，請再試。"; });
+}
+$("tableWrap").addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-del]") : null;
+  if (b) deletePlayer(b.getAttribute("data-del"));
 });
 $("search").addEventListener("input", render);
 $("sort").addEventListener("change", render);

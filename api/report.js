@@ -17,6 +17,13 @@
 "use strict";
 
 var OPEN_THROTTLE_MS = 5 * 60 * 1000;
+var REPORT_MIN_INTERVAL_MS = 2000; /* v4.7.21 anti-spam rate limit per device */
+function hkDateKey(ts) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong",
+      year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ts));
+  } catch (e) { return new Date(ts).toISOString().slice(0, 10); }
+}
 var MAX_BODY_BYTES = 8192;
 
 var _redis = require("./_redis");
@@ -158,8 +165,14 @@ async function handler(req, res) {
   var now = Date.now();
   var key = "boq:player:" + data.deviceId;
   try {
-    var got = await redisPipeline(cfg, [["HMGET", key, "firstSeen", "opens", "lastOpenAt"]]);
+    var got = await redisPipeline(cfg, [["HMGET", key, "firstSeen", "opens", "lastOpenAt", "lastReportAt"]]);
     var existing = got[0] || [];
+    var lastReportAt = existing[3] ? Number(existing[3]) || 0 : 0;
+    if (lastReportAt && now - lastReportAt < REPORT_MIN_INTERVAL_MS) {
+      res.setHeader("Retry-After", "2");
+      res.status(429).json({ ok: false, error: "rate_limited" });
+      return;
+    }
     var firstSeen = existing[0] ? Number(existing[0]) || now : now;
     var opens = existing[1] ? Number(existing[1]) || 0 : 0;
     var lastOpenAt = existing[2] ? Number(existing[2]) || 0 : 0;
@@ -175,8 +188,11 @@ async function handler(req, res) {
         "firstSeen", String(firstSeen),
         "lastSeen", String(now),
         "opens", String(opens),
-        "lastOpenAt", String(lastOpenAt)],
-      ["SADD", "boq:players", data.deviceId]
+        "lastOpenAt", String(lastOpenAt),
+        "lastReportAt", String(now)],
+      ["SADD", "boq:players", data.deviceId],
+      ["SADD", "boq:active:" + hkDateKey(now), data.deviceId],
+      ["EXPIRE", "boq:active:" + hkDateKey(now), "2592000"]
     ]);
     res.status(200).json({ ok: true, opens: opens, firstSeen: firstSeen, lastSeen: now });
   } catch (e) {
