@@ -1,4 +1,4 @@
-/* 破產清盤Quiz service worker (v4.7.22)
+/* 破產清盤Quiz service worker (v4.7.24)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
@@ -18,7 +18,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v4.7.22";
+var CACHE_VERSION = "bo-quiz-v4.7.26";
 var SHELL = [
   "./",
   "index.html",
@@ -28,17 +28,21 @@ var SHELL = [
   "assets/pwa/icon-512.png",
   "assets/pwa/icon-maskable-192.png",
   "assets/pwa/icon-maskable-512.png",
-  "assets/pets/fairy.svg",
-  "assets/pets/dragon-1.webp",
-  "assets/pets/dragon-2.webp",
-  "assets/pets/dragon-3.webp",
-  "assets/pets/dragon-4.webp",
-  "assets/pets/dragon-5.webp",
-  "assets/pets/turtle-1.webp",
-  "assets/pets/turtle-2.webp",
-  "assets/pets/turtle-3.webp",
-  "assets/pets/turtle-4.webp",
-  "assets/pets/turtle-5.webp"
+  "assets/battle2d/pet-fairy-1.webp",
+  "assets/battle2d/pet-fairy-2.webp",
+  "assets/battle2d/pet-fairy-3.webp",
+  "assets/battle2d/pet-fairy-4.webp",
+  "assets/battle2d/pet-fairy-5.webp",
+  "assets/battle2d/pet-dragon-1.webp",
+  "assets/battle2d/pet-dragon-2.webp",
+  "assets/battle2d/pet-dragon-3.webp",
+  "assets/battle2d/pet-dragon-4.webp",
+  "assets/battle2d/pet-dragon-5.webp",
+  "assets/battle2d/pet-turtle-1.webp",
+  "assets/battle2d/pet-turtle-2.webp",
+  "assets/battle2d/pet-turtle-3.webp",
+  "assets/battle2d/pet-turtle-4.webp",
+  "assets/battle2d/pet-turtle-5.webp"
 ];
 
 self.addEventListener("install", function (event) {
