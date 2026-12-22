@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<!-- PWA (v4.7.12): add to iPhone home screen -> standalone full-screen app.
+<!-- PWA (v4.7.18): add to iPhone home screen -> standalone full-screen app.
      The service worker (sw.js) sits beside this file so its scope covers
      the whole app; manifest + icons live under assets/. All paths are
      relative so the public link works under any prefix. iOS uses the
@@ -2886,14 +2886,14 @@
   .portal-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
   .portal-head h2{margin:0;font-size:1.15rem;flex:1}
   .topic-card.acolony{background:linear-gradient(165deg,#1d9e7f,#083f34 74%);border-color:#06382c;color:#e6f7ef}
-  .topic-card.acourt{background:linear-gradient(165deg,#6d3bbf,#1d1038 74%);border-color:#120826;color:#f0eafd}
-  .topic-card.aexile{background:linear-gradient(165deg,#c2542b,#4a2410 74%);border-color:#331806;color:#fbeee2}
+  .topic-card.acourt{background:linear-gradient(165deg,#b45309,#134e4a 78%);border-color:#451a03;color:#fff8e7}
+  .topic-card.aexile{background:linear-gradient(165deg,#7c3aed,#111827 78%);border-color:#0b0618;color:#f5f0ff}
   .topic-card.acolony .topic-name{color:#a7f3d0}
-  .topic-card.acourt .topic-name{color:#a5f3fc}
-  .topic-card.aexile .topic-name{color:#ffd9a8}
+  .topic-card.acourt .topic-name{color:#fde68a}
+  .topic-card.aexile .topic-name{color:#f0abfc}
   .topic-card.acolony .btn-play{background:linear-gradient(180deg,#1d9e7f,#0e6e5c);color:#fff;box-shadow:0 6px 0 #06382c}
-  .topic-card.acourt .btn-play{background:linear-gradient(180deg,#6d3bbf,#4c2a8f);color:#fff;box-shadow:0 6px 0 #120826}
-  .topic-card.aexile .btn-play{background:linear-gradient(180deg,#c2542b,#9a4a2e);color:#fff;box-shadow:0 6px 0 #331806}
+  .topic-card.acourt .btn-play{background:linear-gradient(180deg,#d97706,#92400e);color:#fff;box-shadow:0 6px 0 #451a03}
+  .topic-card.aexile .btn-play{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;box-shadow:0 6px 0 #0b0618}
   .today-chooser{margin:-4px 0 12px;padding:12px;border-radius:18px;border:2.5px solid var(--line);background:var(--paper2)}
   .today-chooser h3{margin:0 0 8px;font-size:1rem}
   .today-side-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -2944,61 +2944,61 @@
   body.theme-acolony .journey{background:rgba(239,250,244,.97);color:#0a2e24;border-color:#8fd4ba}
   @media (prefers-color-scheme: dark){ body.theme-acolony .journey{background:#0a2e24;color:#e6f7ef;border-color:#1d6e58} body.theme-acolony .journey-top .to-go{color:#a7f3d0} }
   /* ⚖️👽 Cap. 32H interstellar court: indigo violet + hologram cyan */
-  body.theme-acourt{--moss-ink:#4c2a8f;--forest:#4c2a8f;--forest-d:#1d1038;--moss:#6d3bbf;--leaf:#a5f3fc;--leaf-l:#cff6fd;--teal:#6d3bbf;--teal-d:#4c2a8f;--paper:#f4f1fd;--paper2:#e3dcfa;--line:#b3a6e0;--ink:#241847;--ink-soft:#5a4d85;--good-bg:#dcfce7;--bad-bg:#ffe4e6;--qcard-bg:linear-gradient(165deg,#1d1038,#4c2a8f 130%);--qcard-line:#a5f3fc;--qcard-ink:#ffffff;--qcard-sub:#a5f3fc;background:linear-gradient(180deg,#120826 0%,#1d1038 150px,#241847 151px,#38206e 100%)}
-  @media (prefers-color-scheme: dark){ body.theme-acourt{--moss-ink:#a5f3fc;--paper:#1d1038;--paper2:#2a1a52;--line:#4c2a8f;--ink:#f0eafd;--ink-soft:#b3a6e0;--good-bg:#0f3524;--bad-bg:#3d1526} }
-  body.theme-acourt .title-strip h1{color:#cff6fd;text-shadow:0 2px 0 rgba(0,0,0,.5)}
-  body.theme-acourt .title-strip h1 .en{color:#a5f3fc}
-  body.theme-acourt .title-strip p{color:#dcd2fa}
-  body.theme-acourt .firefly{background:#cff6fd;box-shadow:0 0 10px 3px rgba(165,243,252,.8)}
-  body.theme-acourt .map-card{background:linear-gradient(180deg,#4c2a8f,#1d1038 78%,#120826);border-color:#0a0518}
-  body.theme-acourt .map-head h2{color:#a5f3fc}
-  body.theme-acourt .map-head .treasures{border-color:rgba(165,243,252,.55);color:#f0eafd}
-  body.theme-acourt .battle-arena{background:linear-gradient(135deg,#1d1038,#4c2a8f 55%,#7a5a1e);border-color:#0a0518}
-  body.theme-acourt .battle-stage{background:linear-gradient(180deg,rgba(165,243,252,.14) 0%,rgba(29,16,56,.05) 52%,rgba(0,0,0,.3) 100%)}
-  body.theme-acourt .arena-ground{background:linear-gradient(180deg,#6d5aa8 0 14%,#4c3a85 15%,#382a66 60%,#241a4a 100%);border-top:2px solid rgba(207,246,253,.4)}
+  body.theme-acourt{--moss-ink:#92400e;--forest:#92400e;--forest-d:#134e4a;--moss:#b45309;--leaf:#fcd34d;--leaf-l:#fef3c7;--teal:#b45309;--teal-d:#92400e;--paper:#fdf6e9;--paper2:#f5e6c8;--line:#e0c08a;--ink:#3b2410;--ink-soft:#7a5c3e;--good-bg:#dcfce7;--bad-bg:#ffe4e6;--qcard-bg:linear-gradient(165deg,#134e4a,#92400e 130%);--qcard-line:#fcd34d;--qcard-ink:#ffffff;--qcard-sub:#fcd34d;background:linear-gradient(180deg,#451a03 0%,#134e4a 150px,#3b2410 151px,#7c4a1e 100%)}
+  @media (prefers-color-scheme: dark){ body.theme-acourt{--moss-ink:#fcd34d;--paper:#134e4a;--paper2:#5b3410;--line:#92400e;--ink:#fff8e7;--ink-soft:#e0c08a;--good-bg:#0f3524;--bad-bg:#3d1526} }
+  body.theme-acourt .title-strip h1{color:#fef3c7;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+  body.theme-acourt .title-strip h1 .en{color:#fcd34d}
+  body.theme-acourt .title-strip p{color:#fdf0d5}
+  body.theme-acourt .firefly{background:#fef3c7;box-shadow:0 0 10px 3px rgba(252,211,77,.8)}
+  body.theme-acourt .map-card{background:linear-gradient(180deg,#92400e,#134e4a 78%,#451a03);border-color:#2b1402}
+  body.theme-acourt .map-head h2{color:#fcd34d}
+  body.theme-acourt .map-head .treasures{border-color:rgba(252,211,77,.55);color:#fff8e7}
+  body.theme-acourt .battle-arena{background:linear-gradient(135deg,#134e4a,#92400e 55%,#f2c94c);border-color:#2b1402}
+  body.theme-acourt .battle-stage{background:linear-gradient(180deg,rgba(252,211,77,.14) 0%,rgba(29,16,56,.05) 52%,rgba(0,0,0,.3) 100%)}
+  body.theme-acourt .arena-ground{background:linear-gradient(180deg,#e8c48a 0 14%,#c98f4e 15%,#a66a2e 60%,#7c4a1e 100%);border-top:2px solid rgba(255,243,207,.4)}
   body.theme-acourt .fighter-avatar{background:none}
-  body.theme-acourt .xpbar i{background:repeating-linear-gradient(45deg,#a5f3fc 0 14px,#6d3bbf 14px 28px)}
-  body.theme-acourt .strip-track i{background:repeating-linear-gradient(45deg,#a5f3fc 0 10px,#6d3bbf 10px 20px)}
-  body.theme-acourt .lb-track i{background:repeating-linear-gradient(45deg,#a5f3fc 0 10px,#6d3bbf 10px 20px)}
-  body.theme-acourt .lb-cp.done{background:radial-gradient(circle at 32% 30%,#cff6fd,#6d3bbf 75%);border-color:#4c2a8f}
-  body.theme-acourt .stone.done{background:radial-gradient(circle at 32% 30%,#cff6fd,#6d3bbf 75%);border-color:#4c2a8f}
-  body.theme-acourt .cp.done .cp-ico{background:radial-gradient(circle at 32% 28%,#cff6fd,#6d3bbf 78%);border-color:#a5f3fc;box-shadow:0 0 10px rgba(165,243,252,.6)}
-  body.theme-acourt .cp.done .cp-info b{color:#a5f3fc}
-  body.theme-acourt .cp.done .cp-state{background:#6d3bbf;color:#fff}
-  body.theme-acourt .btn-play{background:linear-gradient(180deg,#6d3bbf,#4c2a8f);color:#fff;box-shadow:0 6px 0 #120826}
-  body.theme-acourt .btn-play:active{box-shadow:0 2px 0 #120826}
-  body.theme-acourt .btn-navy{background:linear-gradient(180deg,#6d3bbf,#4c2a8f);color:#fff;box-shadow:0 6px 0 #120826}
-  body.theme-acourt .btn-navy:active{box-shadow:0 2px 0 #120826}
-  body.theme-acourt .journey{background:rgba(244,241,253,.97);color:#241847;border-color:#b3a6e0}
-  @media (prefers-color-scheme: dark){ body.theme-acourt .journey{background:#1d1038;color:#f0eafd;border-color:#4c2a8f} body.theme-acourt .journey-top .to-go{color:#a5f3fc} }
+  body.theme-acourt .xpbar i{background:repeating-linear-gradient(45deg,#fcd34d 0 14px,#b45309 14px 28px)}
+  body.theme-acourt .strip-track i{background:repeating-linear-gradient(45deg,#fcd34d 0 10px,#b45309 10px 20px)}
+  body.theme-acourt .lb-track i{background:repeating-linear-gradient(45deg,#fcd34d 0 10px,#b45309 10px 20px)}
+  body.theme-acourt .lb-cp.done{background:radial-gradient(circle at 32% 30%,#fef3c7,#b45309 75%);border-color:#92400e}
+  body.theme-acourt .stone.done{background:radial-gradient(circle at 32% 30%,#fef3c7,#b45309 75%);border-color:#92400e}
+  body.theme-acourt .cp.done .cp-ico{background:radial-gradient(circle at 32% 28%,#fef3c7,#b45309 78%);border-color:#fcd34d;box-shadow:0 0 10px rgba(252,211,77,.6)}
+  body.theme-acourt .cp.done .cp-info b{color:#fcd34d}
+  body.theme-acourt .cp.done .cp-state{background:#b45309;color:#fff}
+  body.theme-acourt .btn-play{background:linear-gradient(180deg,#b45309,#92400e);color:#fff;box-shadow:0 6px 0 #451a03}
+  body.theme-acourt .btn-play:active{box-shadow:0 2px 0 #451a03}
+  body.theme-acourt .btn-navy{background:linear-gradient(180deg,#b45309,#92400e);color:#fff;box-shadow:0 6px 0 #451a03}
+  body.theme-acourt .btn-navy:active{box-shadow:0 2px 0 #451a03}
+  body.theme-acourt .journey{background:rgba(244,241,253,.97);color:#3b2410;border-color:#e0c08a}
+  @media (prefers-color-scheme: dark){ body.theme-acourt .journey{background:#134e4a;color:#fff8e7;border-color:#92400e} body.theme-acourt .journey-top .to-go{color:#fcd34d} }
   /* 🚀 董事取消資格 exiled from the colony: rust desert planet */
-  body.theme-aexile{--moss-ink:#9a4a2e;--forest:#9a4a2e;--forest-d:#4a2410;--moss:#c2542b;--leaf:#e8b04b;--leaf-l:#ffe3ae;--teal:#c2542b;--teal-d:#9a4a2e;--paper:#eef7fa;--paper2:#dceef4;--line:#d9ae8c;--ink:#3d2010;--ink-soft:#3d6577;--good-bg:#dcfce7;--bad-bg:#ffe4e6;--qcard-bg:linear-gradient(165deg,#4a2410,#9a4a2e 130%);--qcard-line:#e8b04b;--qcard-ink:#ffffff;--qcard-sub:#ffd9a8;background:linear-gradient(180deg,#2a1508 0%,#4a2410 150px,#5c2e14 151px,#6e3a1a 100%)}
-  @media (prefers-color-scheme: dark){ body.theme-aexile{--moss-ink:#ffd9a8;--paper:#3d2010;--paper2:#4d2a14;--line:#1d5a70;--ink:#fbeee2;--ink-soft:#a8d4e2;--good-bg:#0f3524;--bad-bg:#3d1526} }
-  body.theme-aexile .title-strip h1{color:#ffe9d2;text-shadow:0 2px 0 rgba(0,0,0,.5)}
-  body.theme-aexile .title-strip h1 .en{color:#e8b04b}
-  body.theme-aexile .title-strip p{color:#f7d9bd}
-  body.theme-aexile .firefly{background:#ffe3ae;box-shadow:0 0 10px 3px rgba(232,176,75,.8)}
-  body.theme-aexile .map-card{background:linear-gradient(180deg,#9a4a2e,#4a2410 78%,#2a1508);border-color:#1d0d044}
-  body.theme-aexile .map-head h2{color:#ffd9a8}
-  body.theme-aexile .map-head .treasures{border-color:rgba(255,217,168,.55);color:#fbeee2}
-  body.theme-aexile .battle-arena{background:linear-gradient(135deg,#4a2410,#9a4a2e 55%,#7a3418);border-color:#1d0d044}
-  body.theme-aexile .battle-stage{background:linear-gradient(180deg,rgba(255,217,168,.16) 0%,rgba(74,36,16,.05) 52%,rgba(0,0,0,.3) 100%)}
-  body.theme-aexile .arena-ground{background:linear-gradient(180deg,#f3d9bd 0 14%,#dfae82 15%,#c98a5a 60%,#55727c 100%);border-top:2px solid rgba(255,217,212,.55)}
+  body.theme-aexile{--moss-ink:#9d174d;--forest:#9d174d;--forest-d:#12082b;--moss:#db2777;--leaf:#22d3ee;--leaf-l:#a5f3fc;--teal:#db2777;--teal-d:#9d174d;--paper:#f5f0ff;--paper2:#e9e2fb;--line:#c4b5fd;--ink:#1e1033;--ink-soft:#5b4a86;--good-bg:#dcfce7;--bad-bg:#ffe4e6;--qcard-bg:linear-gradient(165deg,#12082b,#9d174d 130%);--qcard-line:#22d3ee;--qcard-ink:#ffffff;--qcard-sub:#f0abfc;background:linear-gradient(180deg,#0b0618 0%,#12082b 150px,#1e1033 151px,#2a1650 100%)}
+  @media (prefers-color-scheme: dark){ body.theme-aexile{--moss-ink:#f0abfc;--paper:#1e1033;--paper2:#241243;--line:#4c1d95;--ink:#f5f0ff;--ink-soft:#c4b5fd;--good-bg:#0f3524;--bad-bg:#3d1526} }
+  body.theme-aexile .title-strip h1{color:#fae8ff;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+  body.theme-aexile .title-strip h1 .en{color:#22d3ee}
+  body.theme-aexile .title-strip p{color:#e9d5ff}
+  body.theme-aexile .firefly{background:#a5f3fc;box-shadow:0 0 10px 3px rgba(34,211,238,.8)}
+  body.theme-aexile .map-card{background:linear-gradient(180deg,#9d174d,#12082b 78%,#0b0618);border-color:#0b0618}
+  body.theme-aexile .map-head h2{color:#f0abfc}
+  body.theme-aexile .map-head .treasures{border-color:rgba(240,171,252,.55);color:#f5f0ff}
+  body.theme-aexile .battle-arena{background:linear-gradient(135deg,#12082b,#9d174d 55%,#7c3aed);border-color:#0b0618}
+  body.theme-aexile .battle-stage{background:linear-gradient(180deg,rgba(240,171,252,.16) 0%,rgba(59,20,112,.05) 52%,rgba(0,0,0,.3) 100%)}
+  body.theme-aexile .arena-ground{background:linear-gradient(180deg,#2a1650 0 14%,#1e1033 15%,#170a30 60%,#0b0618 100%);border-top:2px solid rgba(165,243,252,.55)}
   body.theme-aexile .fighter-avatar{background:none}
-  body.theme-aexile .xpbar i{background:repeating-linear-gradient(45deg,#e8b04b 0 14px,#c2542b 14px 28px)}
-  body.theme-aexile .strip-track i{background:repeating-linear-gradient(45deg,#e8b04b 0 10px,#c2542b 10px 20px)}
-  body.theme-aexile .lb-track i{background:repeating-linear-gradient(45deg,#e8b04b 0 10px,#c2542b 10px 20px)}
-  body.theme-aexile .lb-cp.done{background:radial-gradient(circle at 32% 30%,#ffe3ae,#c2542b 75%);border-color:#9a4a2e}
-  body.theme-aexile .stone.done{background:radial-gradient(circle at 32% 30%,#ffe3ae,#c2542b 75%);border-color:#9a4a2e}
-  body.theme-aexile .cp.done .cp-ico{background:radial-gradient(circle at 32% 28%,#ffe3ae,#c2542b 78%);border-color:#e8b04b;box-shadow:0 0 10px rgba(232,176,75,.6)}
-  body.theme-aexile .cp.done .cp-info b{color:#ffd9a8}
-  body.theme-aexile .cp.done .cp-state{background:#c2542b;color:#fff}
-  body.theme-aexile .btn-play{background:linear-gradient(180deg,#c2542b,#9a4a2e);color:#fff;box-shadow:0 6px 0 #331806}
-  body.theme-aexile .btn-play:active{box-shadow:0 2px 0 #331806}
-  body.theme-aexile .btn-navy{background:linear-gradient(180deg,#c2542b,#9a4a2e);color:#fff;box-shadow:0 6px 0 #331806}
-  body.theme-aexile .btn-navy:active{box-shadow:0 2px 0 #331806}
-  body.theme-aexile .journey{background:rgba(253,247,240,.97);color:#3d2010;border-color:#d9ae8c}
-  @media (prefers-color-scheme: dark){ body.theme-aexile .journey{background:#3d2010;color:#fbeee2;border-color:#1d5a70} body.theme-aexile .journey-top .to-go{color:#ffd9a8} }
+  body.theme-aexile .xpbar i{background:repeating-linear-gradient(45deg,#22d3ee 0 14px,#db2777 14px 28px)}
+  body.theme-aexile .strip-track i{background:repeating-linear-gradient(45deg,#22d3ee 0 10px,#db2777 10px 20px)}
+  body.theme-aexile .lb-track i{background:repeating-linear-gradient(45deg,#22d3ee 0 10px,#db2777 10px 20px)}
+  body.theme-aexile .lb-cp.done{background:radial-gradient(circle at 32% 30%,#a5f3fc,#db2777 75%);border-color:#9d174d}
+  body.theme-aexile .stone.done{background:radial-gradient(circle at 32% 30%,#a5f3fc,#db2777 75%);border-color:#9d174d}
+  body.theme-aexile .cp.done .cp-ico{background:radial-gradient(circle at 32% 28%,#a5f3fc,#db2777 78%);border-color:#22d3ee;box-shadow:0 0 10px rgba(34,211,238,.6)}
+  body.theme-aexile .cp.done .cp-info b{color:#f0abfc}
+  body.theme-aexile .cp.done .cp-state{background:#db2777;color:#fff}
+  body.theme-aexile .btn-play{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;box-shadow:0 6px 0 #0b0618}
+  body.theme-aexile .btn-play:active{box-shadow:0 2px 0 #0b0618}
+  body.theme-aexile .btn-navy{background:linear-gradient(180deg,#db2777,#9d174d);color:#fff;box-shadow:0 6px 0 #0b0618}
+  body.theme-aexile .btn-navy:active{box-shadow:0 2px 0 #0b0618}
+  body.theme-aexile .journey{background:rgba(253,247,240,.97);color:#1e1033;border-color:#c4b5fd}
+  @media (prefers-color-scheme: dark){ body.theme-aexile .journey{background:#1e1033;color:#f5f0ff;border-color:#4c1d95} body.theme-aexile .journey-top .to-go{color:#f0abfc} }
 
   /* ===== v4.2.0 tidy-up: clipping, small screens, reading size, report ===== */
   :root{--read-scale:1}
@@ -3670,8 +3670,8 @@
   body.is-playing.theme-space::before,body.is-sc-boss.theme-space::before{background-image:url(assets/battle2d/bg-space.webp)}
   body.is-playing.theme-ocean::before,body.is-sc-boss.theme-ocean::before{background-image:url(assets/battle2d/bg-ocean.webp)}
   body.is-playing.theme-acolony::before,body.is-sc-boss.theme-acolony::before{background-image:url(assets/battle2d/bg-alien.webp)}
-  body.is-playing.theme-acourt::before,body.is-sc-boss.theme-acourt::before{background-image:url(assets/battle2d/bg-court.webp)}
-  body.is-playing.theme-aexile::before,body.is-sc-boss.theme-aexile::before{background-image:url(assets/battle2d/bg-exile.webp)}
+  body.is-playing.theme-acourt::before,body.is-sc-boss.theme-acourt::before{background-image:url(assets/battle2d/bg-steamcity.webp)}
+  body.is-playing.theme-aexile::before,body.is-sc-boss.theme-aexile::before{background-image:url(assets/battle2d/bg-cyberwaste.webp)}
   body.is-playing::after,body.is-sc-boss::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(2,10,6,.42),rgba(2,10,6,0) 22%,rgba(2,10,6,0) 58%,rgba(2,10,6,.55) 100%)}
   body.is-playing .title-strip,body.is-sc-boss .title-strip,
@@ -5384,18 +5384,18 @@ body.is-playing #answerArea .btnrow{display:none !important}
       </span>
     </div>
     <div class="topic-card acourt topic-row">
-      <span class="topic-emoji" aria-hidden="true">⚖️</span>
+      <span class="topic-emoji" aria-hidden="true">⚙️</span>
       <span class="topic-main"><b class="topic-name">Cap. 32H 公司（清盤）規則</b><span class="topic-prog" id="topicProgCap32h">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32h')">星際法庭 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32h')">蒸氣龐克天空城 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap32h')">📚 總覽（225）</button>
         <span class="topic-wrong-pill" id="topicWrongCap32h">📕 錯題 0</span>
       </span>
     </div>
     <div class="topic-card aexile topic-row">
-      <span class="topic-emoji" aria-hidden="true">🚀</span>
+      <span class="topic-emoji" aria-hidden="true">🤖</span>
       <span class="topic-main"><b class="topic-name">董事取消資格 32I／32J／32K</b><span class="topic-prog" id="topicProgCap32d">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32d')">流放星球 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32d')">賽博龐克廢土 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap32d')">📚 總覽（17）</button>
         <span class="topic-wrong-pill" id="topicWrongCap32d">📕 錯題 0</span>
@@ -5854,7 +5854,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.12</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.18</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -5901,7 +5901,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
     <p class="set-note">音樂跟 checkpoint 場景變，Boss 戰加速。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.7.12<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.7.18<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <div class="btnrow"><button type="button" class="btn btn-sun" onclick="closeSettings()">完成</button></div>
@@ -5954,8 +5954,8 @@ body.is-playing #answerArea .btnrow{display:none !important}
       <button type="button" class="filter-chip" id="statsTabCap6a" onclick="renderStats('cap6a')">🚀 Cap. 6A</button>
       <button type="button" class="filter-chip" id="statsTabCap6e" onclick="renderStats('cap6e')">🌊 Cap. 6E</button>
       <button type="button" class="filter-chip" id="statsTabCap32" onclick="renderStats('cap32')">👽 Cap. 32</button>
-      <button type="button" class="filter-chip" id="statsTabCap32h" onclick="renderStats('cap32h')">⚖️ Cap. 32H</button>
-      <button type="button" class="filter-chip" id="statsTabCap32d" onclick="renderStats('cap32d')">🚀 董事取消資格</button>
+      <button type="button" class="filter-chip" id="statsTabCap32h" onclick="renderStats('cap32h')">⚙️ Cap. 32H</button>
+      <button type="button" class="filter-chip" id="statsTabCap32d" onclick="renderStats('cap32d')">🤖 董事取消資格</button>
     </div>
     <p class="mastery-rule">🏆 掌握 = 隔開答啱兩次（隔最少9題或重開app）；答錯跌返學習中，要重新隔開答啱兩次。</p>
     <div id="statsBody"></div>
@@ -6310,6 +6310,18 @@ var MONSTERS_CAP6 = [
   {name:"貓頭鷹巫師", en:"Owl Warlock", emoji:"🦉", color:"#d9b38c", bg:"radial-gradient(circle at 32% 28%,#ffedcb,#8a5a1e 78%)", cry:"我讀過晒所有條文，你呢？", defeat:"合上魔法書，飛上樹梢！", attack:"揮翼掟出一道勁風！"},
   {name:"骷髏守衛", en:"Skeleton Guard", emoji:"💀", color:"#e8e8e8", bg:"radial-gradient(circle at 32% 28%,#ffffff,#7a7a7a 78%)", cry:"咔咔咔…我守呢度好耐喇！", defeat:"散做一堆骨頭，咔咔跌低！", attack:"抌出骨頭棒打你！"},
   {name:"食人花怪", en:"Man-eating Flower", emoji:"🌺", color:"#ff9ecf", bg:"radial-gradient(circle at 32% 28%,#ffe0f0,#c2187a 78%)", cry:"我啲花瓣靚唔靚？行近啲睇吓…", defeat:"花瓣合上，縮返入花莖！", attack:"張大花口想咬你一啖！"}
+];
+var BOSSES_CAP6 = [
+  {name:"巨型蘑菇王", en:"Mushroom Monster", emoji:"🍄", color:"#ff9d9d", boss:true},
+  {name:"千年樹精王", en:"Treant Elder", emoji:"🌳", color:"#8fe3a5", boss:true},
+  {name:"沼澤史萊姆王", en:"Slime", emoji:"👾", color:"#7ee787", boss:true},
+  {name:"草原影牙狼王", en:"Shadow Wolf", emoji:"🐺", color:"#c3cad6", boss:true},
+  {name:"守寶巨龍王", en:"Forest Dragon", emoji:"🐉", color:"#6fe3c1", boss:true},
+  {name:"大巫師貓頭鷹", en:"Owl Warlock", emoji:"🦉", color:"#d9b38c", boss:true},
+  {name:"水晶石魔像王", en:"Stone Golem", emoji:"🗿", color:"#b8c4cc", boss:true},
+  {name:"蜂后女皇", en:"Stinger Bee Queen", emoji:"🐝", color:"#ffe066", boss:true},
+  {name:"九尾影狐妖王", en:"Shadow Fox", emoji:"🦊", color:"#ffbe78", boss:true},
+  {name:"森林魔龍王", en:"Forest Dragon", emoji:"🐲", color:"#ff6b5e", boss:true}
 ];
 var PAWN_SVG_CAP6 = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><polygon points="20,1 27,13 13,13" fill="#7c5cd6"/><rect x="12" y="12" width="16" height="3" rx="1.5" fill="#5b3fb8"/><circle cx="20" cy="21" r="7.5" fill="#f2c79b"/><path d="M12.5 20a7.5 7.5 0 0 1 15 0c-4.5 1.6-10.5 1.6-15 0z" fill="#4a2f8f"/><circle cx="17.2" cy="21.5" r="1" fill="#26221f"/><circle cx="22.8" cy="21.5" r="1" fill="#26221f"/><path d="M17.8 25q2.2 1.6 4.4 0" stroke="#b3713f" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M13 30q7-3.5 14 0l2 11H11z" fill="#2e7d46"/><polygon points="20,31 18,35 20,40 22,35" fill="#ffd964"/><rect x="26" y="30" width="2.6" height="12" rx="1.3" fill="#7a4a21"/><circle cx="27.3" cy="28.5" r="3" fill="#ffd964" stroke="#b97f06" stroke-width="1.2"/></svg>';
 
@@ -6855,7 +6867,7 @@ function tileAnswerOf(q){ return q.a || String(q.n).replace(/\.$/, ""); }
    Looking a provision up mid-question (全條例總覽 / topic overview /
    original text) marks that question looked-up: a correct answer then
    earns no score, coins, exp or mastery — it is practice only. */
-var APP_VERSION = "4.7.12";
+var APP_VERSION = "4.7.18";
 var ELEMENTS = {
   grass:{ icon:"🌿", name:"草屬性", cls:"el-grass", beats:"water" },
   fire:{ icon:"🔥", name:"火屬性", cls:"el-fire", beats:"grass" },
@@ -7352,87 +7364,9 @@ function tileHintText(q){
   if(TOPIC === "cap6a") return "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟 🚀";
   if(TOPIC === "cap6e") return "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟 ⛵";
   if(TOPIC === "cap32") return "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟 👽";
-  if(TOPIC === "cap32h") return "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟 ⚖️";
-  if(TOPIC === "cap32d"){
-    var chap = q && q.chap === "cap32i" ? "Cap. 32I《公司（取消資格令）規例》" :
-               q && q.chap === "cap32j" ? "Cap. 32J《公司（董事行為操守報告）規例》" :
-               "Cap. 32K《公司（董事資格的取消）法律程序規則》";
-    return "🧩 呢條係 " + chap + " 嘅" + (q && q.chap === "cap32k" ? " rule" : " section") + " 幾？撳磚砌返個編號出嚟 🚀";
-  }
-  return "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟 🧙";
-}
-function segIndexOf(score){
-  var s = 0;
-  for(var i=0;i<CHECKPOINTS.length;i++){ if(score >= THRESHOLDS[i+1]) s = i+1; }
-  return Math.min(s, CHECKPOINTS.length-1);
-}
-function treasuresOpened(){ var n=0; for(var i=0;i<CHECKPOINTS.length;i++){ if(G.score >= THRESHOLDS[i+1]) n++; } return n; }
-/* The old rank / promotion system is gone: the player's chosen pet is
-   the battle hero in every topic and evolution replaces promotion. */
-/* ================= Turn-based HP battle + Boss battles + skills =================
-   No timer: every question is one turn. The player has 10 blood drops
-   for the whole run; a wrong answer lets the monster attack and costs
-   1 drop, and at 0 drops it is GAME OVER. Normal monsters have 1 HP
-   (one correct answer defeats them, HP bar over the stage); a Boss
-   battle starts after every 10 correct answers — bigger, named, 3 HP,
-   red HP bar, fought across consecutive questions (correct = 1 HP
-   damage, 2 HP with the fireball / plasma skill). Beating a Boss pays
-   bonus points and a treasure, restores 2 blood drops (max 10) and
-   unlocks the next stage. Skills belong to the turtle (water-cannon
-   flavour, same three mechanics) and unlock by evolution
-   stage or mastered-provision count: a double-damage attack (2 HP to
-   a Boss, 3-question cooldown), healing (restore 1 drop, once per
-   Boss battle) and a shield that blocks one blood loss. Boss art /
-   scenes reuse the base monster's `en` key, recoloured by `color`. */
-var BOSSES_CAP6 = [
-  {name:"巨型蘑菇王", en:"Mushroom Monster", emoji:"🍄", color:"#ff9d9d", boss:true},
-  {name:"千年樹精王", en:"Treant Elder", emoji:"🌳", color:"#8fe3a5", boss:true},
-  {name:"沼澤史萊姆王", en:"Slime", emoji:"👾", color:"#7ee787", boss:true},
-  {name:"草原影牙狼王", en:"Shadow Wolf", emoji:"🐺", color:"#c3cad6", boss:true},
-  {name:"守寶巨龍王", en:"Forest Dragon", emoji:"🐉", color:"#6fe3c1", boss:true},
-  {name:"大巫師貓頭鷹", en:"Owl Warlock", emoji:"🦉", color:"#d9b38c", boss:true},
-  {name:"水晶石魔像王", en:"Stone Golem", emoji:"🗿", color:"#b8c4cc", boss:true},
-  {name:"蜂后女皇", en:"Stinger Bee Queen", emoji:"🐝", color:"#ffe066", boss:true},
-  {name:"九尾影狐妖王", en:"Shadow Fox", emoji:"🦊", color:"#ffbe78", boss:true},
-  {name:"森林魔龍王", en:"Forest Dragon", emoji:"🐲", color:"#ff6b5e", boss:true}
-];
-/* Evolution progress box in the map card (replaces the old promotion
-   box): pet stage + level, experience towards the next level, and the
-   level the next evolution needs. Evolution is level-only
-   (Lv.15 / 30 / 45 / 60); mastered count no longer gates it. */
-function renderRank(){
-  var hr = $("hudRank"), ri = $("rankIcon"), rn = $("rankName");
-  var rnext = $("rankNext"), rfill = $("rankFill"), rtext = $("rankText");
-  var prn = $("playerRankName");
-  if(typeof PET === "undefined" || typeof petDef !== "function" || !petDef(PET.chosen)){
-    if(hr) hr.textContent = "🐾 未揀寵物";
-    if(ri) ri.textContent = "🐾";
-    if(rn) rn.textContent = "未揀寵物";
-    if(rnext) rnext.textContent = "揀一隻寵物開始";
-    if(rfill) rfill.style.width = "0%";
-    if(rtext) rtext.textContent = "進化進度 —";
-    if(prn) prn.textContent = "🐾 寵物（你）";
-    return;
-  }
-  var def = petDef(PET.chosen), st = petState(PET.chosen);
-  var info = petLevelInfo(st), evo = petEvoInfo(st);
-  var stageName = def.stages[st.stage - 1];
-  if(hr) hr.textContent = def.icon + " " + stageName + " Lv." + info.level;
-  if(ri) ri.textContent = def.icon;
-  if(rn) rn.textContent = stageName + " · Lv." + info.level + " · 第 " + st.stage + " / 5 階段";
-  if(prn) prn.textContent = stageName + " Lv." + info.level;
-  if(rfill) rfill.style.width = info.pct + "%";
-  if(rtext) rtext.textContent = "⭐ Lv." + info.level + " 經驗 " + info.into + "/" + info.need +
-    " · 差 " + info.toNext + " 升 Lv." + (info.level + 1);
-  if(rnext) rnext.textContent = evo.final
-    ? "👑 最終形態"
-    : evo.ready
-      ? "✨ 可以進化做" + def.stages[st.stage] + "！"
-      : "Lv." + evo.reqLevel + " 進化：" + def.stages[st.stage] + "（差 " + evo.levelsLeft + " 級）";
-  var fr = $("finalRankLine");
-  if(fr && G.finished) fr.textContent = totalScore(G) + " 分 · " + def.icon + " " + stageName +
-    " Lv." + info.level + "（第 " + st.stage + " 階段） · " + THEME.treasureWord + " " +
-    treasuresOpened() + " / " + CHECKPOINTS.length + bonusTxt();
+  if(TOPIC === "cap32h") return "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟 ⚙️";
+  if(TOPIC === "cap32d") return "🧩 呢條係幾號？撳磚砌返個編號出嚟 🤖";
+  return "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟 🌲";
 }
 function bonusTxt(){ return G.bonus > 0 ? " · 👑 Boss 獎分 +" + G.bonus : ""; }
 
@@ -8397,91 +8331,91 @@ var BOSSES_CAP32 = [
 var PAWN_SVG_CAP32 = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><ellipse cx="20" cy="26" rx="17" ry="6" fill="#5b6b80"/><ellipse cx="20" cy="23" rx="15" ry="5" fill="#8fb8ff"/><path d="M11 22 a9 8 0 0 1 18 0 Z" fill="#b7f0c9"/><circle cx="20" cy="15" r="3" fill="#0e8a6d"/><circle cx="9" cy="27" r="2" fill="#ffd964"/><circle cx="20" cy="29" r="2" fill="#ff8a7d"/><circle cx="31" cy="27" r="2" fill="#ffd964"/><polygon points="14,34 26,34 22,43 18,43" fill="#9be15d" opacity="0.65"/></svg>';
 var THRESHOLDS_CAP32H = [0, 23, 46, 68, 90, 113, 135, 158, 180, 203, 225];
 var CHECKPOINTS_CAP32H = [
-  {name:"星際法庭大堂", en:"Interstellar Court Lobby", icon:"🏛️", guardian:"三眼法警", guardEmoji:"👽", gem:"🏛️✨", cheer:"法警外星人打開大門，仲送你一粒法庭寶石！"},
-  {name:"星際登記處", en:"Interstellar Registry", icon:"🗂️", guardian:"觸手登記員", guardEmoji:"🐙", gem:"🗂️💎", cheer:"登記員八隻手一齊蓋印，寶箱登記完成！"},
-  {name:"外星聆訊艙", en:"Alien Hearing Pod", icon:"⚖️", guardian:"外星法官", guardEmoji:"👽", gem:"⚖️💎", cheer:"外星法官敲一下槌：寶箱判俾你！"},
-  {name:"證人傳送區", en:"Witness Teleport Zone", icon:"🌀", guardian:"變色龍證人", guardEmoji:"🦎", gem:"🌀🔮", cheer:"證人傳送到場作證：寶箱係你嘅！"},
-  {name:"外星法官席", en:"Alien Judge's Bench", icon:"🔨", guardian:"星際法槌怪", guardEmoji:"🔨", gem:"🔨🌈", cheer:"法槌怪讓開法官席，寶箱喺席下出現！"},
-  {name:"卷宗水晶室", en:"Crystal Case File Room", icon:"📜", guardian:"水晶天秤獸", guardEmoji:"⚖️", gem:"📜💎", cheer:"天秤獸攤開卷宗，寶藏地圖喺入面！"},
-  {name:"星際陪審團席", en:"Interstellar Jury Box", icon:"👥", guardian:"星塵陪審員", guardEmoji:"✨", gem:"👥🔮", cheer:"陪審團一致裁定：寶箱歸你！"},
-  {name:"文件消毒艙", en:"Document Disinfection Pod", icon:"🧴", guardian:"發光蘑菇消毒員", guardEmoji:"🍄", gem:"🧴💎", cheer:"消毒員噴一噴，寶箱乾淨晒咁開啟！"},
-  {name:"法庭傳送走廊", en:"Court Teleport Corridor", icon:"🚪", guardian:"飛碟傳票怪", guardEmoji:"🛸", gem:"🚪🪶", cheer:"傳票怪傳送你去走廊盡頭，寶箱喺嗰度！"},
-  {name:"星際最高法院", en:"Interstellar Supreme Court", icon:"⚖️", guardian:"星際首席法官", guardEmoji:"👽", gem:"👑💰", cheer:"首席法官親自宣判 — 終極寶藏屬於你！"}
+  {name:"飛艇碼頭", en:"Airship Dock", icon:"⚓", guardian:"緋紅飛艇船長", guardEmoji:"🦊", gem:"⚓✨", cheer:"緋紅飛艇船長收起望遠鏡讓開碼頭，仲送你一粒天空城寶石！"},
+  {name:"齒輪大橋", en:"Gear Bridge", icon:"⚙️", guardian:"翡翠齒輪騎士", guardEmoji:"🛡️", gem:"⚙️💎", cheer:"翡翠齒輪騎士舉起齒輪盾行禮，寶箱喺橋中間出現！"},
+  {name:"銅爐工廠", en:"Boiler Factory", icon:"🏭", guardian:"銅爐魔像", guardEmoji:"🗿", gem:"🏭🔮", cheer:"銅爐魔像噴出一團蒸氣，寶箱喺蒸氣入面！"},
+  {name:"發條鐘樓", en:"Clockwork Bell Tower", icon:"🕰️", guardian:"紫霧發條幽靈", guardEmoji:"👻", gem:"🕰️🌈", cheer:"紫霧發條幽靈敲響鐘樓大鐘，寶箱開啟！"},
+  {name:"雲端機場", en:"Cloud Airfield", icon:"🛩️", guardian:"天藍雲端飛行員", guardEmoji:"🐰", gem:"🛩️💎", cheer:"天藍雲端飛行員螺旋槳一轉，寶箱俾你拎走！"},
+  {name:"鍊金工房", en:"Alchemy Workshop", icon:"⚗️", guardian:"青綠鍊金小熊", guardEmoji:"🐻", gem:"⚗️🔮", cheer:"青綠鍊金小熊搖一搖藥水樽，寶藏喺泡泡入面！"},
+  {name:"翼龍巢台", en:"Pterosaur Roost", icon:"🦕", guardian:"粉紅蒸氣翼龍", guardEmoji:"🦕", gem:"🦕💎", cheer:"粉紅蒸氣翼龍展翼飛起，寶箱喺巢台上面！"},
+  {name:"工程師船塢", en:"Engineer Dockyard", icon:"🔧", guardian:"金黃發條章魚工程師", guardEmoji:"🐙", gem:"🔧🌈", cheer:"金黃發條章魚工程師八隻手一齊擰開寶箱鎖！"},
+  {name:"夜巡燈塔", en:"Night Watch Lighthouse", icon:"🔦", guardian:"黑銅夜巡烏鴉", guardEmoji:"🐦‍⬛", gem:"🔦🪶", cheer:"黑銅夜巡烏鴉舉起油燈照住寶箱：喺嗰度！"},
+  {name:"天空城主塔", en:"Sky City Main Tower", icon:"👑", guardian:"幻彩齒輪精靈女王", guardEmoji:"🧚", gem:"👑💰", cheer:"幻彩齒輪精靈女王揮動齒輪魔杖打開主塔大門 — 終極寶藏屬於你！"}
 ];
 var MONSTERS_CAP32H = [
-  {name:"發光蘑菇法官", en:"Glowing Mushroom Judge", emoji:"🍄", color:"#ff9ecf", bg:"radial-gradient(circle at 32% 28%,#ffe0f0,#c2187a 78%)", cry:"肅靜…本席頂帽發緊光…", defeat:"光芒暗落嚟，趴喺席上瞓覺！", attack:"撒出發光孢子！"},
-  {name:"熔岩法官", en:"Lava Judge", emoji:"🌋", color:"#ffb35c", bg:"radial-gradient(circle at 32% 28%,#fff0b3,#e85d04 78%)", cry:"本席裁定…熱辣辣…", defeat:"冷卻變成暖石瞓低！", attack:"噴出一團小熔岩！"},
-  {name:"三眼法官", en:"Three-eyed Judge", emoji:"👽", color:"#7fd4c1", bg:"radial-gradient(circle at 32% 28%,#d2fff1,#0e8a6d 78%)", cry:"三隻眼睇住你，唔好講大話！", defeat:"三隻眼合上瞓着咗！", attack:"三眼射出泡泡光線！"},
-  {name:"仙人掌書記", en:"Cactus Clerk", emoji:"🌵", color:"#8fe3a5", bg:"radial-gradient(circle at 32% 28%,#eaffd0,#2e7d46 78%)", cry:"記錄…記錄唔切…", defeat:"縮返入花盆瞓覺！", attack:"射出一排軟刺！"},
-  {name:"隕石法警", en:"Meteor Bailiff", emoji:"☄️", color:"#ffbe78", bg:"radial-gradient(circle at 32% 28%,#ffeec9,#d97706 78%)", cry:"法庭重地，唔准亂入！", defeat:"跌入沙坑瞓低！", attack:"拖住火尾撞埋嚟！"},
-  {name:"飛碟傳票怪", en:"UFO Summons Monster", emoji:"🛸", color:"#aab7ff", bg:"radial-gradient(circle at 32% 28%,#e3e8ff,#3f4fb8 78%)", cry:"嗶嗶嗶…傳召你出庭！", defeat:"慢慢降落熄燈瞓覺！", attack:"射出牽引光束吸埋嚟！"},
-  {name:"變色龍證人", en:"Chameleon Witness", emoji:"🦎", color:"#b7f0c9", bg:"radial-gradient(circle at 32% 28%,#e6f5ec,#4d7c6a 78%)", cry:"我發誓…我而家係咩顏色…", defeat:"變成透明色靜靜走開！", attack:"伸長脷頭彈你！"},
-  {name:"採礦機械人法警", en:"Mining Robot Bailiff", emoji:"🤖", color:"#c3cad6", bg:"radial-gradient(circle at 32% 28%,#f2f4f8,#5b6b80 78%)", cry:"執行法庭命令中…", defeat:"電量用晒企定瞓覺！", attack:"揮動鑽頭撲埋嚟！"},
-  {name:"觸手書記獸", en:"Tentacle Clerk Beast", emoji:"🐙", color:"#c9a7eb", bg:"radial-gradient(circle at 32% 28%,#f1e4ff,#6d3bbf 78%)", cry:"八隻手寫記錄都寫唔切！", defeat:"八隻手放低筆瞓低！", attack:"八隻手一齊掟卷宗！"},
-  {name:"星塵陪審員", en:"Stardust Juror", emoji:"✨", color:"#ffe066", bg:"radial-gradient(circle at 32% 28%,#fff7c2,#c79400 78%)", cry:"閃閃下…陪審團商議中…", defeat:"化做星塵慢慢飄走！", attack:"撒出一陣星塵！", rareMon:true},
-  {name:"星際法槌怪", en:"Interstellar Gavel Monster", emoji:"🔨", color:"#d9b38c", bg:"radial-gradient(circle at 32% 28%,#ffedcb,#6b4a38 78%)", cry:"肅靜！肅靜！", defeat:"敲最後一下瞓低！", attack:"敲住槌撲埋嚟！"},
-  {name:"水晶天秤獸", en:"Crystal Scales Beast", emoji:"⚖️", color:"#a5f3fc", bg:"radial-gradient(circle at 32% 28%,#e0f5fb,#0e7d99 78%)", cry:"搖嚟搖去…邊邊重啲…", defeat:"兩邊平衡靜止瞓覺！", attack:"搖晃天秤撞埋嚟！", rareMon:true}
+  {name:"緋紅飛艇船長", en:"Steam Airship Captain", emoji:"🦊", color:"#dc2626", bg:"radial-gradient(circle at 32% 28%,#fecaca,#7f1d1d 78%)", cry:"天空城航線由我話事，答啱先俾你登船！", defeat:"收起望遠鏡，返飛艇瞓覺！", attack:"望遠鏡一指，飛艇大炮開火！"},
+  {name:"翡翠齒輪騎士", en:"Emerald Gear Knight", emoji:"🛡️", color:"#059669", bg:"radial-gradient(circle at 32% 28%,#d1fae5,#064e3b 78%)", cry:"我守住齒輪大橋，邊個都唔准亂過！", defeat:"放低長槍，靠住齒輪盾休息！", attack:"舉起長槍，齒輪盾一撞埋嚟！"},
+  {name:"銅爐魔像", en:"Boiler Golem", emoji:"🗿", color:"#ea580c", bg:"radial-gradient(circle at 32% 28%,#ffedd5,#7c2d12 78%)", cry:"我個銅爐燒到紅晒，唔好掂我！", defeat:"爐火慢慢熄，坐低瞓覺！", attack:"打開爐門，噴出一團蒸氣火焰！"},
+  {name:"紫霧發條幽靈", en:"Clockwork Ghost", emoji:"👻", color:"#9333ea", bg:"radial-gradient(circle at 32% 28%,#f3e8ff,#581c87 78%)", cry:"我喺鐘樓住咗一百年，時間由我管！", defeat:"扶正禮帽，飄返鐘樓瞓覺！", attack:"懷錶一搖，時間停頓一秒！"},
+  {name:"天藍雲端飛行員", en:"Cloud Pilot Bunny", emoji:"🐰", color:"#0284c7", bg:"radial-gradient(circle at 32% 28%,#e0f2fe,#0c4a6e 78%)", cry:"我飛得最快，雲上面邊個追得上？", defeat:"螺旋槳停低，攬住圍巾瞓覺！", attack:"螺旋槳狂轉，捲起一陣雲風！"},
+  {name:"青綠鍊金小熊", en:"Alchemist Bear Cub", emoji:"🐻", color:"#0d9488", bg:"radial-gradient(circle at 32% 28%,#ccfbf1,#134e4a 78%)", cry:"我啲藥水咩都有，爆炸嗰支最勁！", defeat:"放低藥水樽，趴喺工房瞓覺！", attack:"掟出一樽冒泡藥水！"},
+  {name:"粉紅蒸氣翼龍", en:"Steam Pterosaur", emoji:"🦕", color:"#ec4899", bg:"radial-gradient(circle at 32% 28%,#fce7f3,#831843 78%)", cry:"我對機械翼係全天空城最靚嘅！", defeat:"收埋機械翼，返巢台休息！", attack:"俯衝落嚟用長喙啄你！"},
+  {name:"金黃發條章魚工程師", en:"Clockwork Octopus Engineer", emoji:"🐙", color:"#d97706", bg:"radial-gradient(circle at 32% 28%,#fef3c7,#78350f 78%)", cry:"八隻手一齊開工，咩機器都整得返！", defeat:"收埋士巴拿，捲住觸手瞓覺！", attack:"八隻手掟出士巴拿同螺絲！"},
+  {name:"黑銅夜巡烏鴉", en:"Night Watch Raven", emoji:"🐦‍⬛", color:"#334155", bg:"radial-gradient(circle at 32% 28%,#64748b,#020617 78%)", cry:"夜晚嘅天空城由我巡，邊個都走唔甩！", defeat:"熄咗油燈，企定瞓覺！", attack:"黑翼一拍，掟出黑色羽毛！"},
+  {name:"珍珠白蒸氣獨角獸", en:"Steam Unicorn", emoji:"🦄", color:"#e2e8f0", bg:"radial-gradient(circle at 32% 28%,#ffffff,#64748b 78%)", cry:"我隻銅角閃閃發光，係天空城嘅驕傲！", defeat:"收埋齒輪翼，優雅咁行開！", attack:"低頭用銅角衝埋嚟！"},
+  {name:"彩虹齒輪孔雀", en:"Rainbow Gear Peacock", emoji:"🦚", color:"#f43f5e", bg:"radial-gradient(circle at 32% 28%,#fef3c7,#7e22ce 78%)", cry:"我條彩虹尾有齊成個天空城嘅齒輪！", defeat:"收埋彩虹尾，靜靜休息！", attack:"彩虹尾全開，七色光刺眼！", rareMon:true},
+  {name:"幻彩齒輪精靈", en:"Iridescent Gear Sprite", emoji:"🧚", color:"#67e8f9", bg:"radial-gradient(circle at 32% 28%,#ecfeff,#6d28d9 78%)", cry:"我係天空城嘅幻彩齒輪精靈，稀有㗎！", defeat:"齒輪翼慢慢暗落，飄入雲海！", attack:"齒輪魔杖一揮，星光四射！", rareMon:true}
 ];
 var BOSSES_CAP32H = [
-  {name:"星際首席法官", en:"Three-eyed Judge", emoji:"👽", color:"#7fd4c1", boss:true},
-  {name:"深空巨獸", en:"Tentacle Clerk Beast", emoji:"🐙", color:"#c9a7eb", boss:true},
-  {name:"母艦法務指揮官", en:"UFO Summons Monster", emoji:"🛸", color:"#aab7ff", boss:true},
-  {name:"熔岩法官大王", en:"Lava Judge", emoji:"🌋", color:"#ffb35c", boss:true},
-  {name:"隕石法警領主", en:"Meteor Bailiff", emoji:"☄️", color:"#ffbe78", boss:true},
-  {name:"機械人法警軍團長", en:"Mining Robot Bailiff", emoji:"🤖", color:"#c3cad6", boss:true},
-  {name:"發光蘑菇法官女王", en:"Glowing Mushroom Judge", emoji:"🍄", color:"#ff9ecf", boss:true},
-  {name:"仙人掌書記王", en:"Cactus Clerk", emoji:"🌵", color:"#8fe3a5", boss:true},
-  {name:"變色龍證人王", en:"Chameleon Witness", emoji:"🦎", color:"#b7f0c9", boss:true},
-  {name:"水晶天秤守護者", en:"Crystal Scales Beast", emoji:"⚖️", color:"#a5f3fc", boss:true}
+  {name:"緋紅飛艇船長王", en:"Steam Airship Captain", emoji:"🦊", color:"#dc2626", boss:true},
+  {name:"翡翠齒輪騎士王", en:"Emerald Gear Knight", emoji:"🛡️", color:"#059669", boss:true},
+  {name:"銅爐魔像王", en:"Boiler Golem", emoji:"🗿", color:"#ea580c", boss:true},
+  {name:"紫霧發條幽靈女王", en:"Clockwork Ghost", emoji:"👻", color:"#9333ea", boss:true},
+  {name:"粉紅蒸氣翼龍王", en:"Steam Pterosaur", emoji:"🦕", color:"#ec4899", boss:true},
+  {name:"金黃發條章魚王", en:"Clockwork Octopus Engineer", emoji:"🐙", color:"#d97706", boss:true},
+  {name:"黑銅夜巡烏鴉王", en:"Night Watch Raven", emoji:"🐦‍⬛", color:"#334155", boss:true},
+  {name:"珍珠白蒸氣獨角獸王", en:"Steam Unicorn", emoji:"🦄", color:"#e2e8f0", boss:true},
+  {name:"彩虹齒輪孔雀王", en:"Rainbow Gear Peacock", emoji:"🦚", color:"#f43f5e", boss:true},
+  {name:"幻彩齒輪精靈女王", en:"Iridescent Gear Sprite", emoji:"🧚", color:"#67e8f9", boss:true}
 ];
-var PAWN_SVG_CAP32H = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><rect x="18.6" y="8" width="2.8" height="26" fill="#e8b04b"/><rect x="6" y="10" width="28" height="2.6" rx="1.3" fill="#e8b04b"/><circle cx="20" cy="6" r="3" fill="#a5f3fc"/><path d="M9 12 L4 22 h10 Z" fill="#6d3bbf"/><path d="M31 12 L26 22 h10 Z" fill="#6d3bbf"/><path d="M3 22 a6 3.4 0 0 0 12 0 Z" fill="#ffd9a8"/><path d="M25 22 a6 3.4 0 0 0 12 0 Z" fill="#ffd9a8"/><rect x="12" y="34" width="16" height="4" rx="2" fill="#3d2a6e"/><rect x="9" y="38" width="22" height="4" rx="2" fill="#241847"/></svg>';
+var PAWN_SVG_CAP32H = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><ellipse cx="20" cy="14" rx="15" ry="9" fill="#b45309"/><ellipse cx="20" cy="12" rx="15" ry="7" fill="#d97706"/><rect x="12" y="22" width="16" height="6" rx="3" fill="#78350f"/><path d="M14 22 L17 16 M26 22 L23 16" stroke="#92400e" stroke-width="2"/><circle cx="20" cy="36" r="7" fill="none" stroke="#b45309" stroke-width="4" stroke-dasharray="4 3"/><circle cx="20" cy="36" r="2.4" fill="#0f766e"/></svg>';
 var THRESHOLDS_CAP32D = [0, 2, 4, 6, 8, 10, 12, 14, 15, 16, 17];
 var CHECKPOINTS_CAP32D = [
-  {name:"流放傳送門", en:"Exile Teleport Gate", icon:"🌀", guardian:"三眼傳送員", guardEmoji:"👽", gem:"🌀✨", cheer:"傳送員開咗傳送門，仲送你一粒流放寶石！"},
-  {name:"董事觀察艙", en:"Directors' Observation Pod", icon:"👀", guardian:"觸手觀察員", guardEmoji:"🐙", gem:"👀💎", cheer:"觀察員記錄完畢：寶箱俾你拎走！"},
-  {name:"黑名單公告板", en:"Blacklist Notice Board", icon:"📌", guardian:"公告板外星獸", guardEmoji:"📌", gem:"📌💎", cheer:"公告板移開，後面嘅寶箱出現喇！"},
-  {name:"操守報告艙", en:"Conduct Report Pod", icon:"📑", guardian:"發光蘑菇報告員", guardEmoji:"🍄", gem:"📑🔮", cheer:"報告員交出報告，寶藏線索喺入面！"},
-  {name:"資格審查站", en:"Qualification Review Station", icon:"🔍", guardian:"變色龍審查員", guardEmoji:"🦎", gem:"🔍🌈", cheer:"審查員審查完畢：你合格拎寶箱！"},
-  {name:"流放聆訊艙", en:"Exile Hearing Pod", icon:"⚖️", guardian:"外星聆訊官", guardEmoji:"👽", gem:"⚖️💎", cheer:"聆訊官敲槌：寶箱判俾你！"},
-  {name:"上訴傳送室", en:"Appeal Teleport Room", icon:"📮", guardian:"飛碟通知怪", guardEmoji:"🛸", gem:"📮🔮", cheer:"上訴成功！通知怪送上寶箱！"},
-  {name:"封存檔案艙", en:"Sealed Archive Pod", icon:"🔒", guardian:"水晶封存獸", guardEmoji:"💎", gem:"🔒💎", cheer:"封存獸解開封條，寶箱開啟！"},
-  {name:"公告廣場", en:"Notice Plaza", icon:"📢", guardian:"星塵廣播員", guardEmoji:"✨", gem:"📢🪶", cheer:"公告廣場廣播：寶箱屬於你！"},
-  {name:"資格恢復傳送門", en:"Qualification Restoration Gate", icon:"🚪", guardian:"被逐殖民地董事長", guardEmoji:"👽", gem:"👑💰", cheer:"董事長打開恢復門 — 終極寶藏屬於你！"}
+  {name:"廢土入口", en:"Wasteland Gate", icon:"🚧", guardian:"青藍霓虹劍客", guardEmoji:"⚔️", gem:"🚧✨", cheer:"青藍霓虹劍客收起光劍讓開入口，仲送你一粒廢土寶石！"},
+  {name:"駭客訊號塔", en:"Hacker Signal Tower", icon:"📡", guardian:"粉紅駭客幽靈", guardEmoji:"👻", gem:"📡💎", cheer:"粉紅駭客幽靈解開電子鎖，寶箱彈出嚟！"},
+  {name:"機械犬回收站", en:"Robo Dog Scrapyard", icon:"🐶", guardian:"橙色廢土機械犬", guardEmoji:"🐶", gem:"🐶🔮", cheer:"橙色廢土機械犬喺廢鐵堆掘出寶箱俾你！"},
+  {name:"地下拳場", en:"Underground Arena", icon:"🥊", guardian:"紫電義體拳手", guardEmoji:"🥊", gem:"🥊🌈", cheer:"紫電義體拳手舉起機械臂歡呼，寶箱開啟！"},
+  {name:"拾荒者市集", en:"Scavenger Market", icon:"🧲", guardian:"青綠拾荒浣熊", guardEmoji:"🦝", gem:"🧲💎", cheer:"青綠拾荒浣熊用磁石吸出寶箱俾你拎走！"},
+  {name:"霓虹機車道", en:"Neon Bike Lane", icon:"🏍️", guardian:"紅黑機車黑貓", guardEmoji:"🐱", gem:"🏍️🔮", cheer:"紅黑機車黑貓一個漂移停低，寶藏喺車尾！"},
+  {name:"太陽能廢墟", en:"Solar Ruins", icon:"☀️", guardian:"金黃太陽甲蟲武士", guardEmoji:"🪲", gem:"☀️💎", cheer:"金黃太陽甲蟲武士展開太陽翼，寶箱喺光入面出現！"},
+  {name:"數據水母湖", en:"Data Jellyfish Lake", icon:"🪼", guardian:"藍色數據水母", guardEmoji:"🪼", gem:"🪼🌈", cheer:"藍色數據水母浮上水面，寶箱跟住浮起！"},
+  {name:"輻射沼澤", en:"Radiation Swamp", icon:"☢️", guardian:"翠綠輻射變種蛙", guardEmoji:"🐸", gem:"☢️🪶", cheer:"翠綠輻射變種蛙呱一聲，寶箱喺沼澤邊！"},
+  {name:"全息龍巢", en:"Hologram Dragon Nest", icon:"👑", guardian:"幻彩全息龍王", guardEmoji:"🐲", gem:"👑💰", cheer:"幻彩全息龍王打開龍巢 — 終極寶藏屬於你！"}
 ];
 var MONSTERS_CAP32D = [
-  {name:"流放仙人掌獸", en:"Exiled Cactus Beast", emoji:"🌵", color:"#8fe3a5", bg:"radial-gradient(circle at 32% 28%,#eaffd0,#2e7d46 78%)", cry:"流放沙漠…好乾呀…", defeat:"縮返入沙土瞓覺！", attack:"射出一排軟刺！"},
-  {name:"沙漠熔岩獸", en:"Desert Lava Beast", emoji:"🌋", color:"#ffb35c", bg:"radial-gradient(circle at 32% 28%,#fff0b3,#e85d04 78%)", cry:"流放營重地，唔准亂入！", defeat:"冷卻變成暖石瞓低！", attack:"噴出一團小熔岩！"},
-  {name:"被逐三眼董事", en:"Exiled Three-eyed Director", emoji:"👽", color:"#7fd4c1", bg:"radial-gradient(circle at 32% 28%,#d2fff1,#0e8a6d 78%)", cry:"我仲係董事…係唔係…", defeat:"三隻眼合上瞓着咗！", attack:"三眼射出泡泡光線！"},
-  {name:"發光蘑菇流放者", en:"Glowing Mushroom Exile", emoji:"🍄", color:"#ff9ecf", bg:"radial-gradient(circle at 32% 28%,#ffe0f0,#c2187a 78%)", cry:"流放都要發光，靚唔靚？", defeat:"光芒暗落嚟瞓低！", attack:"撒出發光孢子！"},
-  {name:"隕石流放獸", en:"Exiled Meteor Beast", emoji:"☄️", color:"#ffbe78", bg:"radial-gradient(circle at 32% 28%,#ffeec9,#d97706 78%)", cry:"轟轟轟…我被逐出嚟喇！", defeat:"跌入沙坑瞓低！", attack:"拖住火尾撞埋嚟！"},
-  {name:"破飛碟怪", en:"Broken UFO Monster", emoji:"🛸", color:"#aab7ff", bg:"radial-gradient(circle at 32% 28%,#e3e8ff,#3f4fb8 78%)", cry:"嗶…嗶…飛唔返殖民地…", defeat:"慢慢降落熄燈瞓覺！", attack:"射出牽引光束吸埋嚟！"},
-  {name:"變色龍董事", en:"Chameleon Director", emoji:"🦎", color:"#b7f0c9", bg:"radial-gradient(circle at 32% 28%,#e6f5ec,#4d7c6a 78%)", cry:"你估我而家係咩顏色？", defeat:"變成透明色靜靜走開！", attack:"伸長脷頭彈你！"},
-  {name:"採礦機械人董事", en:"Mining Robot Director", emoji:"🤖", color:"#c3cad6", bg:"radial-gradient(circle at 32% 28%,#f2f4f8,#5b6b80 78%)", cry:"董事會議…取消資格…", defeat:"電量用晒企定瞓覺！", attack:"揮動鑽頭撲埋嚟！"},
-  {name:"觸手董事獸", en:"Tentacle Director Beast", emoji:"🐙", color:"#c9a7eb", bg:"radial-gradient(circle at 32% 28%,#f1e4ff,#6d3bbf 78%)", cry:"八隻手簽文件，簽到手軟！", defeat:"八隻手放低文件瞓低！", attack:"八隻手一齊掟文件！"},
-  {name:"星塵流放精靈", en:"Exiled Stardust Sprite", emoji:"✨", color:"#ffe066", bg:"radial-gradient(circle at 32% 28%,#fff7c2,#c79400 78%)", cry:"閃閃下…流放都閃…", defeat:"化做星塵慢慢飄走！", attack:"撒出一陣星塵！", rareMon:true},
-  {name:"流放營守衛", en:"Exile Camp Guard", emoji:"🛡️", color:"#8fb8ff", bg:"radial-gradient(circle at 32% 28%,#e3ecff,#2b3a8f 78%)", cry:"守住流放營，答啱先俾過！", defeat:"敬個禮企定瞓覺！", attack:"舉起能量盾撞埋嚟！"},
-  {name:"水晶流放獸", en:"Exiled Crystal Beast", emoji:"💎", color:"#a5f3fc", bg:"radial-gradient(circle at 32% 28%,#e0f5fb,#0e7d99 78%)", cry:"我守住封存檔案，唔係咁易過！", defeat:"水晶光芒暗落嚟瞓低！", attack:"射出水晶泡泡！", rareMon:true}
+  {name:"青藍霓虹劍客", en:"Neon Ronin", emoji:"⚔️", color:"#06b6d4", bg:"radial-gradient(circle at 32% 28%,#cffafe,#164e63 78%)", cry:"廢土嘅規矩好簡單：答啱先俾過！", defeat:"收起光劍，消失喺霓虹霧入面！", attack:"光劍一揮，青藍劍氣劈埋嚟！"},
+  {name:"粉紅駭客幽靈", en:"Hacker Ghost", emoji:"👻", color:"#ec4899", bg:"radial-gradient(circle at 32% 28%,#fce7f3,#831843 78%)", cry:"你部機已經俾我入侵咗喇，嘻嘻！", defeat:"關咗全息鍵盤，飄走瞓覺！", attack:"掟出一堆全息病毒視窗！"},
+  {name:"橙色廢土機械犬", en:"Wasteland Robo Dog", emoji:"🐶", color:"#f97316", bg:"radial-gradient(circle at 32% 28%,#ffedd5,#7c2d12 78%)", cry:"汪！我守住回收站，廢鐵都係我嘅！", defeat:"熄咗眼睛燈，趴低充電！", attack:"撲埋嚟用機械牙咬你！"},
+  {name:"紫電義體拳手", en:"Cyborg Boxer", emoji:"🥊", color:"#9333ea", bg:"radial-gradient(circle at 32% 28%,#f3e8ff,#581c87 78%)", cry:"我對機械臂一拳打爆牆，你頂唔頂得順？", defeat:"機械臂垂低，坐低休息！", attack:"紫電一拳轟埋嚟！"},
+  {name:"青綠拾荒浣熊", en:"Scavenger Raccoon", emoji:"🦝", color:"#0d9488", bg:"radial-gradient(circle at 32% 28%,#ccfbf1,#134e4a 78%)", cry:"廢土入面咩都係寶，唔准同我搶！", defeat:"攬住背囊，瞓喺市集邊！", attack:"磁石爪一揮，吸走你啲嘢！"},
+  {name:"紅黑機車黑貓", en:"Cyber Biker Cat", emoji:"🐱", color:"#dc2626", bg:"radial-gradient(circle at 32% 28%,#fecaca,#450a0a 78%)", cry:"霓虹機車道最快嗰個就係我！", defeat:"除低頭盔，捲住尾瞓覺！", attack:"掟出發光士巴拿！"},
+  {name:"金黃太陽甲蟲武士", en:"Solar Beetle Samurai", emoji:"🪲", color:"#eab308", bg:"radial-gradient(circle at 32% 28%,#fef9c3,#713f12 78%)", cry:"我嘅太陽翼儲滿能量，武士之魂燃燒緊！", defeat:"收埋太陽翼，跪低休息！", attack:"拔出武士刀，太陽光一閃！"},
+  {name:"藍色數據水母", en:"Data Jellyfish", emoji:"🪼", color:"#2563eb", bg:"radial-gradient(circle at 32% 28%,#dbeafe,#172554 78%)", cry:"我住喺數據湖入面，咩秘密都知！", defeat:"沉返入數據湖瞓覺！", attack:"觸手一揮，掟出數據電流！"},
+  {name:"翠綠輻射變種蛙", en:"Radiation Mutant Frog", emoji:"🐸", color:"#22c55e", bg:"radial-gradient(circle at 32% 28%,#dcfce7,#14532d 78%)", cry:"呱！我三隻眼睇晒成個輻射沼澤！", defeat:"縮返入防護服瞓覺！", attack:"彈起身用大肚撞埋嚟！"},
+  {name:"珍珠白醫療天使", en:"Medic Android Angel", emoji:"👼", color:"#e2e8f0", bg:"radial-gradient(circle at 32% 28%,#ffffff,#475569 78%)", cry:"唔好亂嚟，我嘅醫療箱唔係俾你玩嘅！", defeat:"收埋機械翼，靜靜充電！", attack:"醫療光束一閃，閃到你眼花！"},
+  {name:"黑影霓虹螳螂", en:"Shadow Mantis Assassin", emoji:"🗡️", color:"#334155", bg:"radial-gradient(circle at 32% 28%,#64748b,#020617 78%)", cry:"你睇唔到我嘅時候，我已經喺你身後！", defeat:"收埋霓虹刀臂，消失喺黑影入面！", attack:"霓虹刀臂連環斬！", rareMon:true},
+  {name:"幻彩全息龍", en:"Hologram Dragon", emoji:"🐲", color:"#67e8f9", bg:"radial-gradient(circle at 32% 28%,#ecfeff,#6d28d9 78%)", cry:"嘿嘿，我係廢土嘅幻彩全息龍，稀有㗎！", defeat:"全息影像慢慢散，飄返龍巢！", attack:"掟出一團全息火球！", rareMon:true}
 ];
 var BOSSES_CAP32D = [
-  {name:"被逐殖民地董事長", en:"Exiled Three-eyed Director", emoji:"👽", color:"#7fd4c1", boss:true},
-  {name:"深空巨獸", en:"Tentacle Director Beast", emoji:"🐙", color:"#c9a7eb", boss:true},
-  {name:"流放母艦指揮官", en:"Broken UFO Monster", emoji:"🛸", color:"#aab7ff", boss:true},
-  {name:"沙漠熔岩大王", en:"Desert Lava Beast", emoji:"🌋", color:"#ffb35c", boss:true},
-  {name:"隕石流放領主", en:"Exiled Meteor Beast", emoji:"☄️", color:"#ffbe78", boss:true},
-  {name:"機械人董事軍團長", en:"Mining Robot Director", emoji:"🤖", color:"#c3cad6", boss:true},
-  {name:"流放仙人掌獸王", en:"Exiled Cactus Beast", emoji:"🌵", color:"#8fe3a5", boss:true},
-  {name:"發光蘑菇流放女王", en:"Glowing Mushroom Exile", emoji:"🍄", color:"#ff9ecf", boss:true},
-  {name:"變色龍董事王", en:"Chameleon Director", emoji:"🦎", color:"#b7f0c9", boss:true},
-  {name:"水晶封存守護者", en:"Exiled Crystal Beast", emoji:"💎", color:"#a5f3fc", boss:true}
+  {name:"青藍霓虹劍客王", en:"Neon Ronin", emoji:"⚔️", color:"#06b6d4", boss:true},
+  {name:"粉紅駭客幽靈女王", en:"Hacker Ghost", emoji:"👻", color:"#ec4899", boss:true},
+  {name:"紫電義體拳手王", en:"Cyborg Boxer", emoji:"🥊", color:"#9333ea", boss:true},
+  {name:"青綠拾荒浣熊王", en:"Scavenger Raccoon", emoji:"🦝", color:"#0d9488", boss:true},
+  {name:"紅黑機車黑貓王", en:"Cyber Biker Cat", emoji:"🐱", color:"#dc2626", boss:true},
+  {name:"金黃太陽甲蟲武士王", en:"Solar Beetle Samurai", emoji:"🪲", color:"#eab308", boss:true},
+  {name:"藍色數據水母女王", en:"Data Jellyfish", emoji:"🪼", color:"#2563eb", boss:true},
+  {name:"珍珠白醫療天使女王", en:"Medic Android Angel", emoji:"👼", color:"#e2e8f0", boss:true},
+  {name:"黑影霓虹螳螂王", en:"Shadow Mantis Assassin", emoji:"🗡️", color:"#334155", boss:true},
+  {name:"幻彩全息龍王", en:"Hologram Dragon", emoji:"🐲", color:"#67e8f9", boss:true}
 ];
-var PAWN_SVG_CAP32D = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><circle cx="20" cy="19" r="14" fill="none" stroke="#ff8a7d" stroke-width="4"/><circle cx="20" cy="19" r="8" fill="#ffd9d4" opacity="0.55"/><polygon points="20,8 23,16 31,16 25,21 27,29 20,24 13,29 15,21 9,16 17,16" fill="#e8b04b"/><rect x="13" y="37" width="14" height="4" rx="2" fill="#9a4a2e"/></svg>';
+var PAWN_SVG_CAP32D = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><rect x="8" y="12" width="24" height="20" rx="7" fill="#1e1033" stroke="#22d3ee" stroke-width="2.4"/><circle cx="15" cy="22" r="3" fill="#22d3ee"/><circle cx="25" cy="22" r="3" fill="#f0abfc"/><path d="M20 12 V5 M14 5 h12" stroke="#db2777" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="34" width="12" height="4" rx="2" fill="#db2777"/><ellipse cx="20" cy="43" rx="15" ry="2.6" fill="#22d3ee" opacity="0.55"/></svg>';
 var TOPIC_DEFS = {
-  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 魔法森林尋寶大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · MAGIC FOREST TREASURE HUNT · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 魔法森林尋寶地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備入森林尋寶未？", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始尋寶冒險（🧩 砌編號）", "startResetText": "↺ 重新開始尋寶", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成尋寶。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.12"} },
-  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 太空探險大冒險<span class=\"en\">BANKRUPTCY RULES · SPACE ADVENTURE · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一個太空敵人（1–3 血，後期多啲血）。答啱扣敵人血、賺經驗升 Lv，擊退先換下一個；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 星際航行地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備升空探險未？", "startDesc": "266 題隨機出，每題一個太空敵人（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣敵人血、航行前一步，擊退先換下一個；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始太空探險（🧩 砌編號）", "startResetText": "↺ 重新開始探險", "howto": [["👾 每題一隻太空敵人", "普通敵人 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有敵人 3 滴。答啱扣敵人血，擊退先換下一個；答錯扣你 1 滴，敵人留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🪐 10 個 Checkpoint", "每到一個開補給艙，集齊 10 件星際寶藏完成遠征。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.12"} },
-  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 海洋尋寶大冒險<span class=\"en\">PROOF OF DEBTS RULES · OCEAN TREASURE HUNT · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻海怪（1–3 血，後期多啲血）。答啱扣海怪血、賺經驗升 Lv，擊退先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 海洋尋寶航海圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備揚帆出海尋寶未？", "startDesc": "27 題隨機出，每題一隻海怪（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣海怪血、航行前一步，擊退先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始海洋尋寶（🧩 砌編號）", "startResetText": "↺ 重新開始航行", "howto": [["👾 每題一隻海怪", "普通海怪 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有海怪 3 滴。答啱扣海怪血，擊退先換下一隻；答錯扣你 1 滴，海怪留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏝️ 5 個 Checkpoint", "每到一個開寶箱，集齊 5 件海底寶藏完成航行。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.12"} },
-  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 外星殖民公司大冒險<span class=\"en\">COMPANIES WINDING UP · ALIEN COLONY COMPANY · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻外星怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打低先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 外星殖民地地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備入外星殖民地未？", "startDesc": "299 題隨機出，每題一隻外星怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、探索前一步，打低先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始殖民地冒險（🧩 砌編號）", "startResetText": "↺ 重新開始探索", "howto": [["👾 每題一隻外星怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪獸 3 滴。答啱扣怪獸血，打低先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["👽 10 個 Checkpoint", "每到一個開寶箱，集齊 10 件公司寶藏完成探索。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.12"} },
-  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚖️ 公司（清盤）規則 · 星際法庭大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · INTERSTELLAR COURT · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻外星怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打低先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 星際法庭地圖", "treasureWord": "法庭寶藏", "progressWord": "聆訊", "reviewJourney": "聆訊途中", "playerEmoji": "⚖️", "playerAvatarEmoji": "🧑‍⚖️", "startEmoji": "⚖️", "startTitle": "準備入星際法庭未？", "startDesc": "225 題隨機出，每題一隻外星怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、聆訊前一步，打低先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始法庭冒險（🧩 砌編號）", "startResetText": "↺ 重新開始聆訊", "howto": [["👾 每題一隻外星怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪獸 3 滴。答啱扣怪獸血，打低先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["⚖️ 10 個 Checkpoint", "每到一個開寶箱，集齊 10 件法庭寶藏完成聆訊。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🔨", "pauseTitle": "法庭休庭緊…", "pauseDesc": "進度保留，準備好就繼續聆訊！", "pauseBtnText": "▶️ 繼續聆訊（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "聆訊完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新聆訊", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會聆訊前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿法庭走廊行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達星際最高法院！", "fbChest": "寶箱開喇！", "finishedTitle": "星際最高法院 — 聆訊完成！", "finishedGuardian": "星際首席法官已經宣判，10 件法庭寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續聆訊 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.12"} },
-  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🚀 董事取消資格 · 流放星球大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · EXILE PLANET · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻流放外星獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打低先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 流放星球地圖", "treasureWord": "流放寶藏", "progressWord": "流放", "reviewJourney": "流放途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍💼", "startEmoji": "🚀", "startTitle": "準備入流放星球未？", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、流放前一步，打低先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始流放冒險（🧩 砌編號）", "startResetText": "↺ 重新開始流放", "howto": [["👾 每題一隻流放外星獸", "普通怪獸 1–3 滴血，✨ 稀有怪獸 3 滴。答啱扣怪獸血，打低先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🚀 10 個 Checkpoint", "每到一個開寶箱，集齊 10 件流放寶藏完成流放。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🌀", "pauseTitle": "喺傳送門休息緊…", "pauseDesc": "進度保留，準備好就繼續流放！", "pauseBtnText": "▶️ 繼續流放（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "流放完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新流放", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會流放前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿流放小路行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達資格恢復傳送門！", "fbChest": "寶箱開喇！", "finishedTitle": "資格恢復傳送門 — 流放完成！", "finishedGuardian": "被逐殖民地董事長已經打開恢復門，10 件流放寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續流放 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.7.12"} }
+  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 魔法森林尋寶大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · MAGIC FOREST TREASURE HUNT · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 魔法森林尋寶地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備入森林尋寶未？", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始尋寶冒險（🧩 砌編號）", "startResetText": "↺ 重新開始尋寶", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成尋寶。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.18"} },
+  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 太空探險大冒險<span class=\"en\">BANKRUPTCY RULES · SPACE ADVENTURE · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一個太空敵人（1–3 血，後期多啲血）。答啱扣敵人血、賺經驗升 Lv，擊退先換下一個；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 星際航行地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備升空探險未？", "startDesc": "266 題隨機出，每題一個太空敵人（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣敵人血、航行前一步，擊退先換下一個；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始太空探險（🧩 砌編號）", "startResetText": "↺ 重新開始探險", "howto": [["👾 每題一隻太空敵人", "普通敵人 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有敵人 3 滴。答啱扣敵人血，擊退先換下一個；答錯扣你 1 滴，敵人留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🪐 10 個 Checkpoint", "每到一個開補給艙，集齊 10 件星際寶藏完成遠征。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.18"} },
+  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 海洋尋寶大冒險<span class=\"en\">PROOF OF DEBTS RULES · OCEAN TREASURE HUNT · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻海怪（1–3 血，後期多啲血）。答啱扣海怪血、賺經驗升 Lv，擊退先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 海洋尋寶航海圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備揚帆出海尋寶未？", "startDesc": "27 題隨機出，每題一隻海怪（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣海怪血、航行前一步，擊退先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始海洋尋寶（🧩 砌編號）", "startResetText": "↺ 重新開始航行", "howto": [["👾 每題一隻海怪", "普通海怪 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有海怪 3 滴。答啱扣海怪血，擊退先換下一隻；答錯扣你 1 滴，海怪留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏝️ 5 個 Checkpoint", "每到一個開寶箱，集齊 5 件海底寶藏完成航行。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.18"} },
+  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 外星殖民公司大冒險<span class=\"en\">COMPANIES WINDING UP · ALIEN COLONY COMPANY · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻外星怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打低先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 外星殖民地地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備入外星殖民地未？", "startDesc": "299 題隨機出，每題一隻外星怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、探索前一步，打低先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始殖民地冒險（🧩 砌編號）", "startResetText": "↺ 重新開始探索", "howto": [["👾 每題一隻外星怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪獸 3 滴。答啱扣怪獸血，打低先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["👽 10 個 Checkpoint", "每到一個開寶箱，集齊 10 件公司寶藏完成探索。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.18"} },
+  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 蒸氣龐克天空城大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · STEAMPUNK SKY CITY · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻蒸氣龐克天空城怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打低先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 蒸氣龐克天空城地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備登上蒸氣龐克天空城未？", "startDesc": "225 題隨機出，每題一隻蒸氣龐克天空城怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、沿齒輪橋登前一步，打低先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始登城冒險（🧩 砌編號）", "startResetText": "↺ 重新開始登城", "howto": [["👾 每題一隻天空城怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪獸 3 滴。答啱扣怪獸血，打低先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["⚙️ 10 個 Checkpoint", "每到一個開寶箱，集齊 10 件天空城寶藏完成登城。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.18"} },
+  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 賽博龐克廢土大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · CYBERPUNK WASTELAND · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻賽博龐克廢土怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打低先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 賽博龐克廢土地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備闖入賽博龐克廢土未？", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、闖廢土前一步，打低先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始廢土冒險（🧩 砌編號）", "startResetText": "↺ 重新開始闖廢土", "howto": [["👾 每題一隻廢土怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪獸 3 滴。答啱扣怪獸血，打低先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🤖 10 個 Checkpoint", "每到一個開寶箱，集齊 10 件廢土寶藏完成闖蕩。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.7.18"} }
 };
 
 /* ===== v4.0.1: six topics, two portals （個人破產 / 公司清盤） ===== */
@@ -8490,8 +8424,8 @@ var SIDE_TOPICS = { bk:["cap6", "cap6a", "cap6e"], co:["cap32", "cap32h", "cap32
 var TOPIC_SUFFIX = { cap6:"Cap6", cap6a:"Cap6a", cap6e:"Cap6e", cap32:"Cap32", cap32h:"Cap32h", cap32d:"Cap32d" };
 var TOPIC_LABEL = {
   cap6:"🌲 Cap. 6 破產條例", cap6a:"🚀 Cap. 6A 破產規則", cap6e:"🌊 Cap. 6E 債權證明規則",
-  cap32:"👽 Cap. 32 公司（清盤及雜項條文）條例", cap32h:"⚖️ Cap. 32H 公司（清盤）規則",
-  cap32d:"🚀 董事取消資格（32I／32J／32K）"
+  cap32:"👽 Cap. 32 公司（清盤及雜項條文）條例", cap32h:"⚙️ Cap. 32H 公司（清盤）規則",
+  cap32d:"🤖 董事取消資格（32I／32J／32K）"
 };
 var TOPIC_SHORT = { cap6:"Cap. 6", cap6a:"Cap. 6A", cap6e:"Cap. 6E", cap32:"Cap. 32", cap32h:"Cap. 32H", cap32d:"董事取消資格" };
 function sideOfTopic(key){ return SIDE_TOPICS.co.indexOf(key) >= 0 ? "co" : "bk"; }
@@ -8605,7 +8539,7 @@ var STATES = {};
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
 var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6 魔法森林 · 6A 太空 · 6E 海洋）｜🏢 公司清盤（Cap. 32 👽 外星殖民公司）。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.12";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.18";
 function freshState(){
   return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, lookedUpKey:"", monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
@@ -8673,8 +8607,8 @@ function applyChrome(){
   if(TOPIC === "cap6a"){ pxFill(pxF, ["✦","✧","·","✦","✧"], 5); pxFill(pxM, ["🛰️","✦","🌙","✧"], 5); pxFill(pxN, ["🪐","☄️","🌙","🛰️"], 5); }
   else if(TOPIC === "cap6e"){ pxFill(pxF, ["🫧","🌊","🫧","🌊","🫧"], 5); pxFill(pxM, ["🐚","🪸","🐠","🫧"], 5); pxFill(pxN, ["⚓","🐚","🪸","🌊"], 5); }
   else if(TOPIC === "cap32"){ pxFill(pxF, ["🛸","🏢","🛸","🌱","🏢"], 5); pxFill(pxM, ["👽","🛸","🌱","👽"], 5); pxFill(pxN, ["☁️","🪐","👽","☁️"], 5); }
-  else if(TOPIC === "cap32h"){ pxFill(pxF, ["🏛️","⚖️","🏛️","⚖️","🏛️"], 5); pxFill(pxM, ["📜","🔨","👽","📜"], 5); pxFill(pxN, ["☁️","🕰️","⚖️","☁️"], 5); }
-  else if(TOPIC === "cap32d"){ pxFill(pxF, ["🚀","🌀","🚀","🌀","🚀"], 5); pxFill(pxM, ["📌","📑","👽","🔍"], 5); pxFill(pxN, ["☁️","📌","🚀","☁️"], 5); }
+  else if(TOPIC === "cap32h"){ pxFill(pxF, ["⚙️","🎈","⚙️","☁️","🎈"], 5); pxFill(pxM, ["🕰️","⚙️","🎩","🕰️"], 5); pxFill(pxN, ["☁️","⚙️","🔧","☁️"], 5); }
+  else if(TOPIC === "cap32d"){ pxFill(pxF, ["📡","✦","📡","✦","📡"], 5); pxFill(pxM, ["🤖","🦾","📡","🤖"], 5); pxFill(pxN, ["⚡","🤖","🧲","⚡"], 5); }
   else { pxFill(pxF, ["🌲","🌳","🌲","🌳","🌲"], 5); pxFill(pxM, ["🌿","🍄","🌱","🌿"], 5); pxFill(pxN, ["☁️","🍄","🌿","☁️"], 5); }
   /* Battle stage starts on the topic's home scene; renderMonster() then
      swaps in each appearing monster's own dedicated scene. */
@@ -8873,6 +8807,36 @@ function playTopicFromOverview(){
 
 /* ================= Game state ================= */
 var G = freshState();
+function segIndexOf(score){ var i = 0; while(i < CHECKPOINTS.length - 1 && score >= THRESHOLDS[i+1]) i++; return i; }
+function renderRank(){
+  var icon = $("rankIcon"), name = $("rankName"), next = $("rankNext"),
+      fill = $("rankFill"), text = $("rankText"),
+      hr = $("hudRank"), prn = $("playerRankName");
+  if(!icon || !name || !fill || !text) return;
+  if(typeof PET === "undefined" || typeof petDef !== "function" || !petDef(PET.chosen)){
+    name.textContent = "寵物進化"; text.textContent = "進化進度 0%"; fill.style.width = "0%";
+    if(next) next.textContent = "";
+    if(hr) hr.textContent = "🐾 未揀寵物";
+    if(prn) prn.textContent = "🐾 寵物（你）";
+    return;
+  }
+  var def = petDef(PET.chosen), st = petState(PET.chosen);
+  var info = petLevelInfo(st), evo = petEvoInfo(st);
+  icon.textContent = def.icon;
+  name.textContent = def.stages[st.stage - 1] + " · Lv." + info.level;
+  if(next) next.textContent = evo.final ? "最終形態 👑"
+    : evo.ready ? "可以進化喇！去寵物頁進化 ✨"
+    : "進化做「" + def.stages[st.stage] + "」仲差 " + evo.levelsLeft + " 級";
+  fill.style.width = evo.pct + "%";
+  text.textContent = "進化進度 " + evo.pct + "%";
+  if(hr) hr.textContent = def.icon + " " + def.stages[st.stage - 1] + " Lv." + info.level;
+  if(prn) prn.textContent = def.stages[st.stage - 1] + " Lv." + info.level + "（你）";
+  var fr = $("finalRankLine");
+  if(fr && typeof G !== "undefined" && G.finished) fr.textContent = totalScore(G) + " 分 · " + def.icon + " " + def.stages[st.stage - 1] +
+    " Lv." + info.level + "（第 " + st.stage + " 階段） · " + THEME.treasureWord + " " +
+    treasuresOpened() + " / " + CHECKPOINTS.length + bonusTxt();
+}
+function treasuresOpened(){ if(G.finished) return CHECKPOINTS.length; var n = 0; for(var i = 0; i < CHECKPOINTS.length; i++){ if(G.score >= THRESHOLDS[i+1]) n++; } return n; }
 function currentSeg(){ return segIndexOf(G.score); }
 
 /* ================= Board rendering (map stays pinned; pawn always visible) ================= */
@@ -9943,8 +9907,15 @@ var MONSTER_BUILDERS = {
    Painted cutouts in assets/battle2d/ (transparent WebP, loaded only
    when that fighter appears). Pets: pet-{id}-{stage}.webp from the
    approved 5-stage sheet. Monsters: one cutout per archetype;
-   Cap. 32H court / 32D exile variants reuse the alien archetype
-   with a prop badge + tint, Bosses add crown + shield bubble.
+   Cap. 32H steampunk sky city (mon-steam-*) and cap32d
+   cyberpunk wasteland (mon-cyber-*) monsters are 24 brand-new
+   character types redrawn in v4.7.18 exactly like the Cap. 6A
+   dex: every monster a different type with costume and props
+   (captain, knight, golem, ghost, pilot, ronin, hacker...),
+   chibi painted, each a different dominant color and
+   silhouette (no object monsters);
+   Bosses add crown +
+   shield bubble.
    Falls back to the old SVG figure if an image fails to load. */
 var MON2D = {
   "Slime":"slime","Mushroom Monster":"mushroom","Fire Sprite":"firesprite","Forest Goblin":"goblin",
@@ -9961,12 +9932,12 @@ var MON2D = {
   "Alien Cactus Beast":"cactus","Lava Alien":"lavaalien","Three-eyed Alien":"threeeye","Glowing Mushroom Alien":"glowmushroom",
   "Meteor Monster":"meteor","UFO Monster":"ufo","Chameleon Alien Beast":"chameleon","Mining Robot":"miningrobot",
   "Tentacle Alien Beast":"tentacle","Stardust Sprite":"stardust","Colony Guard Robot":"guardrobot","Crystal Alien Beast":"crystal",
-  "Glowing Mushroom Judge":"glowmushroom","Lava Judge":"lavaalien","Three-eyed Judge":"threeeye","Cactus Clerk":"cactus",
-  "Meteor Bailiff":"meteor","UFO Summons Monster":"ufo","Chameleon Witness":"chameleon","Mining Robot Bailiff":"miningrobot",
-  "Tentacle Clerk Beast":"tentacle","Stardust Juror":"stardust","Interstellar Gavel Monster":"guardrobot","Crystal Scales Beast":"crystal",
-  "Exiled Cactus Beast":"cactus","Desert Lava Beast":"lavaalien","Exiled Three-eyed Director":"threeeye","Glowing Mushroom Exile":"glowmushroom",
-  "Exiled Meteor Beast":"meteor","Broken UFO Monster":"ufo","Chameleon Director":"chameleon","Mining Robot Director":"miningrobot",
-  "Tentacle Director Beast":"tentacle","Exiled Stardust Sprite":"stardust","Exile Camp Guard":"guardrobot","Exiled Crystal Beast":"crystal"
+  "Steam Airship Captain":"steam-captain","Emerald Gear Knight":"steam-knight","Boiler Golem":"steam-golem","Clockwork Ghost":"steam-ghost",
+  "Cloud Pilot Bunny":"steam-pilot","Alchemist Bear Cub":"steam-alchemist","Steam Pterosaur":"steam-pterosaur","Clockwork Octopus Engineer":"steam-octopus",
+  "Night Watch Raven":"steam-raven","Steam Unicorn":"steam-unicorn","Rainbow Gear Peacock":"steam-peacock","Iridescent Gear Sprite":"steam-sprite",
+  "Neon Ronin":"cyber-ronin","Hacker Ghost":"cyber-ghost","Wasteland Robo Dog":"cyber-robodog","Cyborg Boxer":"cyber-boxer",
+  "Scavenger Raccoon":"cyber-raccoon","Cyber Biker Cat":"cyber-bikercat","Solar Beetle Samurai":"cyber-beetle","Data Jellyfish":"cyber-jellyfish",
+  "Radiation Mutant Frog":"cyber-frog","Medic Android Angel":"cyber-angel","Shadow Mantis Assassin":"cyber-mantis","Hologram Dragon":"cyber-dragon"
 };
 var BOSS_CROWN_SVG = '<svg class="boss-crown" viewBox="0 0 100 62" aria-hidden="true" focusable="false">' +
   '<path d="M6 52 L14 16 L34 36 L50 8 L66 36 L86 16 L94 52 Z" fill="#f5b921" stroke="#b97f06" stroke-width="3" stroke-linejoin="round"/>' +
@@ -9983,12 +9954,12 @@ var BOSS_SHIELD_HTML = '<span class="boss-shield" aria-hidden="true"><svg viewBo
 function monster2dHTML(m, isBoss, topic){
   var key = m && MON2D[m.en];
   if(!key) return monsterFigureSVG(m);
-  var court = topic === "cap32h", exile = topic === "cap32d";
-  var prop = court ? "⚖️" : exile ? "🧳" : "";
-  return '<img class="mon2d-img' + (court ? " court-tint" : exile ? " exile-tint" : "") +
-    '" src="assets/battle2d/mon-' + key + '.webp" alt="" draggable="false" decoding="async"' +
+  /* v4.7.18: Cap. 32H steampunk + cap32d cyberpunk monsters are
+     Cap. 6A-style character types with painted art — no tint /
+     prop badge overlay. Bosses keep the
+     crown + shield bubble on top of the same art. */
+  return '<img class="mon2d-img" src="assets/battle2d/mon-' + key + '.webp" alt="" draggable="false" decoding="async"' +
     ' onerror="this.outerHTML=monsterFigureSVG(window.__mon2dFallback)">' +
-    (prop ? '<span class="mon-prop" aria-hidden="true">' + prop + '</span>' : "") +
     (isBoss ? BOSS_CROWN_SVG + BOSS_SHIELD_HTML : "");
 }
 function battlePet2dHTML(def, st){
@@ -10359,7 +10330,8 @@ function monsterSceneSVG(m){
 }
 
 /* 👽 alien colony battle scenes (v4.0.1): colony domes + UFO,
-   interstellar court columns + ringed planet, exile desert + broken UFO.
+   steampunk sky-city gears + airships, cyberpunk wasteland
+   neon ruins (defaultSceneSVG).
    Daylight colony/company setting differentiates from Cap. 6A space. */
 function scDome(x, s, fill){
   return '<g transform="translate(' + x + ' 110) scale(' + s + ')">' +
@@ -10403,19 +10375,24 @@ function defaultSceneSVG(){
     scDome(56, 1.1, "#a8e6cf") + scDome(150, 0.75, "#ffd9d4") + scDome(330, 1.25, "#b8f1dd") +
     scAlienPlant(112, 0.9, "#ff8a7d") + scAlienPlant(238, 0.8, "#c9a7eb") +
     '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#1f5c4d"/>');
-  if(TOPIC === "cap32h") return scWrap("#c9b8f5", "#6d3bbf",
-    scPlanet(330, 30, 1, "#a5f3fc", "#e8b04b") +
-    '<ellipse cx="52" cy="22" rx="28" ry="28" fill="url(#scGlow)"/><circle cx="52" cy="22" r="11" fill="#f0eafd"/>' +
-    '<polygon points="20,38 200,14 380,38" fill="#38206e"/><rect x="16" y="38" width="368" height="7" fill="#4c2a8f"/>' +
-    scCourtColumn(48, 62, "#b3a6e0", "#e8b04b") + scCourtColumn(104, 62, "#b3a6e0", "#e8b04b") +
-    scCourtColumn(296, 62, "#b3a6e0", "#e8b04b") + scCourtColumn(352, 62, "#b3a6e0", "#e8b04b") +
-    '<rect x="0" y="104" width="400" height="6" fill="#241847"/>');
-  if(TOPIC === "cap32d") return scWrap("#fbe3cf", "#e8a87c",
-    '<ellipse cx="348" cy="22" rx="28" ry="28" fill="url(#scGlow)"/><circle cx="348" cy="22" r="11" fill="#fff3d6"/>' +
-    '<g transform="translate(322 96) rotate(-16)">' + scUfo(0, 0, 1.05) + '</g>' +
-    scNoticeBoard(36) +
-    scAlienPlant(140, 0.85, "#8a5a3d") + scAlienPlant(210, 0.65, "#c2542b") + scAlienPlant(262, 0.75, "#8a5a3d") +
-    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#a86a3d"/>');
+  if(TOPIC === "cap32h") return scWrap("#f7c98b", "#b45309",
+    '<ellipse cx="52" cy="22" rx="28" ry="28" fill="url(#scGlow)"/><circle cx="52" cy="22" r="11" fill="#fff3cf"/>' +
+    scUfo(320, 26, 0.7) +
+    '<circle cx="70" cy="74" r="24" fill="none" stroke="#92400e" stroke-width="9" stroke-dasharray="8 6" opacity="0.8"/>' +
+    '<circle cx="336" cy="66" r="30" fill="none" stroke="#78350f" stroke-width="10" stroke-dasharray="9 7" opacity="0.8"/>' +
+    '<circle cx="200" cy="46" r="15" fill="none" stroke="#0f766e" stroke-width="7" stroke-dasharray="6 5" opacity="0.65"/>' +
+    scDots(994, 14, "#fff3cf", 14, 80, 1.6) +
+    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#5b3410"/>');
+  if(TOPIC === "cap32d") return scWrap("#3b1470", "#12082b",
+    '<ellipse cx="348" cy="22" rx="28" ry="28" fill="url(#scGlow)"/><circle cx="348" cy="22" r="11" fill="#f0abfc"/>' +
+    '<rect x="30" y="34" width="34" height="70" fill="#1e1033"/><rect x="84" y="50" width="26" height="54" fill="#241243"/>' +
+    '<rect x="296" y="28" width="38" height="76" fill="#1e1033"/><rect x="344" y="52" width="24" height="52" fill="#241243"/>' +
+    '<rect x="38" y="44" width="7" height="12" fill="#22d3ee"/><rect x="50" y="62" width="7" height="12" fill="#f0abfc"/>' +
+    '<rect x="306" y="40" width="7" height="14" fill="#f0abfc"/><rect x="318" y="62" width="7" height="12" fill="#22d3ee"/>' +
+    '<ellipse cx="200" cy="34" rx="62" ry="13" fill="none" stroke="#db2777" stroke-width="2.4" opacity="0.8"/>' +
+    '<ellipse cx="200" cy="34" rx="44" ry="9" fill="none" stroke="#22d3ee" stroke-width="1.8" opacity="0.8"/>' +
+    scStars(995, 18, "#e9d5ff") +
+    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#170a30"/>');
   if(TOPIC === "cap6e") return scWrap("#7fd4e8", "#1d7d99",
     '<ellipse cx="52" cy="22" rx="28" ry="28" fill="url(#scGlow)"/><circle cx="52" cy="22" r="12" fill="#fff3c2"/>' +
     scCoral(40, 108, 1.1, "#ff8a7d") + scCoral(356, 108, 1, "#f9a8d4") + scKelp(318, 110, 46, "#1d9d7d") +
@@ -10574,19 +10551,21 @@ function bossSceneSVG(topic){
     scAlienPlant(118, 0.95, "#ff8a7d") + scAlienPlant(288, 0.85, "#ffd964") +
     scDots(881, 14, "#d2fff1", 40, 100, 2) +
     '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#0f3329"/>');
-  if(topic === "cap32h") return scWrap("#6d3bbf", "#241847",
-    scPlanet(200, 32, 1.35, "#a5f3fc", "#e8b04b") +
-    '<polygon points="20,42 200,18 380,42" fill="#1d1038"/><rect x="16" y="42" width="368" height="7" fill="#38206e"/>' +
-    scCourtColumn(48, 58, "#6d5aa8", "#e8b04b") + scCourtColumn(104, 58, "#6d5aa8", "#e8b04b") +
-    scCourtColumn(296, 58, "#6d5aa8", "#e8b04b") + scCourtColumn(352, 58, "#6d5aa8", "#e8b04b") +
-    scDots(882, 14, "#a5f3fc", 44, 100, 2) +
-    '<rect x="0" y="104" width="400" height="6" fill="#120826"/>');
-  if(topic === "cap32d") return scWrap("#e8a87c", "#9a4a2e",
-    '<ellipse cx="200" cy="24" rx="34" ry="34" fill="url(#scGlow)"/><circle cx="200" cy="24" r="12" fill="#ffe3b3"/>' +
-    '<g transform="translate(200 94) rotate(-12)">' + scUfo(0, 0, 1.45) + '</g>' +
-    scAlienPlant(44, 1, "#6e3418") + scAlienPlant(356, 0.9, "#6e3418") +
-    scDots(883, 14, "#ffd9a8", 40, 100, 2) +
-    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#6e3418"/>');
+  if(topic === "cap32h") return scWrap("#f59e0b", "#78350f",
+    '<ellipse cx="200" cy="26" rx="36" ry="36" fill="url(#scGlow)"/><circle cx="200" cy="26" r="13" fill="#fff7ae"/>' +
+    scUfo(200, 40, 1.1) +
+    '<circle cx="58" cy="70" r="30" fill="none" stroke="#451a03" stroke-width="11" stroke-dasharray="10 7" opacity="0.85"/>' +
+    '<circle cx="344" cy="62" r="36" fill="none" stroke="#5b3410" stroke-width="12" stroke-dasharray="11 8" opacity="0.85"/>' +
+    scDots(882, 14, "#fcd34d", 44, 100, 2) +
+    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#2b1402"/>');
+  if(topic === "cap32d") return scWrap("#2a0a4a", "#0b0618",
+    '<ellipse cx="200" cy="24" rx="34" ry="34" fill="url(#scGlow)" opacity="0.55"/><circle cx="200" cy="24" r="12" fill="#f0abfc"/>' +
+    '<ellipse cx="200" cy="42" rx="86" ry="17" fill="none" stroke="#db2777" stroke-width="3" opacity="0.85"/>' +
+    '<ellipse cx="200" cy="42" rx="60" ry="12" fill="none" stroke="#22d3ee" stroke-width="2.2" opacity="0.85"/>' +
+    '<rect x="24" y="40" width="36" height="66" fill="#170a30"/><rect x="340" y="34" width="38" height="72" fill="#170a30"/>' +
+    '<rect x="34" y="52" width="7" height="14" fill="#22d3ee"/><rect x="352" y="48" width="7" height="14" fill="#f0abfc"/>' +
+    scDots(883, 18, "#f0abfc", 30, 100, 2) +
+    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="#0b0618"/>');
   if(topic === "cap6e") return scWrap("#2b0a1e", "#571208",
     '<ellipse cx="52" cy="20" rx="30" ry="30" fill="url(#scGlow)" opacity="0.5"/><circle cx="52" cy="20" r="11" fill="#ff9d5c"/>' +
     '<path d="M150 108 L205 34 L262 108" fill="#1c0b2e"/><path d="M188 66 L205 34 L224 66 L214 60 L205 72 L197 60" fill="#ff7a1a"/>' +
@@ -14177,7 +14156,7 @@ var SC_CATS = [
   { key:"co-proof", side:"co", name:"🧾 債權證明、優先權同攤還債款" },
   { key:"co-assets", side:"co", name:"🏠 資產變現、卸棄同交易撤銷" },
   { key:"co-voluntary", side:"co", name:"🤝 自動清盤同有償債能力證明書" },
-  { key:"co-disqual", side:"co", name:"🚀 董事取消資格同行為操守報告" },
+  { key:"co-disqual", side:"co", name:"🤖 董事取消資格同行為操守報告" },
   { key:"co-prospectus", side:"co", name:"📈 招股章程同股份要約" },
   { key:"co-receiver", side:"co", name:"🏦 接管人同經理人" },
   { key:"co-court", side:"co", name:"🏛️ 法院程序同法院權力" },
@@ -14233,8 +14212,8 @@ var CHAPTER_INFO = {
   cap6a:{ icon:"🚀", cap:"Cap. 6A", name:"破產規則" },
   cap6e:{ icon:"🌊", cap:"Cap. 6E", name:"債權證明規則" },
   cap32:{ icon:"👽", cap:"Cap. 32", name:"公司（清盤及雜項條文）條例" },
-  cap32h:{ icon:"⚖️", cap:"Cap. 32H", name:"公司（清盤）規則" },
-  cap32i:{ icon:"🚀", cap:"Cap. 32I", name:"公司（取消資格令）規例" },
+  cap32h:{ icon:"⚙️", cap:"Cap. 32H", name:"公司（清盤）規則" },
+  cap32i:{ icon:"🤖", cap:"Cap. 32I", name:"公司（取消資格令）規例" },
   cap32j:{ icon:"📑", cap:"Cap. 32J", name:"公司（董事行為操守報告）規例" },
   cap32k:{ icon:"🏛️", cap:"Cap. 32K", name:"公司（董事資格的取消）法律程序規則" }
 };
@@ -15956,8 +15935,8 @@ var AB_TOPICS = [
   { key:"cap6a",  topic:"cap6a",  cap:"Cap. 6A",  icon:"🚀", name:"破產規則" },
   { key:"cap6e",  topic:"cap6e",  cap:"Cap. 6E",  icon:"🌊", name:"債權證明規則" },
   { key:"cap32",  topic:"cap32",  cap:"Cap. 32",  icon:"👽", name:"公司（清盤及雜項條文）條例" },
-  { key:"cap32h", topic:"cap32h", cap:"Cap. 32H", icon:"⚖️", name:"公司（清盤）規則" },
-  { key:"cap32i", topic:"cap32d", cap:"Cap. 32I", icon:"🚀", name:"公司（取消資格令）規例" },
+  { key:"cap32h", topic:"cap32h", cap:"Cap. 32H", icon:"⚙️", name:"公司（清盤）規則" },
+  { key:"cap32i", topic:"cap32d", cap:"Cap. 32I", icon:"🤖", name:"公司（取消資格令）規例" },
   { key:"cap32j", topic:"cap32d", cap:"Cap. 32J", icon:"📑", name:"公司（董事行為操守報告）規例" },
   { key:"cap32k", topic:"cap32d", cap:"Cap. 32K", icon:"🏛️", name:"公司（董事資格的取消）法律程序規則" }
 ];
@@ -17900,7 +17879,7 @@ function renderPetHome(){
   html += '<h3 class="pet-sec-h">🎁 加成課題（自己揀，三隻寵物一樣公平）</h3>' +
     '<p class="pet-sub" style="margin-bottom:8px">情境題同加成課題答啱每題額外 +2 金幣。揀你練緊嗰科，隨時轉。</p>' +
     '<div class="bonus-topic-row" role="group" aria-label="揀加成課題">' +
-    [["cap6","🌲 Cap. 6"],["cap6a","🚀 Cap. 6A"],["cap6e","🌊 Cap. 6E"],["cap32","👽 Cap. 32"],["cap32h","⚖️ Cap. 32H"],["cap32d","🚀 董事取消資格"]].map(function(t){
+    [["cap6","🌲 Cap. 6"],["cap6a","🚀 Cap. 6A"],["cap6e","🌊 Cap. 6E"],["cap32","👽 Cap. 32"],["cap32h","⚙️ Cap. 32H"],["cap32d","🤖 董事取消資格"]].map(function(t){
       return '<button type="button" class="bonus-topic-chip' + (petBonusTopic() === t[0] ? " on" : "") +
         '" onclick="petSetBonusTopic(\'' + t[0] + '\')" aria-pressed="' + (petBonusTopic() === t[0]) + '">' + t[1] + '</button>';
     }).join("") + '</div>';
