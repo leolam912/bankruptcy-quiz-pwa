@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<!-- PWA (v4.7.27): add to iPhone home screen -> standalone full-screen app.
+<!-- PWA (v4.7.28): add to iPhone home screen -> standalone full-screen app.
      The service worker (sw.js) sits beside this file so its scope covers
      the whole app; manifest sits at the app root beside sw.js, icons live under assets/. All paths are
      relative so the public link works under any prefix. iOS uses the
@@ -5942,7 +5942,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.27</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.28</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -5991,7 +5991,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
     <p class="set-note">音樂跟 checkpoint 場景變，Boss 戰加速。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.7.27<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.7.28<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <p class="set-note set-note-tiny">💾 紀錄只存喺呢條連結／呢部裝置，兩條連結（Muse 同主畫面版）嘅進度唔互通，唔好撈亂用。</p>
@@ -6959,7 +6959,7 @@ function tileAnswerOf(q){ return q.a || String(q.n).replace(/\.$/, ""); }
    Looking a provision up mid-question (全條例總覽 / topic overview /
    original text) marks that question looked-up: a correct answer then
    earns no score, coins, exp or mastery — it is practice only. */
-var APP_VERSION = "4.7.27";
+var APP_VERSION = "4.7.28";
 var ELEMENTS = {
   grass:{ icon:"🌿", name:"草屬性", cls:"el-grass", beats:"water" },
   fire:{ icon:"🔥", name:"火屬性", cls:"el-fire", beats:"grass" },
@@ -8511,12 +8511,12 @@ var BOSSES_CAP32D = [
 ];
 var PAWN_SVG_CAP32D = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><rect x="8" y="12" width="24" height="20" rx="7" fill="#1e1033" stroke="#22d3ee" stroke-width="2.4"/><circle cx="15" cy="22" r="3" fill="#22d3ee"/><circle cx="25" cy="22" r="3" fill="#f0abfc"/><path d="M20 12 V5 M14 5 h12" stroke="#db2777" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="34" width="12" height="4" rx="2" fill="#db2777"/><ellipse cx="20" cy="43" rx="15" ry="2.6" fill="#22d3ee" opacity="0.55"/></svg>';
 var TOPIC_DEFS = {
-  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.27"} },
-  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.27"} },
-  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.27"} },
-  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.27"} },
-  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.27"} },
-  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.7.27"} }
+  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
+  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
+  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
+  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
+  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
+  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} }
 };
 
 /* ===== v4.0.1: six topics, two portals （個人破產 / 公司清盤） ===== */
@@ -8640,9 +8640,9 @@ var STATES = {};
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
 var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎲 每局隨機抽主題。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.27";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.28";
 function freshState(){
-  return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterAlive:false, monsterFresh:false,
+  return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterDeck:null, monsterDeckTheme:"", lastBossIdx:-1, bossDeck:null, bossDeckTheme:"", lastTrainMonsterIdx:-1, trainMonsterDeck:null, trainMonsterDeckTheme:"", monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, lookedUpKey:"", monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
     trainMode:false, trainSession:false, trainQueue:[], trainCleared:0, trainTotal:0, trainScore:0, trainMsg:"", trainStreak:0, trainSessionSeq:0, trainProgressed:0,
     mode:"full", pendingMode:"full", partName:"", pendingPart:"", challengeCode:"", runTotal:0, runAnswered:0, runWrong:0, runCoins:0, runExp:0, trainCoins:0, trainExp:0, bossDefeated:0, runRecorded:false, learn:{}, bookmarks:{}, stats:{attempts:0,correct:0,best:0,bestShort:0}, answerSeq:0,
@@ -8756,9 +8756,15 @@ function showThemeIntro(sub){
         petHtml = battlePet2dHTML(petDef(petChosenId()), petState(petChosenId()));
     }catch(err){}
     var mons = TOPIC_DEFS[e.key].monsters;
-    var m = mons[Math.floor(Math.random() * mons.length)];
+    var bossDefs = TOPIC_DEFS[e.key].bosses || [];
+    var m = (document.body && document.body.classList.contains("is-scenario") &&
+             typeof SC !== "undefined" && SC && SC.boss && SC.boss.def)
+      ? SC.boss.def
+      : (typeof G !== "undefined" && G ? G.currentMonster : null);
+    if(!m || (mons.indexOf(m) < 0 && bossDefs.indexOf(m) < 0))
+      m = mons[Math.floor(Math.random() * mons.length)];
     window.__mon2dFallback = m;
-    if(typeof monster2dHTML === "function") monHtml = monster2dHTML(m, false, e.key);
+    if(typeof monster2dHTML === "function") monHtml = monster2dHTML(m, !!m.boss, e.key);
     peek.innerHTML = '<span class="ti-pet">' + petHtml + '</span><span class="ti-vs">VS</span><span class="ti-mon">' + monHtml + "</span>";
   }
   el.setAttribute("aria-label", "🎲 今次主題：" + e.icon + " " + e.name + (sub ? "。" + sub : ""));
@@ -10640,11 +10646,54 @@ function defaultSceneSVG(){
 }
 
 /* ================= Monster battle FX ================= */
+/* v4.7.28: no-repeat foe decks. Each run shuffles its theme's monster
+   (and Boss) pool once and draws without replacement, so a foe does
+   not repeat until the whole pool has been seen. Only then is the
+   pool reshuffled, excluding the last-seen foe so the same one never
+   appears twice in a row across the reshuffle. A reserved index
+   (the final Boss in a full main run) is held out of the regular
+   Boss deck so the final Boss is also new. Decks live on the run
+   state (main / training / scenario separately) and the main decks
+   are saved, so pausing, reloading or detouring into training does
+   not restart the cycle. */
+function drawDeckIndex(holder, deckField, themeField, lastField, poolLen, themeKey, reservedIdx){
+  if(!holder || poolLen <= 0) return 0;
+  var reserved = (reservedIdx == null ? -1 : reservedIdx);
+  var deck = holder[deckField];
+  if(!Array.isArray(deck) || holder[themeField] !== themeKey){
+    deck = [];
+    for(var i = 0; i < poolLen; i++)
+      if(i !== holder[lastField] && i !== reserved) deck.push(i);
+    deck = shuffleArr(deck);
+    holder[themeField] = themeKey;
+  }
+  var seen = {}, clean = [];
+  deck.forEach(function(i){
+    if(typeof i === "number" && i >= 0 && i < poolLen && i !== reserved && !seen[i]){
+      seen[i] = true; clean.push(i);
+    }
+  });
+  deck = clean;
+  if(!deck.length){
+    /* Reshuffle the whole pool for the next cycle, but never deal the
+       last-seen foe first again. */
+    for(var j = 0; j < poolLen; j++) if(j !== reserved) deck.push(j);
+    if(!deck.length) deck = [0];
+    deck = shuffleArr(deck);
+    if(deck.length > 1 && deck[0] === holder[lastField]){
+      var swapAt = 1 + Math.floor(Math.random() * (deck.length - 1));
+      var tmp = deck[0]; deck[0] = deck[swapAt]; deck[swapAt] = tmp;
+    }
+  }
+  var idx = deck.shift();
+  holder[deckField] = deck;
+  holder[lastField] = idx;
+  return idx;
+}
 function pickMonster(){
-  var idx;
-  if(MONSTERS.length <= 1) idx = 0;
-  else { do{ idx = Math.floor(Math.random()*MONSTERS.length); }while(idx === G.lastMonsterIdx); }
-  G.lastMonsterIdx = idx;
+  var idx = G.trainMode
+    ? drawDeckIndex(G, "trainMonsterDeck", "trainMonsterDeckTheme", "lastTrainMonsterIdx", MONSTERS.length, runThemeKey(), -1)
+    : drawDeckIndex(G, "monsterDeck", "monsterDeckTheme", "lastMonsterIdx", MONSTERS.length, runThemeKey(), -1);
   G.currentMonster = MONSTERS[idx];
   G.monsterElement = ELEMENT_ORDER[idx % 3];
   /* Normal monster 1-3 HP by progress; rare monster 3 HP with
@@ -10738,7 +10787,7 @@ function renderMonster(){
   var mf = $("monsterFighter"); if(mf) mf.classList.toggle("is-boss", isBoss);
   var ar = $("battleArena"); if(ar) ar.classList.toggle("boss-mode", isBoss);
   if(G.boss && !G.boss.mechanic){ var bm0 = bossMechanicFor(G.boss.defIdx || 0); G.boss.mechanic = bm0.id; }
-  if(!G.monsterElement) G.monsterElement = ELEMENT_ORDER[Math.max(0, G.lastMonsterIdx) % 3];
+  if(!G.monsterElement) G.monsterElement = ELEMENT_ORDER[Math.max(0, G.trainMode ? G.lastTrainMonsterIdx : G.lastMonsterIdx) % 3];
   if(av) av.classList.toggle("rare-glow", !!G.monsterRare && !isBoss);
   if(nm) nm.innerHTML = esc(isBoss ? "👑 BOSS " + m.name : m.emoji + " " + m.name) + " " +
     elementBadgeHTML(G.monsterElement) + " " + advantageTagHTML(G.monsterElement) +
@@ -10819,7 +10868,21 @@ function bossSceneSVG(topic){
     '<path d="M0 100 Q200 92 400 100 V110 H0 Z" fill="#200505"/>');
 }
 function startBoss(defIdx, isFinal){
-  var di = ((defIdx % BOSSES.length) + BOSSES.length) % BOSSES.length;
+  var di;
+  if(isFinal){
+    di = ((defIdx % BOSSES.length) + BOSSES.length) % BOSSES.length;
+    if(Array.isArray(G.bossDeck))
+      G.bossDeck = G.bossDeck.filter(function(i){ return i !== di; });
+    G.bossDeckTheme = runThemeKey();
+    G.lastBossIdx = di;
+  } else {
+    /* Regular Bosses draw from the shuffled no-repeat Boss deck; in a
+       full run the final Boss is reserved out of that deck. */
+    var reservedBoss = ((G.mode || "full") === "full")
+      ? (((CHECKPOINTS.length - 1) % BOSSES.length) + BOSSES.length) % BOSSES.length
+      : -1;
+    di = drawDeckIndex(G, "bossDeck", "bossDeckTheme", "lastBossIdx", BOSSES.length, runThemeKey(), reservedBoss);
+  }
   var def = BOSSES[di] || BOSSES[0];
   /* Treasure on defeat : if this Boss was triggered exactly on a
      checkpoint score it opens that checkpoint's chest; otherwise the
@@ -11987,7 +12050,7 @@ function resetJourneySilent(){
   G.started = false; G.playing = false; G.score = 0;
   G.runAnswered = 0; G.runWrong = 0; G.runCoins = 0; G.runExp = 0; G.bossDefeated = 0; G.runRecorded = false;
   G.answered = false; G.currentQ = null; G.lastYours = ""; G.finished = false;
-  G.pendingTreasure = -1; G.pendingAllDone = false; G.streak = 0; G.bestStreak = 0; G.walking = false; G.feedbackQ = null; G.treasureShown = false; G.currentMonster = null; G.lastMonsterIdx = -1; G.monsterAlive = false; G.monsterFresh = false;
+  G.pendingTreasure = -1; G.pendingAllDone = false; G.streak = 0; G.bestStreak = 0; G.walking = false; G.feedbackQ = null; G.treasureShown = false; G.currentMonster = null; G.lastMonsterIdx = -1; G.monsterDeck = null; G.monsterDeckTheme = ""; G.lastBossIdx = -1; G.bossDeck = null; G.bossDeckTheme = ""; G.lastTrainMonsterIdx = -1; G.trainMonsterDeck = null; G.trainMonsterDeckTheme = ""; G.monsterAlive = false; G.monsterFresh = false;
   G.blood = G.maxBlood; G.monsterHp = 1; G.monsterMaxHp = 1; G.lastBossHeal = 0;
   G.boss = null; G.pendingBoss = -1; G.bossQMode = false; G.finalBossDone = false; G.bonus = 0; G.bossJustDefeated = -1; G.bossJustDefeatedTreasure = -2; G.bossBonusFlash = false; G.battleMsg = ""; G.bossSeq = 0; G.nextBossAt = 10; G.pendingBossTreasure = false; G.gameOver = false; G.gameOverPending = false; G.gameOverMonsterName = ""; G.gameOverWasBoss = false; G.skills = { fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 };
   G.trainMode = false; G.energy = 0; G.ultArmed = false; G.lookedUpKey = ""; G.monsterRare = false; G.pendingTreasureChoice = false; renderComboAura();
@@ -12299,7 +12362,7 @@ function submitAnswer(n){
     if(reached === CHECKPOINTS.length-1){
       G.pendingAllDone = true; G.pendingBoss = -1;
     } else if(!G.boss && G.pendingBoss < 0 && G.score >= G.nextBossAt){
-      G.pendingBoss = G.bossSeq % BOSSES.length;
+      G.pendingBoss = 0; /* Boss identity is drawn from the no-repeat deck in startBoss */
       G.nextBossAt = (Math.floor(G.score / 10) + 1) * 10;
     }
     if(G.bossJustDefeated >= 0){
@@ -12733,6 +12796,10 @@ function startTraining(){
   G.trainTheme = rollRunTheme().key;
   applyRunTheme();
   G.currentMonster = null; G.monsterAlive = false;
+  var freshTrainDeck = (!G.trainSession || G.trainQueue.length === 0);
+  if(!freshTrainDeck && G.trainMonsterDeckTheme && G.trainMonsterDeckTheme !== G.trainTheme){
+    G.trainMonsterDeck = null; G.trainMonsterDeckTheme = ""; G.lastTrainMonsterIdx = -1;
+  }
   if(!G.trainSession || G.trainQueue.length === 0){
     G.trainQueue = shuffleArr(G.wrong.map(function(w){ return w.n; }));
     G.trainCleared = 0;
@@ -12742,11 +12809,15 @@ function startTraining(){
   } else {
     syncTrainQueue();
     if(G.trainQueue.length === 0){
+      freshTrainDeck = true;
       G.trainQueue = shuffleArr(G.wrong.map(function(w){ return w.n; }));
       G.trainCleared = 0;
       G.trainScore = 0; G.trainCoins = 0; G.trainExp = 0;
       G.trainTotal = G.wrong.length;
     }
+  }
+  if(freshTrainDeck){
+    G.trainMonsterDeck = null; G.trainMonsterDeckTheme = ""; G.lastTrainMonsterIdx = -1;
   }
   G.trainSession = true;
   G.trainSessionSeq = (G.trainSessionSeq || 0) + 1;
@@ -13483,6 +13554,8 @@ function serializeState(st){
     bossDefeated:st.bossDefeated || 0, runRecorded:!!st.runRecorded, blood:st.blood, maxBlood:st.maxBlood,
     energy:st.energy || 0, ultArmed:!!st.ultArmed, lookedUpKey:st.lookedUpKey || "", monsterElement:st.monsterElement || "", monsterRare:!!st.monsterRare, pendingTreasure:st.pendingTreasure, pendingBossTreasure:!!st.pendingBossTreasure, pendingBossTreasureName:st.pendingBossTreasureName || "",
     monsterHp:st.monsterHp, monsterMaxHp:st.monsterMaxHp, lastMonsterIdx:st.lastMonsterIdx,
+    monsterDeck:st.monsterDeck || null, monsterDeckTheme:st.monsterDeckTheme || "", lastBossIdx:(st.lastBossIdx == null ? -1 : st.lastBossIdx), bossDeck:st.bossDeck || null, bossDeckTheme:st.bossDeckTheme || "",
+    lastTrainMonsterIdx:(st.lastTrainMonsterIdx == null ? -1 : st.lastTrainMonsterIdx), trainMonsterDeck:st.trainMonsterDeck || null, trainMonsterDeckTheme:st.trainMonsterDeckTheme || "",
     currentMonster:st.currentMonster || null, monsterAlive:!!st.monsterAlive,
     boss:st.boss || null, pendingBoss:st.pendingBoss, nextBossAt:st.nextBossAt, bossSeq:st.bossSeq,
     bossQMode:!!st.bossQMode, finalBossDone:!!st.finalBossDone, pendingAllDone:!!st.pendingAllDone,
@@ -13543,6 +13616,14 @@ function applySavedState(key, saved){
                  "Security by Trustee or Special Manager, Publication of Notices, Accounts and Audit")
         .replace("Division 4—Gazetting", "Division 4—Publication of Notices");
     }
+  });
+  ["monsterDeck", "bossDeck", "trainMonsterDeck"].forEach(function(k){
+    st[k] = Array.isArray(st[k])
+      ? st[k].filter(function(i){ return typeof i === "number" && isFinite(i) && i >= 0; })
+      : null;
+  });
+  ["lastMonsterIdx", "lastBossIdx", "lastTrainMonsterIdx"].forEach(function(k){
+    if(typeof st[k] !== "number" || !isFinite(st[k])) st[k] = -1;
   });
   st.playing = false; st.trainMode = false; st.answered = false; st.walking = false;
   st.currentQ = null; st.feedbackQ = null;
@@ -14853,9 +14934,16 @@ function openScenarioForProvision(topic, n){
       }
     }
     if(!found){ toast("🎭 情境題載入唔到，請檢查網絡再試"); return; }
+    var detourTheme = (G && G.runTheme && themePoolEntry(G.runTheme)) ? G.runTheme : (RUN_THEME || TOPIC);
+    var detourExclude = -1;
+    if(G && G.currentMonster && TOPIC_DEFS[detourTheme]){
+      var detourMons = TOPIC_DEFS[detourTheme].monsters;
+      for(var dmi = 0; dmi < detourMons.length; dmi++)
+        if(detourMons[dmi].en === G.currentMonster.en){ detourExclude = dmi; break; }
+    }
     SC = {
       selKey:"single", runLen:1, label:"🎭 情境題", returnToGame:true,
-      theme:(G && G.runTheme && themePoolEntry(G.runTheme)) ? G.runTheme : (RUN_THEME || TOPIC),
+      theme:detourTheme, lastMonsterIdx:detourExclude, monsterDeck:null, monsterDeckTheme:"",
       order:[found], pos:0, score:0, correct:0, wrong:[],
       answered:false, lastYours:"", coinsGained:0, expGained:0, clearedWrong:0,
       tilePool:[], tileBuilt:[], tileAnswer:"", current:null
@@ -15140,7 +15228,11 @@ function scInitBattle(){
   SC.skills = { fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 };
   SC.bossSeq = 0; SC.nextBossAt = 10; SC.pendingBoss = false;
   SC.bossesDefeated = 0; SC.monstersDefeated = 0; SC.lastBossHeal = 0;
-  SC.lastMonsterIdx = -1; SC.gameOverWasBoss = false;
+  if(SC.lastMonsterIdx == null) SC.lastMonsterIdx = -1;
+  if(SC.monsterDeck === undefined) SC.monsterDeck = null;
+  if(SC.monsterDeckTheme === undefined) SC.monsterDeckTheme = "";
+  SC.lastBossIdx = -1; SC.bossDeck = null; SC.bossDeckTheme = "";
+  SC.gameOverWasBoss = false;
   SC.gameOver = false; SC.gameOverPending = false; SC.gameOverBossName = "";
   SC.battleMsg = ""; SC.battleStatusText = ""; SC.battleStatusCls = "";
   SC.pendingTreasureChoice = false;
@@ -15154,7 +15246,7 @@ function scMechOf(boss){
 function scSpawnBoss(topic){
   topic = (SC && SC.theme && TOPIC_DEFS[SC.theme]) ? SC.theme : topic;
   var bosses = TOPIC_DEFS[topic].bosses;
-  var di = ((SC.bossSeq % bosses.length) + bosses.length) % bosses.length;
+  var di = drawDeckIndex(SC, "bossDeck", "bossDeckTheme", "lastBossIdx", bosses.length, topic, -1);
   var mech = bossMechanicFor(SC.bossSeq);
   var hp = BOSS_HP;
   SC.boss = {
@@ -15170,17 +15262,16 @@ function scSpawnBoss(topic){
   return SC.boss;
 }
 /* Normal monster for an ordinary scenario question: 1-3 HP by
-   session progress (rare monsters 3 HP), random definition from
-   the question's topic (never the same twice in a row), element
-   rotating by definition index like the main game. The same
+   session progress (rare monsters 3 HP), drawn without replacement
+   from the run's shuffled theme monster deck (no repeat until the
+   pool is exhausted, then reshuffled with the last seen not dealt
+   first again),
+   element rotating by definition index like the main game. The same
    monster stays across questions until defeated. */
 function scSpawnMonster(topic){
   topic = (SC && SC.theme && TOPIC_DEFS[SC.theme]) ? SC.theme : topic;
   var mons = TOPIC_DEFS[topic].monsters;
-  var idx;
-  if(mons.length <= 1) idx = 0;
-  else { do{ idx = Math.floor(Math.random() * mons.length); }while(idx === SC.lastMonsterIdx); }
-  SC.lastMonsterIdx = idx;
+  var idx = drawDeckIndex(SC, "monsterDeck", "monsterDeckTheme", "lastMonsterIdx", mons.length, topic, -1);
   var rare = !SC.returnToGame && (!!mons[idx].rareMon || Math.random() < 0.08);
   var mhp = rare ? 3 : monsterHpRoll(scenarioMonsterProgress());
   SC.boss = {
