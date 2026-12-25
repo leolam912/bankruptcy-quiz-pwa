@@ -6583,7 +6583,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.9.7</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.0.0</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -6633,7 +6633,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
     <p class="set-note">音樂跟 checkpoint 場景變，Boss 戰加速。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.9.7<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v5.0.0<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <p class="set-note set-note-tiny">💾 紀錄只存喺呢條連結／呢部裝置，兩條連結（Muse 同主畫面版）嘅進度唔互通，唔好撈亂用。</p>
@@ -7609,7 +7609,7 @@ function tileAnswerOf(q){ return q.a || String(q.n).replace(/\.$/, ""); }
    Looking a provision up mid-question (全條例總覽 / topic overview /
    original text) marks that question looked-up: a correct answer then
    earns no score, coins, exp or mastery — it is practice only. */
-var APP_VERSION = "4.9.7";
+var APP_VERSION = "5.0.0";
 var ELEMENTS = {
   grass:{ icon:"🌿", name:"草屬性", cls:"el-grass", beats:"water" },
   fire:{ icon:"🔥", name:"火屬性", cls:"el-fire", beats:"grass" },
@@ -8574,553 +8574,9 @@ var BOSSES_CAP6E = [
    (c:"" — feedback/overview simply omit the Cue line). 董事取消資格 combines
    32I/32J/32K: n is a unique key ("32I-1"), a = tile answer, disp = display
    label, chap = chapter key for the all-provisions filter. */
-var DATA_CAP32 = [
-  {"n":"1","t":"Short title","c":"","p":"Part I — Preliminary — Division 1—Short Title"},
-  {"n":"2","t":"Interpretation","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"2A","t":"Registrar to specify forms","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"2AB","t":"Official Receiver may specify forms","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"2AC","t":"Official Receiver may specify requirements relating to documents","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"2AD","t":"Circumstances in which documents are to be regarded as not having been sent","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"2B","t":"Construction of references to parent company, etc.","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"2C","t":"Specified means","c":"","p":"Part I — Preliminary — Division 2—Interpretation and Specification of Forms"},
-  {"n":"37","t":"Dating of prospectus","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38","t":"Specific requirements as to particulars in prospectus","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38A","t":"Exemption of certain persons and prospectuses from compliance with certain requirements","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38AA","t":"Exemption for structured products","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38B","t":"Advertisements concerning prospectuses","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38BA","t":"Commission may publish guidelines relating to publications falling within section 38B(2)","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38C","t":"Expert’s consent to issue of prospectus containing statement by him","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"38D","t":"Registration of prospectus","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"39A","t":"Amendment of prospectus consisting of one document","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"39B","t":"Prospectus may consist of more than one document, etc.","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"39C","t":"Submission of certified copies","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"40","t":"Civil liability for misstatements in prospectus","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"40A","t":"Criminal liability for misstatements in prospectus","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"40B","t":"Right to damages and compensation not affected","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"41","t":"Document containing offer of shares or debentures for sale to be deemed prospectus","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"41A","t":"Interpretation of provisions relating to prospectuses","c":"","p":"Part II — Share Capital and Debentures — Division 1—Prospectus"},
-  {"n":"42","t":"Prohibition of allotment unless minimum subscription received","c":"","p":"Part II — Share Capital and Debentures — Division 2—Allotment"},
-  {"n":"43","t":"Prohibition of allotment in certain cases unless statement in lieu of prospectus delivered to Registrar","c":"","p":"Part II — Share Capital and Debentures — Division 2—Allotment"},
-  {"n":"44","t":"Effect of irregular allotment","c":"","p":"Part II — Share Capital and Debentures — Division 2—Allotment"},
-  {"n":"44A","t":"Applications for, and allotment of, shares and debentures","c":"","p":"Part II — Share Capital and Debentures — Division 2—Allotment"},
-  {"n":"44B","t":"Allotment of shares and debentures to be listed on stock exchange","c":"","p":"Part II — Share Capital and Debentures — Division 2—Allotment"},
-  {"n":"48A","t":"Construction of references to offering shares or debentures to the public","c":"","p":"Part II — Share Capital and Debentures — Division 3—Construction of References to Offering Shares or Debentures to the Public"},
-  {"n":"79","t":"Payment of certain debts out of assets subject to floating charge in priority to claims under the charge","c":"","p":"Part II — Share Capital and Debentures — Division 4—Special Provisions as to Debentures"},
-  {"n":"168C","t":"Interpretation","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168D","t":"Disqualification orders: general","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168E","t":"Disqualification on conviction of indictable offence","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168F","t":"Disqualification for persistent breaches of specified provisions","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168G","t":"Disqualification for fraud, etc., in winding up","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168H","t":"Duty of court to disqualify unfit directors of insolvent companies","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168I","t":"Applications to court under section 168H: reporting provisions","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168IA","t":"Power to order public examination","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168IB","t":"Self-incrimination in relation to direction or requirement under section 168IA","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168J","t":"Disqualification after investigation of company","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168K","t":"Matters for determining unfitness of directors","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168L","t":"Fraudulent trading","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168M","t":"Criminal penalties","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168N","t":"Offences by body corporate","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168O","t":"Personal liability for company’s debts where person acts while disqualified","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168P","t":"Application for disqualification order","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168Q","t":"Application for leave under an order","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168R","t":"Register of disqualification orders","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168S","t":"Regulations","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"168T","t":"Transitional","c":"","p":"Part IVA — Disqualification Orders"},
-  {"n":"169","t":"Modes of winding up","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 1—Modes of Winding Up"},
-  {"n":"170","t":"Liability as contributories of present and past members","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 2—Contributories"},
-  {"n":"170A","t":"Liability of directors and shareholders involved in share redemption or buy-back out of capital","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 2—Contributories"},
-  {"n":"171","t":"Meaning of contributory","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 2—Contributories"},
-  {"n":"172","t":"Nature of liability of contributory","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 2—Contributories"},
-  {"n":"173","t":"Contributories in case of death of member","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 2—Contributories"},
-  {"n":"174","t":"Contributories in case of bankruptcy of member","c":"","p":"Part V — Winding Up — Division 1—Preliminary — Subdivision 2—Contributories"},
-  {"n":"176","t":"Jurisdiction to wind up companies","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 1—Jurisdiction"},
-  {"n":"177","t":"Circumstances in which company may be wound up by court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 2—Cases in which Company may be Wound Up by Court"},
-  {"n":"178","t":"Definition of inability to pay debts","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 2—Cases in which Company may be Wound Up by Court"},
-  {"n":"179","t":"Provisions as to applications for winding up","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"179A","t":"Appearance of Official Receiver","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"180","t":"Powers of court on hearing petition","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"180A","t":"Hearing of unopposed petition by Registrar of High Court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"181","t":"Power to stay or restrain proceedings against company","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"182","t":"Avoidance of dispositions of property, &c. after commencement of winding up","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"183","t":"Avoidance of attachments, &c.","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 3—Petition for Winding Up and its Effects"},
-  {"n":"184","t":"Commencement of winding up by the court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 4—Commencement of Winding Up"},
-  {"n":"185","t":"Copy of order to be delivered to Registrar","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 5—Consequences of Winding-up Order"},
-  {"n":"186","t":"Actions stayed on winding-up order","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 5—Consequences of Winding-up Order"},
-  {"n":"187","t":"Effect of winding-up order","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 5—Consequences of Winding-up Order"},
-  {"n":"190","t":"Statement of company’s affairs to be submitted to provisional liquidator or liquidator","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"190A","t":"Costs and expenses of statement of affairs or supplementary affidavit","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"191","t":"Report by Official Receiver or liquidator","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"192","t":"Power of court to appoint liquidators","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"193","t":"Appointment and powers of provisional liquidator before winding-up order","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"194","t":"Appointment, style, etc. of liquidators on making of winding-up order","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"195","t":"Provisions where person other than Official Receiver is appointed liquidator","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"196","t":"General provisions as to liquidators","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"197","t":"Custody of company’s property","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"198","t":"Vesting of property of company in liquidator","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"199","t":"Powers of liquidator in winding up by court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"199A","t":"Powers of Official Receiver holding office as provisional liquidator by virtue of section 194(1)(a)","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"199B","t":"Powers of provisional liquidator holding office by virtue of section 194(1)(aa) or (1A)","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"200","t":"Exercise and control of liquidator’s powers","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"201","t":"Books to be kept by liquidator","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"202","t":"Payments of liquidator into bank or Treasury","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"203","t":"Audit of liquidator’s accounts","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"204","t":"Control of Official Receiver over liquidators","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"205","t":"Release of liquidators","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 6—Official Receiver and Liquidators"},
-  {"n":"205A","t":"Interpretation of sections 205A, 207E, 207F, 207G, 207H and 207K and Division 6","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"205B","t":"Interpretation: circulation date","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"206","t":"Meetings of creditors and contributories to consider appointment of committee of inspection; constitution of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"206A","t":"Meetings of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207","t":"Proceedings of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207A","t":"Representatives of members of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207B","t":"Remote attendance at meetings of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207C","t":"Procedure for requests that place for meeting should be specified under section 207B","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207D","t":"Written resolution of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207E","t":"Circulation of written resolution","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207F","t":"Request for summoning meeting to consider resolution","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207G","t":"Procedure for signifying agreement to proposed written resolution","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207H","t":"Period for agreeing to proposed written resolution","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207I","t":"Liquidator’s duty to notify members of committee of inspection that written resolution has been passed","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207J","t":"Liquidator’s duty to keep record of written resolution that has been passed","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207K","t":"Communication with liquidator by electronic means for the purpose of written resolution","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"207L","t":"Travelling expenses of members of committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"208","t":"Powers of court where no committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 7—Committees of Inspection"},
-  {"n":"209","t":"Power to stay winding up","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"209A","t":"Power of court to order winding up to be conducted as creditors’ voluntary winding up","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"209B","t":"Consequences of an order under section 209A","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"209C","t":"Transitional","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"210","t":"Settlement of list of contributories and application of assets","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"211","t":"Delivery of property to liquidator","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"212","t":"Payment of debts due by contributory to company and extent to which set-off allowed","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"213","t":"Power of court to make calls","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"214","t":"Payment into bank of moneys due to company","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"215","t":"Order on contributory conclusive evidence","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"216","t":"Appointment of special manager","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"217","t":"Exclusion of creditors not proving in time","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"218","t":"Adjustment of rights of contributories","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"219","t":"Inspection of books by creditors and contributories","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"220","t":"Power to order costs of winding up to be paid out of assets","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"224","t":"Power to arrest absconding contributory or officer","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"225","t":"Powers of court cumulative","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"226","t":"Delegation to liquidator of certain powers of court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"226A","t":"Dissolution of company otherwise than by order of court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"227","t":"Dissolution of company by order of court","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 8—General Powers of Court in case of Winding Up by Court"},
-  {"n":"227A","t":"Court may make a regulating order","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 9—Winding Up by Court with Regulating Order"},
-  {"n":"227B","t":"Appointment of liquidator and committee of inspection","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 9—Winding Up by Court with Regulating Order"},
-  {"n":"227C","t":"Informing creditors and contributories and ascertaining their wishes and directions","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 9—Winding Up by Court with Regulating Order"},
-  {"n":"227D","t":"Compromises and arrangements with creditors","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 9—Winding Up by Court with Regulating Order"},
-  {"n":"227E","t":"Proof of debts","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 9—Winding Up by Court with Regulating Order"},
-  {"n":"227F","t":"Application of Ordinance to small winding up","c":"","p":"Part V — Winding Up — Division 2—Winding Up by the Court — Subdivision 10—Winding Up by Court by way of Summary Procedure"},
-  {"n":"228","t":"Circumstances in which company may be wound up voluntarily","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 1—Resolutions for and Commencement of Voluntary Winding Up"},
-  {"n":"228A","t":"Special procedure for voluntary winding up of company in case of inability to continue its business","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 1—Resolutions for and Commencement of Voluntary Winding Up"},
-  {"n":"228B","t":"Other powers, duties and liabilities of provisional liquidator appointed under section 228A","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 1—Resolutions for and Commencement of Voluntary Winding Up"},
-  {"n":"229","t":"Notice of resolution to wind up voluntarily","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 1—Resolutions for and Commencement of Voluntary Winding Up"},
-  {"n":"230","t":"Commencement of voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 1—Resolutions for and Commencement of Voluntary Winding Up"},
-  {"n":"231","t":"Effect of voluntary winding up on business and status of company","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 2—Consequences of Voluntary Winding Up"},
-  {"n":"232","t":"Avoidance of transfers, &c., after commencement of voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 2—Consequences of Voluntary Winding Up"},
-  {"n":"233","t":"Certificate of solvency in case of proposal to wind up voluntarily","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 3—Certificate of Solvency"},
-  {"n":"234","t":"Provisions applicable to members’ winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"235","t":"Power of company to appoint and fix remuneration of liquidators","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"235A","t":"Power to remove liquidator","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"236","t":"Power to fill vacancy in office of liquidators","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"237","t":"Power of liquidator to accept shares, &c. as consideration for sale of property of company","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"237A","t":"Duty of liquidator to summon creditors’ meeting, etc. in case of insolvency","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"237B","t":"Conversion to creditors’ voluntary winding up in case of insolvency","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"238","t":"Duty of liquidator to call general meeting at end of each year","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"239","t":"Final meeting and dissolution","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 4—Provisions Applicable to Members’ Voluntary Winding Up"},
-  {"n":"240","t":"Provisions applicable to creditors’ winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"241","t":"Meeting of creditors","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"242","t":"Appointment of liquidator","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"243","t":"Appointment of committee of inspection","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"243A","t":"Powers and duties of liquidator nominated by company","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"244","t":"Fixing of liquidators’ remuneration and cesser of directors’ powers","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"244A","t":"Removal of liquidator","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"245","t":"Power to fill vacancy in office of liquidator","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"246","t":"Application of section 237 to a creditors’ voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"247","t":"Duty of liquidator to call meetings of company and of creditors at end of each year","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"248","t":"Final meeting and dissolution","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 5—Provisions Applicable to Creditors’ Voluntary Winding Up"},
-  {"n":"249","t":"Provisions applicable to voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"250","t":"Distribution of property of company","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"250A","t":"Directors’ powers before nomination or appointment of liquidator","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"251","t":"Powers and duties of liquidator in voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"252","t":"Court may appoint and remove liquidator in voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"253","t":"Notice by liquidator of his appointment or ceasing to act","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"254","t":"Arrangement, when binding on creditors","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"255","t":"Power to apply to court to have questions determined or powers exercised","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"255A","t":"Audit of liquidator’s accounts in voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"256","t":"Costs of voluntary winding up","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"257","t":"Saving for rights of creditors and contributories","c":"","p":"Part V — Winding Up — Division 3—Voluntary Winding Up — Subdivision 6—Provisions Applicable to Voluntary Winding Up"},
-  {"n":"262A","t":"Restrictions on appointment of provisional liquidator or liquidator, etc.","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"262B","t":"Persons disqualified from being appointed etc. as provisional liquidator or liquidator","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"262C","t":"Disclosure statement","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"262D","t":"Matters to be disclosed in disclosure statement","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"262E","t":"Convenor’s duty concerning disclosure statement","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"262F","t":"Updating disclosure statement","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"262G","t":"Validity of acts of provisional liquidator and liquidator","c":"","p":"Part V — Winding Up — Division 4A—Provisional Liquidator and Liquidator—Restrictions on Appointment, Disqualification, Disclosure and Validity of Acts"},
-  {"n":"263","t":"Debts of all descriptions to be proved","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 1—Proof and Ranking of Claims"},
-  {"n":"264","t":"Application of bankruptcy rules in winding up of insolvent companies","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 1—Proof and Ranking of Claims"},
-  {"n":"264A","t":"Interest on debts","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 1—Proof and Ranking of Claims"},
-  {"n":"264B","t":"Extortionate credit transactions","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 1—Proof and Ranking of Claims"},
-  {"n":"265","t":"Preferential payments","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 1—Proof and Ranking of Claims"},
-  {"n":"265A","t":"Interpretation of Subdivision 2","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"265B","t":"Meaning of associate","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"265C","t":"Meaning of associate: further provisions","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"265D","t":"Transactions at an undervalue voidable in certain circumstances","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"265E","t":"Meaning of transaction at an undervalue","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"266","t":"Unfair preferences voidable in certain circumstances","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"266A","t":"Meaning of unfair preference","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"266B","t":"Relevant time under sections 265D and 266","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"266C","t":"Orders under sections 265D and 266","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"266D","t":"Application of sections 265D to 266C","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"267","t":"Effect of floating charge","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"267A","t":"Relevant time under section 267","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"268","t":"Disclaimer of onerous property in case of company wound up","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"269","t":"Restriction of rights of creditor as to execution or attachment in case of company being wound up","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"270","t":"Duties of bailiff as to goods taken in execution","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 2—Effect of Winding Up on Antecedent and Other Transactions"},
-  {"n":"271","t":"Offences by officers of companies in liquidation","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"272","t":"Penalty for falsification of books","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"273","t":"Frauds by officers of companies which have gone into liquidation","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"274","t":"Liability where proper records not kept","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"275","t":"Responsibility of directors for fraudulent trading","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"276","t":"Power of court to assess damages against delinquent officer, etc.","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"277","t":"Prosecution of delinquent officers and members of company","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 3—Offences Antecedent to or in Course of Winding Up"},
-  {"n":"278A","t":"Inducement affecting appointment etc. as provisional liquidator or liquidator","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"279","t":"Enforcement of duty of liquidator to make returns, &c.","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"280","t":"Notification that a company is in liquidation","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"281","t":"Exemption of certain documents from stamp duty on winding up of companies","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"282","t":"Books of company to be evidence","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"283","t":"Disposal of books and papers of company","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"284","t":"Information as to pending liquidations","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"285","t":"Unclaimed assets to be paid to companies liquidation account","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"285A","t":"Representation of corporation at meetings of creditors","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"286","t":"Resolutions passed at adjourned meetings of creditors and contributories","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 4—Supplement Provisions as to Winding Up"},
-  {"n":"286A","t":"Power to order public examination of promoters, directors, etc.","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"286B","t":"Powers to order examination of persons concerned with company’s property, etc. and provision of information, etc.","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"286C","t":"Examination of persons concerned with company’s property, etc.","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"286D","t":"Self-incrimination in relation to direction or requirement under section 286A, 286B or 286C","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"286E","t":"Jurisdiction of Registrar","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"287","t":"Meetings to ascertain wishes of creditors or contributories","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"289","t":"Affidavits, &c.","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 5—Supplementary Powers of Court"},
-  {"n":"290","t":"Power of court to declare dissolution of company void","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 6—Provisions as to Dissolution"},
-  {"n":"293","t":"Companies liquidation account","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 7—Central Accounts"},
-  {"n":"294","t":"Investment of surplus funds on general account","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 7—Central Accounts"},
-  {"n":"295","t":"Separate accounts of particular estates","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 7—Central Accounts"},
-  {"n":"296","t":"General rules and fees","c":"","p":"Part V — Winding Up — Division 5—Provisions Applicable to Every Mode of Winding Up — Subdivision 8—Rules and Fees"},
-  {"n":"296A","t":"Interpretation of Division 6","c":"","p":"Part V — Winding Up — Division 6—Electronic Communications by Liquidators"},
-  {"n":"296B","t":"Application of Division 6","c":"","p":"Part V — Winding Up — Division 6—Electronic Communications by Liquidators"},
-  {"n":"296C","t":"Communication by liquidator by electronic means","c":"","p":"Part V — Winding Up — Division 6—Electronic Communications by Liquidators"},
-  {"n":"296D","t":"Communication by liquidator by means of website","c":"","p":"Part V — Winding Up — Division 6—Electronic Communications by Liquidators"},
-  {"n":"296E","t":"Certain persons may require hard copy","c":"","p":"Part V — Winding Up — Division 6—Electronic Communications by Liquidators"},
-  {"n":"297","t":"Disqualification for appointment as receiver","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"297A","t":"Disqualification of undischarged bankrupts","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"297B","t":"Inducement affecting appointment etc. as receiver or manager","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"298","t":"Power to appoint Official Receiver as receiver for debenture holders or creditors","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"298A","t":"Receivers and managers appointed out of court","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"299","t":"Notification that receiver or manager appointed","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"300","t":"Power of court to fix remuneration on application of liquidator","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"300A","t":"Provisions as to information where receiver or manager is appointed","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"300B","t":"Special provisions as to statement submitted to receiver","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"301","t":"Delivery to Registrar of accounts of receivers and managers","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"302","t":"Enforcement of duty of receiver to make returns, &c.","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"302A","t":"Construction of references to receivers and managers","c":"","p":"Part VI — Receivers and Managers"},
-  {"n":"306","t":"Enforcement of duties under Ordinance by court order","c":"","p":"Part VII — General Provisions as to Registration"},
-  {"n":"307","t":"Application of Ordinance to companies formed under former Companies Ordinance","c":"","p":"Part VIII — Application of Ordinance to Companies Formed or Registered under Companies Ordinances"},
-  {"n":"308","t":"Application of Ordinance to companies registered under Companies Ordinances","c":"","p":"Part VIII — Application of Ordinance to Companies Formed or Registered under Companies Ordinances"},
-  {"n":"308A","t":"Exceptions to section 308","c":"","p":"Part VIII — Application of Ordinance to Companies Formed or Registered under Companies Ordinances"},
-  {"n":"309","t":"Application of Ordinance to companies re-registered under Companies Ordinances","c":"","p":"Part VIII — Application of Ordinance to Companies Formed or Registered under Companies Ordinances"},
-  {"n":"324","t":"Power of court to stay or restrain proceedings","c":"","p":"Part IX — Companies not Formed, but Registered, under Companies Ordinances"},
-  {"n":"325","t":"Actions stayed on winding-up order","c":"","p":"Part IX — Companies not Formed, but Registered, under Companies Ordinances"},
-  {"n":"326","t":"Meaning of unregistered companies","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"327","t":"Winding up of unregistered companies","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"327A","t":"Certain companies incorporated outside Hong Kong may be wound up although dissolved","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"328","t":"Contributories in winding up of unregistered company","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"329","t":"Power of court to stay or restrain proceeding","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"330","t":"Actions stayed on winding-up order","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"331","t":"Provisions of Part X cumulative","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"331A","t":"Saving for enactments providing for winding up under former Companies Ordinances","c":"","p":"Part X — Winding up of Unregistered Companies"},
-  {"n":"341A","t":"Interpretation of Part XII","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342","t":"Dating of prospectus and particulars to be contained therein","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342A","t":"Exemption of certain persons and prospectuses from compliance with certain requirements","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342AA","t":"Exemption for structured products","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342B","t":"Provisions as to expert’s consent, and allotment","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342C","t":"Registration of prospectus","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342CA","t":"Amendment of prospectus consisting of one document","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342CB","t":"Prospectus may consist of more than one document, etc.","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342CC","t":"Submission of certified copies","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342D","t":"Penalty for contravention of sections 342 to 342C","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342E","t":"Civil liability for misstatements in prospectus","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"342F","t":"Criminal liability for misstatements in prospectus","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"343","t":"Interpretation of provisions as to prospectuses","c":"","p":"Part XII — Restrictions on Sale of Shares and Offers of Shares for Sale"},
-  {"n":"349","t":"Penalty for false statements","c":"","p":"Part XIII — Miscellaneous — Division 1—Miscellaneous Offences"},
-  {"n":"350B","t":"Injunctions","c":"","p":"Part XIII — Miscellaneous — Division 2—Injunctions"},
-  {"n":"351","t":"Provision for punishment and offence","c":"","p":"Part XIII — Miscellaneous — Division 3—General Provisions as to Offences"},
-  {"n":"351A","t":"Limitation on commencement of proceedings","c":"","p":"Part XIII — Miscellaneous — Division 3—General Provisions as to Offences"},
-  {"n":"352","t":"Application of fines","c":"","p":"Part XIII — Miscellaneous — Division 3—General Provisions as to Offences"},
-  {"n":"354","t":"Saving as to private prosecutors","c":"","p":"Part XIII — Miscellaneous — Division 3—General Provisions as to Offences"},
-  {"n":"355","t":"Saving for privileged communications","c":"","p":"Part XIII — Miscellaneous — Division 3—General Provisions as to Offences"},
-  {"n":"359","t":"Power to enforce orders","c":"","p":"Part XIII — Miscellaneous — Division 4—Legal Proceedings"},
-  {"n":"359A","t":"Power to make regulations","c":"","p":"Part XIII — Miscellaneous — Division 5—General Provisions as to Chief Executive in Council"},
-  {"n":"360","t":"Power to amend Schedules","c":"","p":"Part XIII — Miscellaneous — Division 5—General Provisions as to Chief Executive in Council"},
-  {"n":"360B","t":"Power of Chief Executive in Council to order Registrar to refuse registration if satisfied that a company is being formed to evade the Societies Ordinance","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360BA","t":"Power of Chief Executive in Council to order Registrar to refuse registration if satisfied that application to re-domicile is made to evade Societies Ordinance","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360C","t":"Power of the Chief Executive in Council to order company engaging in undesirable activities to be struck off","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360E","t":"Vesting and disposal of property of company struck off","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360F","t":"Provisions applicable to winding up of company struck off under section 360C","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360G","t":"Certain sections to apply","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360H","t":"Calls on contributories","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360I","t":"Continuation of pending legal proceedings","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360J","t":"Obstruction of Official Receiver","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360K","t":"Control of Official Receiver","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360L","t":"Audit of Official Receiver’s accounts","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360M","t":"Protection of Official Receiver etc.","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"360N","t":"Non-Hong Kong Companies","c":"","p":"Part XIIIA — Prevention of Evasion of the Societies Ordinance"},
-  {"n":"368","t":"Transitional and saving provisions relating to Companies (Winding Up and Miscellaneous Provisions) (Amendment) Ordinance 2016 (14 of 2016)","c":"","p":"Part XV — Transitional and Saving Provisions"}
-];
-var DATA_CAP32H = [
-  {"n":"1","t":"Application of rules","c":"","p":"Preliminary"},
-  {"n":"2","t":"Interpretation of terms","c":"","p":"Preliminary"},
-  {"n":"3","t":"Use of forms in Appendix","c":"","p":"Preliminary"},
-  {"n":"3A","t":"Interpretation of rules 3B and 3C","c":"","p":"Statutory Demand"},
-  {"n":"3B","t":"Form and content of statutory demand","c":"","p":"Statutory Demand"},
-  {"n":"3C","t":"Information to be given in statutory demand","c":"","p":"Statutory Demand"},
-  {"n":"4","t":"Office of Registrar in the court","c":"","p":"Court and Chambers"},
-  {"n":"5","t":"Matters in court to be heard in court and chambers","c":"","p":"Court and Chambers"},
-  {"n":"6","t":"Applications in chambers","c":"","p":"Court and Chambers"},
-  {"n":"7","t":"Motions and summonses","c":"","p":"Court and Chambers"},
-  {"n":"8","t":"Times for holding court","c":"","p":"Court and Chambers"},
-  {"n":"9","t":"Title of proceedings","c":"","p":"Proceedings"},
-  {"n":"10","t":"Written or printed proceedings","c":"","p":"Proceedings"},
-  {"n":"11","t":"Process to be sealed","c":"","p":"Proceedings"},
-  {"n":"12","t":"Issue of summonses","c":"","p":"Proceedings"},
-  {"n":"13","t":"Orders","c":"","p":"Proceedings"},
-  {"n":"14","t":"File of proceedings in office of Registrar","c":"","p":"Proceedings"},
-  {"n":"15","t":"Office copies","c":"","p":"Proceedings"},
-  {"n":"16","t":"Inspection of file","c":"","p":"Proceedings"},
-  {"n":"17","t":"Use of file by Official Receiver","c":"","p":"Proceedings"},
-  {"n":"18","t":"Defacement of stamps","c":"","p":"Proceedings"},
-  {"n":"19","t":"Duties of bailiff","c":"","p":"Service and Execution of Process and Enforcement of Orders"},
-  {"n":"20","t":"Service","c":"","p":"Service and Execution of Process and Enforcement of Orders"},
-  {"n":"20A","t":"Person giving notice, etc. to provide contact details","c":"","p":"Service and Execution of Process and Enforcement of Orders"},
-  {"n":"21","t":"Enforcement of orders","c":"","p":"Service and Execution of Process and Enforcement of Orders"},
-  {"n":"22","t":"Form of petition","c":"","p":"Petition"},
-  {"n":"22A","t":"Deposit by petitioner","c":"","p":"Petition"},
-  {"n":"23","t":"Presentation of petition","c":"","p":"Petition"},
-  {"n":"23A","t":"Copies of documents filed in proceedings to be served on Official Receiver and Chief Bailiff","c":"","p":"Petition"},
-  {"n":"24","t":"Advertisement of petition","c":"","p":"Petition"},
-  {"n":"25","t":"Service of petition","c":"","p":"Petition"},
-  {"n":"26","t":"Verification of petition","c":"","p":"Petition"},
-  {"n":"27","t":"Copy of petition to be furnished to creditor or contributory","c":"","p":"Petition"},
-  {"n":"27A","t":"Administration of small liquidations","c":"","p":"Petition"},
-  {"n":"28","t":"Appointment of provisional liquidator","c":"","p":"Provisional Liquidator"},
-  {"n":"29","t":"Attendance before hearing to show compliance with rules","c":"","p":"Hearing of Petitions and Orders Made thereon"},
-  {"n":"30","t":"Notice by persons who intend to appear","c":"","p":"Hearing of Petitions and Orders Made thereon"},
-  {"n":"31","t":"List of names and addresses of persons who appear on the petition","c":"","p":"Hearing of Petitions and Orders Made thereon"},
-  {"n":"32","t":"Affidavits in opposition and reply","c":"","p":"Hearing of Petitions and Orders Made thereon"},
-  {"n":"33","t":"Substitution of creditor or contributory for withdrawing petitioner","c":"","p":"Hearing of Petitions and Orders Made thereon"},
-  {"n":"34","t":"Notice that winding-up order has been pronounced to be given to Official Receiver","c":"","p":"Order to Wind Up a Company"},
-  {"n":"35","t":"Drawing up and contents of winding-up order","c":"","p":"Order to Wind Up a Company"},
-  {"n":"36","t":"Transmission and advertisement of winding-up order","c":"","p":"Order to Wind Up a Company"},
-  {"n":"37","t":"Appointment of special manager","c":"","p":"Special Manager"},
-  {"n":"38","t":"Accounting by special manager","c":"","p":"Special Manager"},
-  {"n":"39","t":"Preparation of statement of affairs and supplementary affidavit","c":"","p":"Statement of Affairs and Supplementary Affidavit"},
-  {"n":"40","t":"Extension of time for submitting statement of affairs or supplementary affidavit","c":"","p":"Statement of Affairs and Supplementary Affidavit"},
-  {"n":"41","t":"Information subsequent to statement of affairs or supplementary affidavit","c":"","p":"Statement of Affairs and Supplementary Affidavit"},
-  {"n":"42","t":"Default","c":"","p":"Statement of Affairs and Supplementary Affidavit"},
-  {"n":"44","t":"Dispensing with statement of affairs or supplementary affidavit","c":"","p":"Statement of Affairs and Supplementary Affidavit"},
-  {"n":"45","t":"Appointment of liquidator and committee of inspection on report of meetings of creditors and contributories","c":"","p":"Appointment of Liquidator and Committee of Inspection in a Winding Up by the Court"},
-  {"n":"47","t":"Security to satisfaction of Official Receiver","c":"","p":"Security by Liquidator or Special Manager in a Winding Up by the Court"},
-  {"n":"48","t":"Failure to give or keep up security","c":"","p":"Security by Liquidator or Special Manager in a Winding Up by the Court"},
-  {"n":"49","t":"Report of liquidator to be filed","c":"","p":"Public Examination"},
-  {"n":"50","t":"Appointment of time for consideration of report","c":"","p":"Public Examination"},
-  {"n":"51","t":"Consideration of report","c":"","p":"Public Examination"},
-  {"n":"51A","t":"Further report confidential if public examination ordered","c":"","p":"Public Examination"},
-  {"n":"51B","t":"Evidence in support of application for public examination","c":"","p":"Public Examination"},
-  {"n":"52","t":"Order for public examination","c":"","p":"Public Examination"},
-  {"n":"53","t":"Application for day for holding examination","c":"","p":"Public Examination"},
-  {"n":"54","t":"Appointment of day, time and place for public examination","c":"","p":"Public Examination"},
-  {"n":"55","t":"Notice of public examination to creditors and contributories","c":"","p":"Public Examination"},
-  {"n":"56","t":"Default in attending","c":"","p":"Public Examination"},
-  {"n":"57","t":"Notes of examination to be filed","c":"","p":"Public Examination"},
-  {"n":"57A","t":"Application of certain rules where report is made under section 168IA of Ordinance","c":"","p":"Public Examination"},
-  {"n":"58","t":"Application by or against delinquent directors, officers and promoters","c":"","p":"Proceedings by or against Directors, Promoters, and Officers"},
-  {"n":"58A","t":"Application for order under section 286B of Ordinance","c":"","p":"Proceedings by or against Directors, Promoters, and Officers"},
-  {"n":"58B","t":"Order under section 286B of Ordinance and notice for attendance","c":"","p":"Proceedings by or against Directors, Promoters, and Officers"},
-  {"n":"59","t":"Use of depositions taken at public examinations","c":"","p":"Proceedings by or against Directors, Promoters, and Officers"},
-  {"n":"60","t":"Appointment and remuneration of shorthand writers","c":"","p":"Witnesses and Depositions"},
-  {"n":"61","t":"Committal of contumacious witness","c":"","p":"Witnesses and Depositions"},
-  {"n":"62","t":"Depositions at private examinations","c":"","p":"Witnesses and Depositions"},
-  {"n":"63","t":"Disclaimer","c":"","p":"Disclaimer"},
-  {"n":"64","t":"Vesting of disclaimed property","c":"","p":"Vesting of Disclaimed Property"},
-  {"n":"65","t":"Report by Official Receiver on arrangements and compromises","c":"","p":"Arrangements with Creditors and Contributories in a Winding Up by the Court"},
-  {"n":"66","t":"Collection and distribution of company’s assets by liquidator","c":"","p":"Collection and Distribution of Assets in a Winding Up by the Court"},
-  {"n":"67","t":"Power of liquidator to require delivery of property","c":"","p":"Collection and Distribution of Assets in a Winding Up by the Court"},
-  {"n":"67A","t":"Interpretation of rules 67A to 73","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"68","t":"Liquidator to settle list of contributories","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"69","t":"Provisional list of contributories and objection by person included in the list","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"70","t":"Settlement of list of contributories","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"71","t":"Notice to contributory","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"72","t":"Application to the court to vary the list","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"73","t":"Variation of or addition to list of contributories","c":"","p":"List of Contributories in a Winding Up by the Court"},
-  {"n":"74","t":"Calls by liquidator","c":"","p":"Calls"},
-  {"n":"75","t":"Application to the court for leave to make a call","c":"","p":"Calls"},
-  {"n":"76","t":"Document making the call","c":"","p":"Calls"},
-  {"n":"77","t":"Service of notice of a call","c":"","p":"Calls"},
-  {"n":"78","t":"Enforcement of call","c":"","p":"Calls"},
-  {"n":"79","t":"Proof of debt","c":"","p":"Proofs"},
-  {"n":"80","t":"Mode of proof","c":"","p":"Proofs"},
-  {"n":"81","t":"Verification of proof","c":"","p":"Proofs"},
-  {"n":"82","t":"Contents of proof","c":"","p":"Proofs"},
-  {"n":"83","t":"Claim established by affidavit","c":"","p":"Proofs"},
-  {"n":"84","t":"Surrender of security","c":"","p":"Proofs"},
-  {"n":"85","t":"Costs of proof","c":"","p":"Proofs"},
-  {"n":"86","t":"Discount","c":"","p":"Proofs"},
-  {"n":"87","t":"Periodical payments","c":"","p":"Proofs"},
-  {"n":"88","t":"Interest","c":"","p":"Proofs"},
-  {"n":"89","t":"Proof for debt payable at a future time","c":"","p":"Proofs"},
-  {"n":"90","t":"Workmen’s wages","c":"","p":"Proofs"},
-  {"n":"91","t":"Production of bills of exchange and promissory notes","c":"","p":"Proofs"},
-  {"n":"92","t":"Transmission of proofs to liquidator","c":"","p":"Proofs"},
-  {"n":"93","t":"Notice to creditors to prove","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"94","t":"Examination of proof","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"95","t":"Appeal by creditor","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"96","t":"Expunging at instance of liquidator","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"97","t":"Expunging at instance of creditor","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"98","t":"Oaths","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"99","t":"Provisional liquidator’s powers","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"100","t":"Filing proofs by Official Receiver","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"101","t":"Proofs to be filed","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"102","t":"Procedure where creditor appeals","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"103","t":"Time for dealing with proofs by Official Receiver","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"104","t":"Time for dealing with proofs by liquidator","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"105","t":"Cost of appeals from decisions as to proofs","c":"","p":"Admission and Rejection of Proofs and Preferential Claims, and Appeal to the Court"},
-  {"n":"106","t":"First meetings of creditors and contributories","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court"},
-  {"n":"107","t":"Notice of first meetings","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court"},
-  {"n":"108","t":"Summoning of first meetings","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court"},
-  {"n":"109","t":"Form of notices of first meetings","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court"},
-  {"n":"110","t":"Notice of first meetings to officers of company","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court"},
-  {"n":"111","t":"Summary of statement of affairs, etc.","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court"},
-  {"n":"112","t":"Liquidator’s meetings of creditors and contributories","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"113","t":"Application of rules as to meetings","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"114","t":"Summoning of meetings","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"115","t":"Proof of notice","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"116","t":"Place of meetings","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"117","t":"Costs of calling meeting","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"118","t":"Chairman of meeting","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"119","t":"Resolution of creditors and contributories","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"120","t":"Copy of resolution to be filed","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"121","t":"Non-reception of notice by a creditor","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"122","t":"Adjournment","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"123","t":"Quorum","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"124","t":"Creditors entitled to vote","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"125","t":"Cases in which creditors may not vote","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"126","t":"Votes of secured creditors","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"127","t":"Creditor required to give up security","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"128","t":"Admission and rejection of proofs for purpose of voting","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"129","t":"Statement of security","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"130","t":"Minutes of meeting","c":"","p":"General Meetings of Creditors and Contributories in relation to a Winding Up by the Court and of Creditors in relation to a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"131","t":"Proxies","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"132","t":"Form of proxies","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"133","t":"Forms of proxy to be sent with notices","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"134","t":"General proxies","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"135","t":"Special proxies","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"136","t":"Solicitation by liquidator to obtain proxies","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"137","t":"Proxies to Official Receiver or liquidator","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"138","t":"Holder of proxy not to vote on matter in which he is financially interested","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"139","t":"Lodgment of proxies","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"140","t":"Use of proxies by deputy","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"141","t":"Filling in where creditor blind or incapable","c":"","p":"Proxies in relation to a Winding Up by the Court, and to Meetings of Creditors in a Creditors Voluntary Winding Up, Including a Winding Up under Section 228A"},
-  {"n":"142","t":"Dividends to creditors","c":"","p":"Dividends in a Winding Up by the Court"},
-  {"n":"143","t":"Return of capital to contributories","c":"","p":"Dividends in a Winding Up by the Court"},
-  {"n":"144","t":"Attendance at proceedings","c":"","p":"Attendance and Appearance of Parties"},
-  {"n":"145","t":"Attendance of liquidator’s solicitor","c":"","p":"Attendance and Appearance of Parties"},
-  {"n":"146","t":"Remuneration of liquidator","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"147","t":"Limit of remuneration","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"148","t":"Dealings with assets","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"149","t":"Restriction on purchase of goods by liquidator","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"150","t":"Committee of inspection not to make profit","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"151","t":"Costs of obtaining sanction of court","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"152","t":"Sanction of payments to committee","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"153","t":"Discharge of costs before assets handed to liquidator","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"154","t":"Resignation of liquidator in winding up by court","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"154A","t":"Resignation of liquidator in creditors’ voluntary winding up","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"154B","t":"Resignation of liquidator in members’ voluntary winding up","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"155","t":"Cessation of office of liquidator","c":"","p":"Liquidator and Committee of Inspection"},
-  {"n":"156","t":"Payments out of bank","c":"","p":"Payments into and out of a Bank"},
-  {"n":"157","t":"Special bank account","c":"","p":"Payments into and out of a Bank"},
-  {"n":"158","t":"Record of proceedings","c":"","p":"Books"},
-  {"n":"159","t":"Cash Book","c":"","p":"Books"},
-  {"n":"160","t":"Investment of assets in securities, and realization of securities","c":"","p":"Investment of Funds"},
-  {"n":"161","t":"Audit of Cash Book","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"162","t":"Official Receiver’s audit of liquidator’s accounts","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"163","t":"Liquidator carrying on business","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"164","t":"Copy of accounts to be filed","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"165","t":"Summary of accounts","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"166","t":"Statement of no receipts","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"167","t":"Proceedings on resignation, &c., of liquidator","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"168","t":"Expenses of sales","c":"","p":"Accounts and Audit in a Winding Up by the Court"},
-  {"n":"169","t":"Taxation of costs payable by or to Official Receiver or liquidator or by company","c":"","p":"Taxation of Costs"},
-  {"n":"170","t":"Notice of appointment","c":"","p":"Taxation of Costs"},
-  {"n":"171","t":"Lodgment of bill","c":"","p":"Taxation of Costs"},
-  {"n":"172","t":"Copy of the bill to be furnished","c":"","p":"Taxation of Costs"},
-  {"n":"173","t":"Applications for costs","c":"","p":"Taxation of Costs"},
-  {"n":"174","t":"Certificate of taxation","c":"","p":"Taxation of Costs"},
-  {"n":"175","t":"Certificate of employment","c":"","p":"Taxation of Costs"},
-  {"n":"176","t":"Costs and taxation of bill exceeding $3,000","c":"","p":"Taxation of Costs"},
-  {"n":"177","t":"Review of taxation and appeals thereon","c":"","p":"Taxation of Costs"},
-  {"n":"178","t":"Liquidator’s charges","c":"","p":"Costs and Expenses Payable out of the Assets of the Company"},
-  {"n":"179","t":"Costs payable out of the assets","c":"","p":"Costs and Expenses Payable out of the Assets of the Company"},
-  {"n":"180","t":"Conclusion of winding up","c":"","p":"Statements by Liquidator to the Registrar of Companies"},
-  {"n":"181","t":"Times of sending liquidator’s statements, and regulations applicable thereto","c":"","p":"Statements by Liquidator to the Registrar of Companies"},
-  {"n":"182","t":"Affidavit of no receipts or payments","c":"","p":"Statements by Liquidator to the Registrar of Companies"},
-  {"n":"183","t":"Payment of undistributed and unclaimed money into companies liquidation account","c":"","p":"Unclaimed Funds and Undistributed Assets in the Hands of a Liquidator"},
-  {"n":"184","t":"Liquidator to furnish information to Official Receiver","c":"","p":"Unclaimed Funds and Undistributed Assets in the Hands of a Liquidator"},
-  {"n":"185","t":"Official Receiver may call for verified accounts","c":"","p":"Unclaimed Funds and Undistributed Assets in the Hands of a Liquidator"},
-  {"n":"186","t":"Application to the court for enforcing an account, and getting in money","c":"","p":"Unclaimed Funds and Undistributed Assets in the Hands of a Liquidator"},
-  {"n":"187","t":"Application for payment out by person entitled","c":"","p":"Unclaimed Funds and Undistributed Assets in the Hands of a Liquidator"},
-  {"n":"188","t":"Application by liquidator for payment out","c":"","p":"Unclaimed Funds and Undistributed Assets in the Hands of a Liquidator"},
-  {"n":"189","t":"Proceedings for release of liquidator","c":"","p":"Release of Liquidator in a Winding Up by the Court"},
-  {"n":"190","t":"Disposal of books and papers","c":"","p":"Disposal of Books and Papers"},
-  {"n":"191","t":"Appointment","c":"","p":"Official Receivers"},
-  {"n":"192","t":"Removal","c":"","p":"Official Receivers"},
-  {"n":"193","t":"Personal performance of duties","c":"","p":"Official Receivers"},
-  {"n":"194","t":"Assistant official receivers","c":"","p":"Official Receivers"},
-  {"n":"195","t":"Power of certain officers and Official Receivers’ clerks in certain cases to act for Official Receivers","c":"","p":"Official Receivers"},
-  {"n":"196","t":"Duties where no assets","c":"","p":"Official Receivers"},
-  {"n":"197","t":"Accounting by Official Receiver","c":"","p":"Official Receivers"},
-  {"n":"198","t":"Official Receiver to act as committee of inspection where no committee of inspection appointed","c":"","p":"Official Receivers"},
-  {"n":"199","t":"Appeals from Official Receiver","c":"","p":"Official Receivers"},
-  {"n":"200","t":"Applications under section 204 of the Ordinance","c":"","p":"Official Receivers"},
-  {"n":"201","t":"Books to be kept by officers of the court","c":"","p":"Books to be Kept and Returns Made by Officers of the Court"},
-  {"n":"202","t":"Publishing notices","c":"","p":"Publication of Notices in a Winding Up by the Court"},
-  {"n":"203","t":"Filing memorandum of advertisements","c":"","p":"Publication of Notices in a Winding Up by the Court"},
-  {"n":"204","t":"To whom warrants may be addressed","c":"","p":"Arrests and Commitment"},
-  {"n":"205","t":"Prison to which person arrested on warrant is to be taken","c":"","p":"Arrests and Commitment"},
-  {"n":"206","t":"Prison to which a person arrested is to be conveyed, and production and custody of persons arrested","c":"","p":"Arrests and Commitment"},
-  {"n":"207","t":"Disposal of moneys received after execution","c":"","p":"Miscellaneous Matters"},
-  {"n":"208","t":"Enlargement or abridgment of time","c":"","p":"Miscellaneous Matters"},
-  {"n":"209","t":"Formal defect not to invalidate proceedings","c":"","p":"Miscellaneous Matters"},
-  {"n":"210","t":"Application of existing procedure","c":"","p":"Miscellaneous Matters"},
-  {"n":"210A","t":"Transitional and saving provisions relating to Companies (Winding Up and Miscellaneous Provisions) (Amendment) Ordinance 2016 (14 of 2016)","c":"","p":"Miscellaneous Matters"},
-  {"n":"211","t":"Citation","c":"","p":"Miscellaneous Matters"}
-];
-var DATA_CAP32D = [
-  {"n":"32I-1","t":"Interpretation","c":"","p":"Cap. 32I《公司（取消資格令）規例》","a":"1","disp":"Cap. 32I s.1","chap":"cap32i"},
-  {"n":"32I-2","t":"Application","c":"","p":"Cap. 32I《公司（取消資格令）規例》","a":"2","disp":"Cap. 32I s.2","chap":"cap32i"},
-  {"n":"32I-3","t":"Officers of court to furnish particulars to Registrar","c":"","p":"Cap. 32I《公司（取消資格令）規例》","a":"3","disp":"Cap. 32I s.3","chap":"cap32i"},
-  {"n":"32I-4","t":"Particulars to be furnished by officers of court","c":"","p":"Cap. 32I《公司（取消資格令）規例》","a":"4","disp":"Cap. 32I s.4","chap":"cap32i"},
-  {"n":"32J-1","t":"Interpretation","c":"","p":"Cap. 32J《公司（董事行為操守報告）規例》","a":"1","disp":"Cap. 32J s.1","chap":"cap32j"},
-  {"n":"32J-2","t":"Reports required under section 168I(3) of the Ordinance","c":"","p":"Cap. 32J《公司（董事行為操守報告）規例》","a":"2","disp":"Cap. 32J s.2","chap":"cap32j"},
-  {"n":"32J-3","t":"Return by office-holder","c":"","p":"Cap. 32J《公司（董事行為操守報告）規例》","a":"3","disp":"Cap. 32J s.3","chap":"cap32j"},
-  {"n":"32K-1","t":"Interpretation","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"1","disp":"Cap. 32K r.1","chap":"cap32k"},
-  {"n":"32K-2","t":"Application","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"2","disp":"Cap. 32K r.2","chap":"cap32k"},
-  {"n":"32K-3","t":"Form of application","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"3","disp":"Cap. 32K r.3","chap":"cap32k"},
-  {"n":"32K-4","t":"The case against the respondent","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"4","disp":"Cap. 32K r.4","chap":"cap32k"},
-  {"n":"32K-5","t":"Endorsement on summons","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"5","disp":"Cap. 32K r.5","chap":"cap32k"},
-  {"n":"32K-6","t":"Service and acknowledgment","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"6","disp":"Cap. 32K r.6","chap":"cap32k"},
-  {"n":"32K-7","t":"Evidence","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"7","disp":"Cap. 32K r.7","chap":"cap32k"},
-  {"n":"32K-8","t":"The hearing of the application","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"8","disp":"Cap. 32K r.8","chap":"cap32k"},
-  {"n":"32K-9","t":"Making and setting aside of disqualification order","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"9","disp":"Cap. 32K r.9","chap":"cap32k"},
-  {"n":"32K-10","t":"Commencement of disqualification order","c":"","p":"Cap. 32K《公司（董事資格的取消）法律程序規則》","a":"10","disp":"Cap. 32K r.10","chap":"cap32k"}
-];
+var DATA_CAP32 = []; /* v5: lazy-loaded from assets/data-cap32.js */
+var DATA_CAP32H = []; /* v5: lazy-loaded from assets/data-cap32.js */
+var DATA_CAP32D = []; /* v5: lazy-loaded from assets/data-cap32.js */
 ZH_NAMES.cap32 = {"1":"簡稱","2":"釋義","2A":"處長可指明格式","2AB":"破產管理署署長可指明格式","2AC":"破產管理署署長可就文件指明規定","2AD":"文件須視為未有送交的情況","2B":"對母公司等的提述的解釋","2C":"指明方式","37":"招股章程日期的註明","38":"與招股章程細則有關的特別規定","38A":"豁免某些人士及某些招股章程無需符合某些規定","38AA":"對結構性產品的豁免","38B":"有關招股章程的廣告","38BA":"監察委員會可發表關乎第38B(2)條所指的刊登文件的指引","38C":"發出載有專家陳述的招股章程須獲其同意","38D":"招股章程的登記","39A":"修訂由一份文件組成的招股章程","39B":"招股章程可由超過一份文件組成等","39C":"呈交核證副本","40":"就招股章程內錯誤陳述的民事法律責任","40A":"就招股章程內錯誤陳述的刑事法律責任","40B":"獲得損害賠償及賠償的權利不受影響","41":"載有發售股份或債權證要約的文件須當作為招股章程","41A":"與招股章程有關的條文的釋義","42":"除非接獲最低認購額﹐否則禁止配發","43":"除非代替招股章程陳述書已交付處長，否則禁止在某些情況下作出配發","44":"不正當配發的後果","44A":"股份及債權證的申請及配發","44B":"即將在證券交易所上市的股份或債權證的配發","48A":"提述向公眾作出股份或債權證要約之處的解釋","79":"從受浮動押記所規限的資產中撥款償還某些較根據押記提出的申索為優先的債項","168C":"釋義","168D":"取消資格令︰一般條文","168E":"裁定犯了可公訴罪行時取消資格","168F":"因持續違反指明條文而被取消資格","168G":"因在清盤過程中有欺詐行為等而被取消資格","168H":"法院有責任將無力償債的公司的不合適董事取消資格","168I":"根據第168H條向法院提出申請︰報告條文","168IA":"命令進行公開訊問的權力","168IB":"就第168IA條所訂指示或要求導致自己入罪","168J":"調查公司後取消資格","168K":"用以裁定董事不合適的事宜","168L":"欺詐營商","168M":"刑事罰則","168N":"法人團體所犯罪行","168O":"在被取消資格期間行事的人須對公司債項承擔個人法律責任","168P":"申請作出取消資格令","168Q":"根據命令申請許可","168R":"取消資格令紀錄冊","168S":"規例","168T":"過渡性條文","169":"清盤方式","170":"現在及過去成員作為分擔人的法律責任","170A":"牽涉於從資本中贖回或回購股份的董事及股東：他們的法律責任","171":"分擔人的涵義","172":"分擔人法律責任的性質","173":"成員死亡情況下的分擔人","174":"成員破產情況下的分擔人","176":"將公司清盤的司法管轄權","177":"公司可由法院清盤的情況","178":"無能力償付債項的定義","179":"與清盤申請有關的條文","179A":"破產管理署署長出庭","180":"法院在聆訊呈請時的權力","180A":"高等法院司法常務官就無人反對的呈請進行聆訊","181":"擱置或禁制進行針對公司的法律程序的權力","182":"清盤開始後財產的產權處置等無效","183":"扣押等無效","184":"由法院作出的清盤的開始","185":"命令文本須交付處長","186":"清盤令作出後訴訟須予擱置","187":"清盤令的效果","190":"公司的資產負債狀況說明書須呈交臨時清盤人或清盤人","190A":"資產負債狀況說明書或補充誓章的費用及開支","191":"破產管理署署長或清盤人所作報告","192":"法院委任清盤人的權力","193":"作出清盤令前委任臨時清盤人及臨時清盤人的權力","194":"作出清盤令時委任清盤人及清盤人的稱號等","195":"破產管理署署長以外的人被委任為清盤人的情況下適用的條文","196":"與清盤人有關的一般條文","197":"對公司財產的保管","198":"公司財產歸屬清盤人","199":"在由法院作出的清盤中，清盤人有何權力","199A":"憑藉第194(1)(a)條擔任臨時清盤人的破產管理署署長的權力","199B":"憑藉第194(1)(aa)或(1A)條擔任臨時清盤人的人的權力","200":"清盤人權力的行使及管制","201":"清盤人須備存的簿冊","202":"清盤人須將款項存入銀行或庫務署","203":"清盤人帳目的審計","204":"破產管理署署長對清盤人的控制","205":"免除清盤人的職務","205A":"第205A、207E、207F、207G、207H及207K條及第6分部的釋義","205B":"釋義：傳閱日期","206":"債權人會議及分擔人會議須考慮委出審查委員會；審查委員會的組成","206A":"審查委員會會議","207":"審查委員會的程序","207A":"審查委員會委員的代表","207B":"遙距出席審查委員會會議","207C":"要求根據第207B條指明會議地點的程序","207D":"審查委員會的書面決議","207E":"傳閱書面決議","207F":"要求召集會議以考慮決議","207G":"表示同意建議書面決議的程序","207H":"同意建議書面決議的限期","207I":"清盤人有責任通知審查委員會委員書面決議已通過","207J":"清盤人有責任備存已通過的書面決議的紀錄","207K":"為書面決議而與清盤人作電子通訊","207L":"審查委員會委員的交通費","208":"法院在並無委出審查委員會的情況下的權力","209":"擱置清盤的權力","209A":"法院有權下令清盤須以債權人自動清盤方式進行","209B":"根據第209A條作出命令的後果","209C":"過渡性條文","210":"分擔人列表的議定及資產的運用","211":"將財產交付清盤人","212":"分擔人欠公司的債項的償付及容許抵銷的範圍","213":"法院作出催繳的權力","214":"將欠公司的款項存入銀行","215":"對分擔人作出的命令屬確證","216":"特別經理人的委任","217":"債權人不及時提出證明即被排除於派發之外","218":"分擔人權利的調整","219":"債權人及分擔人查閱簿冊","220":"下令從資產中撥付清盤費用的權力","224":"逮捕潛逃的分擔人或高級人員的權力","225":"法院的權力屬累積性質","226":"將法院的某些權力轉授予清盤人","226A":"公司並非藉法院命令而解散","227":"公司藉法院命令而解散","227A":"法院可作出規管令","227B":"清盤人的委任及審查委員會的委出","227C":"通知債權人及分擔人並確定其意願及指示","227D":"與債權人的妥協及安排","227E":"債權的證明","227F":"條例對小額清盤的適用範圍","228":"公司可自動清盤的情況","228A":"在公司無能力繼續業務的情況下自動清盤的特別程序","228B":"根據第228A條委任的臨時清盤人的其他權力、職責及法律責任","229":"自動清盤決議的通知","230":"自動清盤的開始","231":"自動清盤對公司業務及地位的影響","232":"自動清盤開始後轉讓等無效","233":"在有自動清盤建議情況下發出有償債能力證明書","234":"適用於成員自動清盤的條文","235":"公司委任清盤人與釐定清盤人酬金的權力","235A":"將清盤人免任的權力","236":"填補清盤人職位空缺的權力","237":"清盤人接受股份等作為出售公司財產的代價的權力","237A":"清盤人在公司無力償債情況下召集債權人會議等的責任","237B":"在無償債能力的情況下，轉換為債權人自動清盤","238":"清盤人在每年終結時召開大會的責任","239":"最終會議及解散","240":"適用於債權人清盤的條文","241":"債權人會議","242":"清盤人的委任","243":"審查委員會的委出","243A":"公司提名的清盤人的權力及職責","244":"清盤人酬金的釐定及董事權力的終止","244A":"清盤人的免任","245":"填補清盤人職位空缺的權力","246":"第237條對債權人自動清盤的適用範圍","247":"清盤人在每年終結時召開公司會議及債權人會議的責任","248":"最終會議及解散","249":"適用於自動清盤的條文","250":"公司財產的派發","250A":"在提名或委任清盤人之前董事的權力","251":"清盤人在自動清盤中的權力及責任","252":"法院可在自動清盤中任免清盤人","253":"清盤人發出關於他獲委任或停任的公告","254":"債務償還安排何時對債權人有約束力","255":"向法院申請就問題作出裁定或行使權力的權力","255A":"自動清盤中清盤人帳目的審計","256":"自動清盤的費用","257":"關於債權人及分擔人權利的保留條文","262A":"限制臨時清盤人或清盤人的委任等","262B":"某些人無資格委任為臨時清盤人或清盤人等","262C":"披露陳述書","262D":"須在披露陳述書披露的事宜","262E":"召集人在披露陳述書方面的職責","262F":"更新披露陳述書","262G":"臨時清盤人及清盤人的作為的有效性","263":"各類債權須予證明","264":"破產規則對無力償債公司清盤的適用範圍","264A":"債項的利息","264B":"敲詐性的信貸交易","265":"優先付款","265A":"第2次分部的釋義","265B":"有聯繫人士的涵義","265C":"有聯繫人士的涵義︰進一步規定","265D":"在若干情況下，遜值交易可致無效","265E":"遜值交易的涵義","266":"在若干情況下，不公平優惠可致無效","266A":"不公平優惠的涵義","266B":"第265D及266條所指的有關時間","266C":"第265D及266條所指的命令","266D":"第265D至266C條的適用範圍","267":"浮動押記的效力","267A":"第267條所指的有關時間","268":"在公司清盤情況下對負有繁苛條件的財產的卸棄","269":"在公司正在清盤情況下債權人在執行判決或扣押方面的權利所受限制","270":"執達主任對執行判決時所扣押貨品的職責","271":"清盤公司高級人員的罪行","272":"揑改簿冊的罰則","273":"已進行清盤公司的高級人員的欺詐行為","274":"沒有備存妥善紀錄的法律責任","275":"董事對欺詐營商的責任","276":"法院針對犯罪高級人員等而評估損害賠償的權力","277":"對公司的犯罪高級人員及成員的檢控","278A":"提供誘因影響臨時清盤人或清盤人的委任等","279":"清盤人編製申報表等的職責的強制執行","280":"關於公司正在清盤中的公告","281":"公司清盤時某些文件免繳印花稅","282":"公司的簿冊須為證據","283":"公司簿冊及文據的處置","284":"與待決清盤有關的資料","285":"無人申索的資產須存入公司清盤帳戶","285A":"法團由代表出席債權人會議","286":"債權人及分擔人在延會上通過的決議","286A":"命令對發起人、董事等進行公開訊問的權力","286B":"命令關涉公司財產等的人接受訊問和提供資料等的權力","286C":"訊問關涉公司財產等的人","286D":"就第286A、286B或286C條所訂指示或要求導致自己入罪","286E":"司法常務官的司法管轄權","287":"確定債權人或分擔人意願的會議","289":"辦理誓章等","290":"法院宣布公司的解散無效的權力","293":"公司清盤帳戶","294":"總帳盈餘資金的投資","295":"個別產業的獨立帳目","296":"一般規則及費用","296A":"第6分部的釋義","296B":"第6分部的適用範圍","296C":"清盤人作電子通訊","296D":"清盤人通過網站作出通訊","296E":"若干人士可要求印本","297":"無資格獲委任為接管人","297A":"未獲解除破產的破產人無資格獲委任","297B":"提供誘因影響接管人或經理人的委任等","298":"委任破產管理署署長為債權證持有人或債權人的接管人的權力","298A":"在法院以外獲委任的接管人及經理人","299":"關於已委任接管人或經理人的公告","300":"法院應清盤人的申請釐定酬金的權力","300A":"關於在已委任接管人或經理人情況下提供資料的條文","300B":"與向接管人呈交的說明書有關的特別條文","301":"向處長交付接管人及經理人帳目","302":"接管人編製申報表等的職責的強制執行","302A":"提述接管人或經理人之處的解釋","306":"藉法院命令強制執行本條例所訂的職責","307":"本條例對根據《舊有公司條例》組成的公司的適用範圍","308":"本條例對根據各《公司條例》註冊的公司的適用範圍","308A":"第308條的例外情況","309":"本條例對根據各《公司條例》重新註冊的公司的適用範圍","324":"法院擱置或禁制法律程序的權力","325":"清盤令發出後擱置訴訟","326":"非註冊公司的涵義","327":"非註冊公司的清盤","327A":"某些在香港以外地方成立為法團的公司雖已解散，亦可被清盤","328":"非註冊公司清盤時的分擔人","329":"法院擱置或禁制法律程序的權力","330":"清盤令發出後擱置訴訟","331":"第X部條文屬累積性質","331A":"為根據各《舊有公司條例》進行清盤訂定條文的成文法則的保留條文","341A":"第XII部的釋義","342":"招股章程日期的註明以及其內所載的詳情","342A":"豁免某些人士及某些招股章程無需符合某些規定","342AA":"對結構性產品的豁免","342B":"與配發及專家同意有關的條文","342C":"招股章程的登記","342CA":"修訂由一份文件組成的招股章程","342CB":"招股章程可由超過一份文件組成等","342CC":"呈交核證副本","342D":"違反第342至342C條的罰則","342E":"就招股章程內錯誤陳述的民事法律責任","342F":"就招股章程內錯誤陳述的刑事法律責任","343":"與招股章程有關的條文的釋義","349":"虛假陳述的罰則","350B":"強制令","351":"有關懲罰及罪行的條文","351A":"展開法律程序的時效","352":"罰款的運用","354":"與私人檢控有關的保留條文","355":"有關特權通訊的保留條文","359":"強制執行命令的權力","359A":"訂立規例的權力","360":"修訂附表的權力","360B":"行政長官會同行政會議如信納一間公司正為規避《社團條例》的管制而組成即有權命令處長拒絕註冊","360BA":"行政長官會同行政會議如信納遷冊申請是為規避《社團條例》而提出，有權命令處長拒絕註冊","360C":"行政長官會同行政會議有權命令將從事不良活動的公司剔除","360E":"被剔除公司的財產的歸屬及處置","360F":"適用於根據第360C條被剔除公司的清盤的條文","360G":"某些條文適用","360H":"向分擔人催繳股款","360I":"待決的法律程序的延續","360J":"對破產管理署署長的妨礙","360K":"對破產管理署署長的控制","360L":"破產管理署署長帳目的審計","360M":"對破產管理署署長等的保障","360N":"非香港公司","368":"關乎《2016年公司(清盤及雜項條文)(修訂)條例》(2016年第14號)的過渡性條文及保留條文"};
 ZH_NAMES.cap32h = {"1":"規則的適用範圍","2":"詞語的釋義","3":"附錄內表格的使用","3A":"第3B及3C條的釋義","3B":"法定要求償債書的格式及內容","3C":"法定要求償債書須提供的資料","4":"法院內的司法常務官辦事處","5":"在法院辦理的事宜須在法庭及內庭聆訊","6":"在內庭的申請","7":"動議及傳票","8":"開庭時間","9":"法律程序文件的標題","10":"書寫或印刷法律程序文件","11":"法律程序文件須予以蓋章","12":"傳票的發出","13":"命令","14":"將法律程序文件在司法常務官辦事處存檔","15":"正式文本","16":"查閱檔案","17":"破產管理署署長使用檔案","18":"印花的污損","19":"執達主任的職責","20":"送達","20A":"給予通知等的人須提供聯絡詳情","21":"命令的強制執行","22":"呈請書的格式","22A":"呈請人所繳存的款項","23":"呈請書的提交","23A":"存於法律程序檔案的文件副本須送達破產管理署署長及總執達主任","24":"就呈請刊登公告","25":"呈請書的送達","26":"呈請書的核實","27":"須向債權人或分擔人提供呈請書文本","27A":"對小額清盤案的管理","28":"臨時清盤人的委任","29":"在聆訊前出席以證明對規則的遵從","30":"擬出庭人士發出的通知書","31":"就呈請出庭人士的姓名或名稱及地址列表","32":"提出反對的誓章及作答的誓章","33":"由債權人或分擔人取代撤回呈請的呈請人","34":"關於已宣布作出清盤令的通知書須向破產管理署署長發出","35":"清盤令的草擬及內容","36":"清盤令的傳送及刊登公告","37":"特別經理人的委任","38":"特別經理人須呈交帳目","39":"擬備資產負債狀況說明書及補充誓章","40":"延展呈交資產負債狀況說明書或補充誓章的期限","41":"繼呈交資產負債狀況說明書或補充誓章後提供的資料","42":"失責","44":"免除資產負債狀況說明書或補充誓章","45":"在接獲債權人會議及分擔人會議的報告後，委任清盤人及委出審查委員會","47":"令破產管理署署長滿意的保證","48":"未有提供保證或未有繼續提供保證","49":"清盤人須提交的報告","50":"指定時間以考慮報告","51":"對報告的考慮","51A":"如法院命令公開訊問，則進一步報告屬機密","51B":"支持要求公開訊問的申請的證據","52":"公開訊問的命令","53":"申請指定舉行訊問的日期","54":"指定公開訊問的日期、時間及地點","55":"向債權人及分擔人發出公開訊問通知書","56":"不出席","57":"訊問紀錄須予存檔","57A":"某些條文在作出本條例第168IA條所指的報告時適用","58":"由犯罪的董事、高級人員及發起人提出或針對犯罪的董事、高級人員及發起人提出的申請","58A":"根據本條例第286B條申請命令","58B":"本條例第286B條所指的命令及出席通知","59":"公開訊問中錄取的供詞的使用","60":"速記員的委任及酬金","61":"將抗命證人交付羈押","62":"非公開訊問中的供詞","63":"卸棄","64":"遭卸棄財產的歸屬","65":"破產管理署署長就債務償還安排及妥協安排而作的報告","66":"由清盤人收集及派發公司資產","67":"清盤人要求交付財產的權力","67A":"第67A至73條的釋義","68":"清盤人須議定分擔人列表","69":"分擔人臨時列表，名列表內的人的反對","70":"議定分擔人列表","71":"致分擔人通知","72":"向法院申請更改分擔人列表","73":"對分擔人列表作出更改或增補","74":"由清盤人作出的催繳","75":"向法院申請作出催繳的許可","76":"作出催繳的文件","77":"催繳通知書的送達","78":"催繳的強制執行","79":"債權證明","80":"債權證明表的方式","81":"債權證明表的核實","82":"債權證明表的內容","83":"藉誓章確立的申索","84":"交出抵押品","85":"債權證明表的費用","86":"折扣","87":"按期付款","88":"利息","89":"將來到期償付的債項的債權證明","90":"工人的工資","91":"匯票及承付票的出示","92":"將債權證明表傳轉清盤人","93":"通知債權人證明債權","94":"債權證明表的審查","95":"由債權人提出的上訴","96":"應清盤人請求而取消債權證明表","97":"應債權人請求而取消債權證明表","98":"宣誓","99":"臨時清盤人的權力","100":"破產管理署署長將債權證明表存檔","101":"須存檔的債權證明表","102":"債權人上訴時的程序","103":"破產管理署署長處理債權證明表的時間","104":"清盤人處理債權證明表的時間","105":"就關於債權證明表的決定而上訴的訟費","106":"第一次債權人會議及第一次分擔人會議","107":"有關第一次會議的通知書","108":"第一次會議的召集","109":"有關第一次會議的通知書的格式","110":"向公司高級人員發出有關第一次會議的通知書","111":"資產負債狀況說明書等的摘要","112":"由清盤人舉行的債權人會議及分擔人會議","113":"規則對會議的適用範圍","114":"會議的召集","115":"已送交通知書的證明","116":"會議地點","117":"召開會議的費用","118":"會議主席","119":"債權人及分擔人的決議","120":"決議副本須送交存檔","121":"債權人不曾收到通知書","122":"會議延期舉行","123":"法定人數","124":"有權表決的債權人","125":"債權人不可表決的情況","126":"有抵押債權人的表決","127":"債權人被要求放棄抵押品","128":"就表決事宜而對債權證明表的接納及拒絕接納","129":"抵押品陳述書","130":"會議紀錄","131":"委託書","132":"委託書的格式","133":"委託書表格須連同通知書一併送交","134":"一般委託書","135":"特別委託書","136":"清盤人藉游說而取得委託書","137":"發給破產管理署署長或清盤人的委託書","138":"委託書持有人不得就他在經濟上有利害關係的事宜表決","139":"委託書的遞交","140":"由代表使用委託書","141":"在債權人失明或無書寫能力情況下委託書的填寫","142":"向債權人派發攤還債款","143":"向分擔人退還資本","144":"在法律程序中出席","145":"清盤人律師的出席","146":"清盤人的酬金","147":"對酬金的限制","148":"就公司資產而作的交易","149":"對清盤人購買貨品的限制","150":"審查委員會不得賺取利潤","151":"為取得法院的認許而涉及的訟費","152":"向審查委員會付款的認許","153":"資產交予清盤人前對訟費的清償","154":"由法院作出的清盤中的清盤人辭職","154A":"債權人自動清盤中的清盤人辭職","154B":"成員自動清盤中的清盤人辭職","155":"停任清盤人","156":"從銀行支出款項","157":"特別銀行帳戶","158":"程序紀錄","159":"現金帳","160":"將資產投資於證券及將證券變現","161":"現金帳的審計","162":"破產管理署署長對清盤人帳目的審計","163":"清盤人經營業務","164":"帳目的文本須予存檔","165":"帳目撮要","166":"述明無收款的陳述書","167":"清盤人辭職等方面的程序","168":"出售的開支","169":"對須由或須向破產管理署署長或清盤人繳付的訟費的評定，或對須由公司繳付的訟費的評定","170":"排期通知書","171":"訟費單的遞交","172":"須提供訟費單副本","173":"就訟費提出的申請","174":"訟費評定證明書","175":"聘任證明書","176":"帳單超過$3,000的訟費及訟費評定","177":"訟費評定的覆核及就其提出的上訴","178":"清盤人的收費","179":"須從資產撥付的費用","180":"清盤的結束","181":"送交清盤人陳述書的時間及對此適用的規例","182":"述明無收款或無付款的誓章","183":"未派發及無人申索的款項須存入公司清盤帳戶","184":"清盤人須向破產管理署署長提供資料","185":"破產管理署署長可要求呈交經核實的帳目","186":"向法院申請強制執行報帳及取得款項","187":"由有權獲得付款的人提出的付款申請","188":"由清盤人提出的付款申請","189":"清盤人職務免除的程序","190":"簿冊及文據的處置","191":"委任","192":"免任","193":"親自執行職務","194":"助理破產管理署署長","195":"在某些情況下某些人員及破產管理署署長的文員代破產管理署署長行事的權力","196":"在沒有資產情況下的職責","197":"破產管理署署長呈交帳目","198":"破產管理署署長在並無委出審查委員會的情況下可以審查委員會身分行事","199":"就破產管理署署長的作為或決定上訴","200":"根據本條例第204條提出的申請","201":"法院人員須備存的簿冊","202":"刊登通知、通知書或公告","203":"將公告的備忘錄送交存檔","204":"可向何人發出手令","205":"根據手令被逮捕的人須被送往的監獄","206":"被逮捕的人須被送往的監獄，以及將被逮捕的人帶到法庭席前及予以看管","207":"執行判決後所收取款項的處置","208":"時間的延長或縮短","209":"形式上的缺點並不使法律程序無效","210":"現行程序的適用範圍","210A":"關乎《2016年公司(清盤及雜項條文)(修訂)條例》(2016年第14號)的過渡性條文及保留條文","211":"引稱"};
 ZH_NAMES.cap32d = {"32I-1":"釋義","32I-2":"適用範圍","32I-3":"法院人員須向處長提供詳情","32I-4":"法院人員所須提供的詳情","32J-1":"釋義","32J-2":"根據本條例第168I(3)條須作出的報告","32J-3":"人員所提供的申報表","32K-1":"釋義","32K-2":"適用範圍","32K-3":"申請表格","32K-4":"針對答辯人的證據","32K-5":"傳票上的批註","32K-6":"送達與確認","32K-7":"證據","32K-8":"申請的聆訊","32K-9":"取消資格令的作出及作廢","32K-10":"取消資格令的生效日期"};
@@ -9580,7 +9036,7 @@ var STATES = {};
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
 var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎨 每局開波前揀主題（18 個＋🎲隨機）。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.9.7";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.0.0";
 function freshState(){
   return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterDeck:null, monsterDeckTheme:"", lastBossIdx:-1, bossDeck:null, bossDeckTheme:"", lastTrainMonsterIdx:-1, trainMonsterDeck:null, trainMonsterDeckTheme:"", monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, lookedUpKey:"", monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
@@ -14721,7 +14177,7 @@ function flipQuestionCard(){
    keeps its own records. */
 var SAVE_KEY = "bankruptcyQuiz.v1";
 var SESSION_ID = "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
-var SETTINGS = { musicOn:true, musicVol:0.25, sfxOn:true, anim:"rich", vibrate:true, autoSubmit:true, todaySide:"all", todaySideChosen:false, readFont:1, uiFont:1, introLen:"full", lawLang:"both", themeChoice:"random", seenV42:false, seenV44:false, seenV441:false, seenV45:false, storageWarnSeen:false, reportEnabled:true, nickname:"", nickAsked:false, deviceId:"", opens:0 };
+var SETTINGS = { musicOn:true, musicVol:0.25, sfxOn:true, anim:"rich", vibrate:true, autoSubmit:true, todaySide:"all", todaySideChosen:false, readFont:1, uiFont:1, introLen:"full", lawLang:"both", themeChoice:"random", seenV42:false, seenV44:false, seenV441:false, seenV45:false, storageWarnSeen:false, reportEnabled:true, nickname:"", nickAsked:false, deviceId:"", opens:0, lastTheme:"", themeStats:{}, recentSearches:[], tutorialDone:false, lawCheckDismissed:0 };
 var lastTopicPlayed = "";
 var HAD_SAVE = false;          /* a save existed before this load (returning player) */
 var STORAGE_OK = true;         /* localStorage probe / last saveAll result */
@@ -15074,6 +14530,7 @@ function applySavedState(key, saved){
  
   st.queue = (saved.queue || []).filter(function(i){ return i >= 0 && i < data.length; });
   if(st.qPos > st.queue.length) st.qPos = st.queue.length;
+  if(!data.length){ st.wrong = saved.wrong || []; st.learn = saved.learn || {}; st.bookmarks = saved.bookmarks || {}; ensureLearn(st); return st; }
   st.wrong = (saved.wrong || []).filter(function(w){ return valid[w.n]; }).map(function(w){
     var d = valid[w.n];
     return { n:w.n, t:d.t, c:d.c, p:d.p, yours:w.yours || "", progress:w.progress || 0, lastSeq:w.lastSeq, lastSession:w.lastSession || "" };
@@ -20046,6 +19503,7 @@ function showUpdateToast(){
 function registerServiceWorker(){
   try{
     if(!("serviceWorker" in navigator)) return;
+    if(/\.muse\.ai$/i.test(window.location.hostname)) return; /* Muse host serves no sw.js */
     if(!/^https?:$/.test(window.location.protocol)) return;
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange", function(){
@@ -20457,6 +19915,250 @@ renderPwaUI();
 registerServiceWorker();
 initReporting();
 /* v4.7.26: pets are 2D painted art; no 3D engine loads at all. */
+</script>
+<style id="v5css">
+/* v5.0.0 review batch */
+.fighter-info b,.monster-info b,.player-info b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15;word-break:break-word}
+.vs-badge{width:26px!important;height:26px!important;font-size:.6rem!important}
+.hud-pill,.quest-head .pill{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
+body.is-playing .qcard,body.is-scenario .qcard{flex:0 1 auto!important;min-height:0!important;height:auto!important}
+.qcard .qname{overflow-wrap:break-word}
+.skill-btn .sk-num{font-size:.72rem;font-weight:900;white-space:nowrap;overflow:visible}
+.skill-btn.locked{opacity:.92}
+.skill-btn.locked .sk-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15}
+button,.btn,.filter-chip,.tile-btn,.home-icon-btn{min-height:44px}
+.tile-btn{min-width:44px}
+.v5-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.v5-btn{flex:1 1 140px;min-height:48px;border-radius:14px;border:2px solid #f5c542;background:linear-gradient(180deg,#1d4e89,#123a6b);color:#fff;font-weight:800;font-family:inherit;cursor:pointer;padding:8px}
+.v5-btn.alt{background:linear-gradient(180deg,#fff3cf,#ffe9a8);color:#4a3200}
+.v5-modal{position:fixed;inset:0;z-index:1600;background:rgba(4,18,38,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.v5-modal.hidden{display:none}
+.v5-card{background:#0e2a4d;color:#fff;border:2.5px solid #f5c542;border-radius:20px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px;line-height:1.55}
+.v5-card h2{margin:0 0 10px}
+.v5-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.v5-badge{border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:10px;text-align:center;opacity:.55}
+.v5-badge.on{opacity:1;border-color:#f5c542;background:rgba(245,197,66,.14)}
+.v5-ring{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800}
+.v5-ring i{width:34px;height:34px;border-radius:50%;display:inline-block;background:conic-gradient(#37d67a calc(var(--p)*1%),rgba(255,255,255,.22) 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+mark.v5-hl{background:#ffe45c;color:#222;border-radius:3px;padding:0 1px}
+.v5-chip{min-height:40px;border-radius:999px;border:2px solid #f5c542;background:#123a6b;color:#fff;padding:6px 12px;font-weight:700;cursor:pointer}
+.v5-banner{margin:10px 0;padding:12px;border-radius:16px;background:linear-gradient(180deg,#fff3cf,#ffe9a8);color:#4a3200;border:2px solid #f5c542;line-height:1.5}
+.v5-banner button{min-height:44px}
+.tp-last{outline:3px solid #37d67a!important}
+.tp-last-tag{display:block;font-size:.72rem;font-weight:900;color:#7dffb0}
+.fb-v5{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fb-v5 button{flex:1 1 150px;min-height:48px;border-radius:12px;border:2px solid #f5c542;background:#123a6b;color:#fff;font-weight:800;font-family:inherit;cursor:pointer}
+</style>
+<div id="v5Modal" class="v5-modal hidden" role="dialog" aria-modal="true" aria-labelledby="v5Title" onclick="if(event.target===this)v5Close()"><div class="v5-card"><h2 id="v5Title"></h2><div id="v5Body"></div><div class="v5-row"><button type="button" class="v5-btn alt" onclick="v5Close()">關閉</button></div></div></div>
+<script>
+/* ===== v5.0.0 review batch (items 1-9,11-26; NOT 10) ===== */
+(function(){
+"use strict";
+function q(s,r){return (r||document).querySelector(s)} function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function safe(fn){try{return fn()}catch(e){}}
+/* 4: Muse host has no manifest/sw/api — don't request them (no 404s) */
+var onMuse=/\.muse\.ai$/i.test(location.hostname)||location.hostname==="muse.ai";
+if(onMuse){var ml=q('link[rel="manifest"]');if(ml)ml.remove();}
+window.v5Close=function(){$("v5Modal").classList.add("hidden")};
+function v5Open(title,html){$("v5Title").textContent=title;$("v5Body").innerHTML=html;$("v5Modal").classList.remove("hidden");}
+window.v5Open=v5Open;
+/* settings defaults sanitize */
+safe(function(){if(!SETTINGS.themeStats||typeof SETTINGS.themeStats!=="object")SETTINGS.themeStats={};
+ if(!Array.isArray(SETTINGS.recentSearches))SETTINGS.recentSearches=[];});
+/* 6: spaced-review due dates */
+var DAY=86400000;
+function dueInterval(sc,ok){return ok?[1,1,3,7][Math.min(3,sc||0)]*DAY:DAY;}
+var _rec=recordAnswerIn;
+recordAnswerIn=function(st,topic,qq,ok,yours,ctx){var r=_rec(st,topic,qq,ok,yours,ctx);
+ safe(function(){var e=st.learn[qq.n];if(e){e.dueAt=Date.now()+dueInterval(e.sc,ok);e.lastAt=Date.now();}
+  /* 12: theme badge progress */
+  var tk=(typeof RUN_THEME!=="undefined"&&RUN_THEME)||"";if(tk&&ok){SETTINGS.themeStats[tk]=(SETTINGS.themeStats[tk]||0)+1;}
+  saveAll();});return r;};
+function dueList(side){var out=[],now=Date.now();var topics=(typeof sideTopics==="function")?sideTopics(side||"all"):TOPIC_KEYS;
+ topics.forEach(function(t){var st=STATES[t];if(!st||!st.learn)return;Object.keys(st.learn).forEach(function(n){var e=st.learn[n];
+  if(e&&e.a&&e.dueAt&&e.dueAt<=now)out.push({topic:t,n:n,dueAt:e.dueAt});});});
+ return out.sort(function(a,b){return a.dueAt-b.dueAt});}
+window.v5DueCount=function(){return dueList("all").length};
+/* prioritise due items in 今日溫習: mark due wrong/unmastered by boosting weight via temporary flag read by questionWeight wrapper */
+var _qw=questionWeight;
+questionWeight=function(st,qq){var w=_qw(st,qq);safe(function(){var e=st.learn&&st.learn[qq.n];
+ if(e&&e.dueAt&&e.dueAt<=Date.now())w+=6;});return w;};
+/* 7: wrong-feedback one-tap actions */
+function fbActions(container){
+ if(!container||container.querySelector(".fb-v5"))return;
+ var fb=container.querySelector(".feedback")||container;
+ if(!/答錯|唔啱|❌/.test(fb.textContent||""))return;
+ var div=document.createElement("div");div.className="fb-v5";
+ div.innerHTML='<button type="button" data-v5="due">📌 加入到期溫習</button><button type="button" data-v5="cat">🎯 練呢一類</button>';
+ fb.appendChild(div);
+ div.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;ev.stopPropagation();
+  if(b.getAttribute("data-v5")==="due"){safe(function(){var t=TOPIC,st=STATES[t];
+    if(typeof SC!=="undefined"&&SC&&SC.current){t=SC.current.topic;st=STATES[t];var n=SC.current.n;}
+    else var n=G.feedbackQ?G.feedbackQ.n:(G.currentQ&&G.currentQ.n);
+    if(st&&n){var e=learnEntry(st,n);e.dueAt=Date.now();saveAll();}});toast("📌 已加入到期溫習，今日溫習會優先出");}
+  else{safe(function(){if(typeof startCategoryPractice==="function"&&typeof catWeakness==="function"){var c=catWeakness()[0];if(c){startCategoryPractice(c.key);return;}}});
+   toast("🎯 去「學習統計」揀最弱一類即刻練");if(typeof openStats==="function")openStats();}
+ });}
+if(window.MutationObserver){new MutationObserver(function(){fbActions($("feedbackArea"));fbActions($("scFeedback"));ariaTiles();highlightBrowse();})
+ .observe(document.body,{childList:true,subtree:true});}
+/* 8: portal mastery ring + wrong count */
+function portalRings(){safe(function(){
+ [["bk","portalProgBk"],["co","portalProgCo"]].forEach(function(pair){
+  var el=$(pair[1]);if(!el)return;var topics=sideTopics(pair[0]),mast=0,total=0,wrong=0;
+  topics.forEach(function(t){var st=STATES[t];total+=TOPIC_DEFS[t].data.length;wrong+=st&&st.wrong?st.wrong.length:0;
+   if(st)TOPIC_DEFS[t].data.forEach(function(d){if(masteryOf(st,d)==="mastered")mast++;});});
+  var pct=total?Math.round(mast/total*100):0;
+  el.innerHTML='<span class="v5-ring" style="--p:'+pct+'"><i aria-hidden="true"></i>🏆 掌握 '+mast+'/'+total+'（'+pct+'%）· 📕 錯題 '+wrong+'</span>';});
+ var due=dueList("all").length,sub=$("todayReviewSub");
+ if(sub&&due)sub.textContent="⏰ 有 "+due+" 條到期要溫 · 錯題＋未掌握＋情境弱項＋已掌握抽查";
+ var badge=$("todayReviewBadge");if(badge&&due)badge.textContent="⏰ "+due+" 到期 · 12 題 ▶";
+});}
+var _rtc=renderTopicCards;renderTopicCards=function(){_rtc();portalRings();homeExtras();};
+/* 9: overview recent searches + highlight */
+function recentChips(){var inp=$("allBrowseSearch");if(!inp||$("v5Recent"))return;
+ var wrap=document.createElement("div");wrap.id="v5Recent";wrap.className="v5-row";
+ inp.parentNode.insertBefore(wrap,inp.nextSibling);paintRecent();}
+function paintRecent(){var wrap=$("v5Recent");if(!wrap)return;
+ wrap.innerHTML=(SETTINGS.recentSearches||[]).slice(0,6).map(function(s){
+  return '<button type="button" class="v5-chip" data-q="'+esc(s)+'">🕘 '+esc(s)+'</button>';}).join("");
+ qa(".v5-chip",wrap).forEach(function(b){b.onclick=function(){var i=$("allBrowseSearch");i.value=b.getAttribute("data-q");
+  if(typeof allBrowseSearchChanged==="function")allBrowseSearchChanged();};});}
+var _absc=allBrowseSearchChanged;
+allBrowseSearchChanged=function(){_absc();safe(function(){var v=($("allBrowseSearch").value||"").trim();
+ if(v.length>=2){SETTINGS.recentSearches=[v].concat((SETTINGS.recentSearches||[]).filter(function(x){return x!==v})).slice(0,8);saveAll();paintRecent();}
+ setTimeout(highlightBrowse,60);});};
+function highlightBrowse(){safe(function(){var inp=$("allBrowseSearch"),list=$("allBrowseList");if(!inp||!list)return;
+ var v=(inp.value||"").trim();if(v.length<2||list.getAttribute("data-v5hl")===v+list.children.length)return;
+ list.setAttribute("data-v5hl",v+list.children.length);
+ qa(".ab-row,li,div",list).slice(0,400).forEach(function(el){
+  if(el.children.length>3)return;
+  qa("*",el).forEach(function(n){if(n.children.length||n.tagName==="MARK")return;
+   if(n.textContent&&n.textContent.toLowerCase().indexOf(v.toLowerCase())>=0){
+    var i=n.textContent.toLowerCase().indexOf(v.toLowerCase());
+    n.innerHTML=esc(n.textContent.slice(0,i))+'<mark class="v5-hl">'+esc(n.textContent.slice(i,i+v.length))+'</mark>'+esc(n.textContent.slice(i+v.length));}});});
+});}
+/* 11+17: theme picker random first (existing), last theme second, preload art */
+var _btp=buildThemePicker;
+buildThemePicker=function(cur,gate){_btp(cur,gate);safe(function(){var grid=$("themePickGrid");if(!grid)return;
+ var last=SETTINGS.lastTheme;if(last){var btn=grid.querySelector('[data-theme="'+last+'"]');
+  if(btn){btn.classList.add("tp-last");var tag=document.createElement("span");tag.className="tp-last-tag";tag.textContent="↩ 上次主題";
+   btn.appendChild(tag);var rand=grid.querySelector(".theme-pick-random");
+   if(rand&&rand.nextSibling)grid.insertBefore(btn,rand.nextSibling);}}});};
+var _ct=chooseTheme;
+chooseTheme=function(key){var r=safe(function(){return resolveThemePick(key)});
+ if(r&&r.entry){SETTINGS.lastTheme=r.entry.key;saveAll();preloadTheme(r.entry);}
+ return _ct(key);};
+function preloadTheme(entry){safe(function(){var urls=[entry.bg];
+  var def=(typeof THEME_DEFS!=="undefined"&&THEME_DEFS[entry.key])||TOPIC_DEFS[entry.key];
+  if(def){(def.monsters||[]).slice(0,12).forEach(function(m){if(m&&m.img)urls.push(m.img);});
+   (def.bosses||[]).slice(0,6).forEach(function(m){if(m&&m.img)urls.push(m.img);});}
+  urls.forEach(function(u){var im=new Image();im.src=u;});});}
+window.v5PreloadTheme=preloadTheme;
+/* 12: dex / theme badges */
+window.v5Dex=function(){var html='<p>每個主題答啱 30 題拎徽章；怪獸圖鑑跟主題收集。</p><div class="v5-grid">';
+ THEME_POOL.forEach(function(e){var c=(SETTINGS.themeStats||{})[e.key]||0;var on=c>=30;
+  html+='<div class="v5-badge'+(on?" on":"")+'"><div style="font-size:1.8rem">'+e.icon+'</div><b>'+esc(e.name)+'</b><br>'+(on?"🏅 已拎徽章":c+"/30 答啱")+'</div>';});
+ html+='</div>';v5Open("📖 主題圖鑑／徽章",html);};
+/* 13: newcomer 1-question tutorial (no records touched) */
+window.v5Tutorial=function(){v5Open("🎓 新手試玩（1 題）",
+ '<p>題目：<b>Short title</b>（Cap. 6 破產條例）係第幾條？撳磚砌出編號：</p>'+
+ '<p style="font-size:1.4rem;font-weight:900">s. <span id="v5TutAns">_</span></p><div class="v5-row">'+
+ [1,2,3].map(function(n){return '<button type="button" class="v5-btn" onclick="v5Tut('+n+')">'+n+'</button>'}).join("")+
+ '</div><p id="v5TutMsg">提示：條例第一條通常係簡稱。</p>');};
+window.v5Tut=function(n){$("v5TutAns").textContent=n;
+ if(n===1){$("v5TutMsg").innerHTML="✅ 啱！砌磚就係咁：睇名砌編號，砌滿自動提交。正式玩唔會計呢題。";
+  SETTINGS.tutorialDone=true;saveAll();homeExtras();}
+ else $("v5TutMsg").textContent="❌ 唔係呢個，再試下（正式玩答錯扣 1 血，呢度唔扣）。";};
+/* 15: Cap.32 data lazy-load */
+var cap32Loaded=false,cap32Waiters=[];
+window.ensureCap32Data=function(cb){if(cap32Loaded||(DATA_CAP32&&DATA_CAP32.length)){cap32Loaded=true;if(cb)cb(true);return;}
+ if(cb)cap32Waiters.push(cb);if(window.__cap32Loading)return;window.__cap32Loading=true;
+ var s=document.createElement("script");s.src="assets/data-cap32.js";
+ s.onload=function(){safe(function(){TOPIC_DEFS.cap32.data=DATA_CAP32;TOPIC_DEFS.cap32h.data=DATA_CAP32H;TOPIC_DEFS.cap32d.data=DATA_CAP32D;
+   cap32Loaded=true;renderTopicCards();});cap32Waiters.splice(0).forEach(function(f){f(true)});};
+ s.onerror=function(){window.__cap32Loading=false;toast("⚠️ Cap. 32 數據載入失敗，請檢查網絡再試");
+  cap32Waiters.splice(0).forEach(function(f){f(false)});};
+ document.head.appendChild(s);};
+function guardCap32(fn,need){return function(){var args=arguments,self=this;
+ if(need.apply(self,args)&&!cap32Loaded&&!(DATA_CAP32&&DATA_CAP32.length)){toast("🏢 載入 Cap. 32 數據中…");
+  ensureCap32Data(function(ok){if(ok)fn.apply(self,args);});return;}
+ return fn.apply(self,args);};}
+safe(function(){
+ selectTopic=guardCap32(selectTopic,function(k){return /^cap32/.test(k||"")});
+ openOverviewFromTopic=guardCap32(openOverviewFromTopic,function(k){return /^cap32/.test(k||"")});
+ openAllBrowse=guardCap32(openAllBrowse,function(){return true});
+ startTodayReview=guardCap32(startTodayReview,function(side){return side!=="bk"});
+});
+/* 18: Esc closes topmost modal */
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
+ var mods=qa(".app-modal:not(.hidden),.v5-modal:not(.hidden),#lawModal:not(.hidden)");
+ if(!mods.length)return;var m=mods[mods.length-1];
+ if(m.id==="v5Modal"){v5Close();return;}
+ if(m.id==="lawModal"&&typeof closeLaw==="function"){closeLaw();return;}
+ if(m.id==="themePickerModal"&&typeof closeThemePicker==="function"){closeThemePicker();return;}
+ m.classList.add("hidden");});
+/* 20: tile aria-labels */
+function ariaTiles(){qa(".tile-btn,.tile-slot").forEach(function(b){
+ if(!b.getAttribute("aria-label"))b.setAttribute("aria-label","磚："+(b.textContent||"").trim());});}
+window.v5AriaTiles=ariaTiles;
+/* 23+24+25+26: settings extras */
+window.v5Privacy=function(){v5Open("🔒 數據透明",
+ '<p>回報內容（可喺設定停用）：訓練員名稱、答題／答啱數、準確率、最佳分數、掌握數、錯題數、寵物、金幣、app 版本、是否主畫面版。</p>'+
+ '<p>唔會回報：逐題紀錄、IP、法例劃重點、裝置其他資料。進度本身只存喺呢部裝置。</p>'+
+ '<p class="set-note">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>');};
+window.v5Export=function(){safe(function(){var raw=localStorage.getItem(SAVE_KEY)||"{}";
+ var blob=new Blob([raw],{type:"application/json"});var a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="bankruptcy-quiz-backup.json";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("⬇️ 已匯出備份");});};
+window.v5Import=function(inp){var f=inp.files&&inp.files[0];if(!f)return;
+ f.text().then(function(t){try{var p=JSON.parse(t);if(!p||typeof p!=="object"||!p.topics)throw 0;
+  localStorage.setItem(SAVE_KEY+".preimport",localStorage.getItem(SAVE_KEY)||"");
+  localStorage.setItem(SAVE_KEY,t);toast("✅ 已匯入，重新整理中…");setTimeout(function(){location.reload()},600);}
+ catch(e){toast("⚠️ 備份檔唔啱，冇匯入");}});};
+window.v5SelfCheck=function(){var total=0;TOPIC_KEYS.forEach(function(k){total+=TOPIC_DEFS[k].data.length});
+ var checks=[["版本","v"+APP_VERSION],["題庫",total+" / 1,023 條"],["Cap.32 數據",cap32Loaded||DATA_CAP32.length?"已載入":"未載入（用到先載）"],
+  ["儲存",STORAGE_OK?"正常":"⚠️ 可能存唔到"],["離線",("serviceWorker" in navigator&&navigator.serviceWorker.controller)?"Service Worker 已控制":"未控制（主畫面版先有）"],
+  ["到期溫習",dueList("all").length+" 條"]];
+ v5Open("🩺 發版自檢",checks.map(function(c){return "<p><b>"+c[0]+"：</b>"+esc(String(c[1]))+"</p>"}).join(""));};
+window.v5LawCheck=function(){v5Open("📜 法例版本",
+ '<p>Cap. 6／6A／32／32H：2025-07-14<br>Cap. 6E：2023-12-29<br>Cap. 32I：2018-07-30<br>Cap. 32J：2025-05-23<br>Cap. 32K：2019-04-11</p>'+
+ '<p>原文以律政司電子版香港法例為準；如有修訂，題庫會喺更新時同步。</p>'+
+ '<div class="v5-row"><a class="v5-btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.elegislation.gov.hk/">去電子版香港法例核對</a></div>');
+ SETTINGS.lawCheckDismissed=Date.now();saveAll();homeExtras();};
+/* home extras: tutorial / dex / law reminder */
+function homeExtras(){safe(function(){var tv=$("topicView");if(!tv||$("v5Home"))return;
+ var div=document.createElement("div");div.id="v5Home";
+ var guide=$("homeGuide");if(guide&&guide.parentNode)guide.parentNode.insertBefore(div,guide.nextSibling);
+ else tv.appendChild(div);paintHome();});}
+function paintHome(){var div=$("v5Home");if(!div)return;var html="";
+ var anyAtt=TOPIC_KEYS.some(function(k){return STATES[k]&&STATES[k].stats&&STATES[k].stats.attempts>0});
+ if(!anyAtt&&!SETTINGS.tutorialDone)html+='<div class="v5-banner">👋 新手？<button type="button" class="v5-chip" onclick="v5Tutorial()">🎓 試玩 1 題先</button></div>';
+ html+='<div class="v5-row"><button type="button" class="v5-btn" onclick="v5Dex()">📖 主題圖鑑／徽章</button>'+
+ '<button type="button" class="v5-btn" onclick="v5LawCheck()">📜 法例版本</button></div>';
+ if(Date.now()-(SETTINGS.lawCheckDismissed||0)>90*DAY)
+  html+='<div class="v5-banner">📜 法例版本已用一段時間，建議核對有冇修訂。<button type="button" class="v5-chip" onclick="v5LawCheck()">核對</button></div>';
+ div.innerHTML=html;}
+/* settings extras injection */
+function settingsExtras(){safe(function(){var card=q("#settingsModal .settings-card");if(!card||$("v5Set"))return;
+ var div=document.createElement("div");div.id="v5Set";
+ div.innerHTML='<div class="v5-row"><button type="button" class="v5-btn" onclick="v5Privacy()">🔒 數據透明</button>'+
+ '<button type="button" class="v5-btn" onclick="v5SelfCheck()">🩺 發版自檢</button></div>'+
+ '<div class="v5-row"><button type="button" class="v5-btn" onclick="v5Export()">⬇️ 匯出備份</button>'+
+ '<label class="v5-btn" style="text-align:center">⬆️ 匯入備份<input type="file" accept="application/json" hidden onchange="v5Import(this)"></label></div>';
+ var danger=q(".set-danger-row",card);if(danger)card.insertBefore(div,danger);else card.appendChild(div);});}
+var _os=openSettings;openSettings=function(){_os();settingsExtras();};
+/* 24: rolling backup + checksum restore */
+safe(function(){var raw=localStorage.getItem(SAVE_KEY);
+ if(raw){try{JSON.parse(raw);localStorage.setItem(SAVE_KEY+".bak2",localStorage.getItem(SAVE_KEY+".bak1")||"");
+  localStorage.setItem(SAVE_KEY+".bak1",raw);}catch(e){
+  var bak=localStorage.getItem(SAVE_KEY+".bak1")||localStorage.getItem(SAVE_KEY+".bak2");
+  if(bak){try{JSON.parse(bak);localStorage.setItem(SAVE_KEY,bak);
+   setTimeout(function(){toast("🛡️ 存檔損壞，已用備份還原進度")},800);}catch(e2){}}}}});
+/* init */
+function init(){recentChips();portalRings();homeExtras();ariaTiles();
+ setTimeout(function(){ensureCap32Data();},400);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
 </script>
 </body>
 </html>

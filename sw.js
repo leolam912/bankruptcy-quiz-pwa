@@ -1,4 +1,4 @@
-/* 破產清盤Quiz service worker (v4.9.7)
+/* 破產清盤Quiz service worker (v5.0.0)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
@@ -18,7 +18,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v4.9.7";
+var CACHE_VERSION = "bo-quiz-v5.0.0";
 var SHELL = [
   "./",
   "index.html",
@@ -28,6 +28,7 @@ var SHELL = [
   "assets/pwa/icon-512.png",
   "assets/pwa/icon-maskable-192.png",
   "assets/pwa/icon-maskable-512.png",
+  "assets/data-cap32.js","assets/law-bilingual.js","assets/law-bilingual-32.js","assets/law-plain.js","assets/law-plain-32.js","assets/scenario-extra.js","assets/scenario-cap32.js",
   "assets/battle2d/pet-fairy-1.webp",
   "assets/battle2d/pet-fairy-2.webp",
   "assets/battle2d/pet-fairy-3.webp",
@@ -66,7 +67,10 @@ self.addEventListener("activate", function (event) {
       return Promise.all(keys.map(function (key) {
         return key === CACHE_VERSION ? null : caches.delete(key);
       }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(function(){return caches.open(CACHE_VERSION).then(function(cache){return cache.keys().then(function(keys){
+      var imgs=keys.filter(function(r){return isImage(new URL(r.url));});
+      if(imgs.length>140)return Promise.all(imgs.slice(0,imgs.length-140).map(function(r){return cache.delete(r);}));
+    });}).catch(function(){});}).then(function () { return self.clients.claim(); })
   );
 });
 
