@@ -658,6 +658,101 @@
     #themeIntroBg{transform:none}
     .ti-pet,.ti-mon{animation:none}
   }
+  /* v5.1.1: 🌀 時空門開場 — splash on app open: pet jumps out of a
+     light portal over the last-played theme background.
+     v5.1.2: stays until tapped (no auto-dismiss) with a pulsing
+     「撳一下進入」 prompt; off switch in Settings (SETTINGS.splash). */
+  #portalSplash{position:fixed;inset:0;z-index:1800;overflow:hidden;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    opacity:0;transition:opacity .3s ease;background:#06121f}
+  #portalSplash.hidden{display:none}
+  #portalSplash:focus{outline:none}
+  #portalSplash.show{opacity:1}
+  #portalSplash.leaving{opacity:0;pointer-events:none}
+  #portalSplashBg{position:absolute;inset:-4%;background:center 32%/cover no-repeat;
+    transform:scale(1.12);transition:transform 2.6s ease-out;filter:saturate(1.05)}
+  #portalSplash.show #portalSplashBg{transform:scale(1.0)}
+  #portalSplashVeil{position:absolute;inset:0;
+    background:radial-gradient(ellipse 90% 62% at 50% 46%,rgba(4,16,30,.08),rgba(4,16,30,.55) 78%),
+    linear-gradient(180deg,rgba(2,10,20,.5),rgba(2,10,20,0) 30%,rgba(2,10,20,0) 64%,rgba(2,10,20,.66))}
+  .ps-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
+    padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:min(94vw,520px)}
+  .ps-portal-wrap{position:relative;width:min(72vw,300px);height:min(72vw,300px);
+    display:flex;align-items:center;justify-content:center}
+  .ps-portal{position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0 8%,rgba(125,211,252,.95) 14%,transparent 22% 38%,rgba(245,197,66,.95) 46%,transparent 54% 68%,rgba(196,181,253,.95) 76%,transparent 84% 100%);
+    -webkit-mask:radial-gradient(circle,transparent 57%,#000 63%,#000 74%,transparent 80%);
+    mask:radial-gradient(circle,transparent 57%,#000 63%,#000 74%,transparent 80%);
+    filter:drop-shadow(0 0 14px rgba(125,211,252,.85));
+    animation:psSpin 2.4s linear infinite,psPortalIn .5s cubic-bezier(.2,1.4,.4,1) both}
+  .ps-portal-ring2{position:absolute;inset:9%;border-radius:50%;border:3px dashed rgba(255,233,168,.75);
+    animation:psSpinRev 3.6s linear infinite,psPortalIn .5s .08s cubic-bezier(.2,1.4,.4,1) both}
+  .ps-portal-core{position:absolute;inset:17%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.96) 0%,rgba(186,230,253,.82) 42%,rgba(96,165,250,.28) 68%,transparent 78%);
+    animation:psCore .55s ease-out both}
+  .ps-ring-wave{position:absolute;inset:12%;border-radius:50%;border:3px solid rgba(186,230,253,.8);
+    animation:psWave 1.15s ease-out .35s both}
+  .ps-ring-wave.w2{animation-delay:.75s;border-color:rgba(255,233,168,.75)}
+  @keyframes psSpin{to{transform:rotate(360deg)}}
+  @keyframes psSpinRev{to{transform:rotate(-360deg)}}
+  @keyframes psPortalIn{from{scale:.25;opacity:0}to{scale:1;opacity:1}}
+  @keyframes psCore{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes psWave{from{transform:scale(.55);opacity:.95}to{transform:scale(1.45);opacity:0}}
+  .ps-pet{position:relative;z-index:2;display:inline-flex;align-items:flex-end;justify-content:center;
+    animation:psJump 1.05s cubic-bezier(.25,1.35,.4,1) .38s both,psBob 2.4s ease-in-out 1.6s infinite;transform-origin:50% 92%}
+  .ps-pet img{width:min(46vw,190px);height:auto;max-height:min(46vw,190px);object-fit:contain;
+    filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+  .ps-pet .pet-acc{font-size:2rem}
+  .ps-pet .pet-acc.pos-eyes{font-size:2.2rem}
+  .ps-pet .pet-acc.pos-neck{font-size:2rem}
+  @keyframes psJump{
+    0%{transform:translateY(-6%) scale(.18);opacity:0}
+    18%{opacity:1}
+    52%{transform:translateY(-16%) scale(1.06)}
+    72%{transform:translateY(7%) scale(1.02,.9)}
+    86%{transform:translateY(-3%) scale(.99,1.03)}
+    100%{transform:none;opacity:1}}
+  .ps-shadow{position:absolute;bottom:6%;left:50%;width:52%;height:16px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);
+    transform:translateX(-50%);animation:psShadow 1.05s ease-out .38s both}
+  @keyframes psShadow{from{transform:translateX(-50%) scale(.3);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+  .ps-spark{position:absolute;z-index:2;width:7px;height:7px;border-radius:50%;pointer-events:none;
+    background:#ffe9a8;box-shadow:0 0 9px 2px rgba(245,197,66,.85);opacity:0;
+    animation:psSpark 1s ease-out both}
+  @keyframes psSpark{0%{transform:translate(0,0) scale(.4);opacity:0}
+    25%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+  .ps-title{margin-top:10px;font-size:clamp(1.7rem,7.5vw,2.4rem);line-height:1.15;font-weight:900;color:#fff;
+    text-shadow:0 3px 0 rgba(0,0,0,.35),0 6px 22px rgba(0,0,0,.75);
+    animation:psTextIn .45s ease-out .85s both}
+  .ps-sub{margin-top:6px;font-size:1rem;font-weight:800;color:#e0f2fe;
+    text-shadow:0 2px 8px rgba(0,0,0,.8);animation:psTextIn .45s ease-out 1s both}
+  .ps-theme{margin-top:10px;display:inline-block;padding:5px 14px;border-radius:999px;
+    background:rgba(4,20,38,.62);border:2px solid rgba(255,233,168,.85);color:#ffe9a8;
+    font-size:.88rem;font-weight:900;animation:psTextIn .45s ease-out 1.12s both}
+  @keyframes psTextIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+  .ps-enter{margin-top:20px;display:inline-block;padding:12px 30px;border-radius:999px;
+    background:linear-gradient(180deg,#ffd95e,#f5b921);border:3px solid #fff3c4;color:#4a3200;
+    font-size:1.18rem;font-weight:900;letter-spacing:.04em;
+    box-shadow:0 6px 24px rgba(245,185,33,.55),0 3px 0 rgba(0,0,0,.3);
+    animation:psTextIn .45s ease-out 1.25s both,psPulse 1.5s ease-in-out 1.8s infinite}
+  @keyframes psPulse{0%,100%{transform:scale(1);box-shadow:0 6px 24px rgba(245,185,33,.5),0 3px 0 rgba(0,0,0,.3)}
+    50%{transform:scale(1.07);box-shadow:0 8px 34px rgba(245,185,33,.9),0 3px 0 rgba(0,0,0,.3)}}
+  @keyframes psBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  body.anim-simple #portalSplash .ps-portal,
+  body.anim-simple #portalSplash .ps-portal-ring2,
+  body.anim-simple #portalSplash .ps-pet,
+  body.anim-simple #portalSplash .ps-spark{animation:none}
+  body.anim-simple #portalSplash .ps-pet{opacity:1}
+  @media (prefers-reduced-motion: reduce){
+    #portalSplash,#portalSplashBg{transition:none}
+    #portalSplashBg{transform:none}
+    #portalSplash .ps-portal,#portalSplash .ps-portal-ring2,#portalSplash .ps-portal-core,
+    #portalSplash .ps-ring-wave,#portalSplash .ps-pet,#portalSplash .ps-shadow,
+    #portalSplash .ps-spark,#portalSplash .ps-title,#portalSplash .ps-sub,
+    #portalSplash .ps-theme,#portalSplash .ps-enter{animation:none}
+    #portalSplash .ps-pet{opacity:1}
+  }
   /* v4.9.4: 🎨 theme picker — 18 themes + 🎲 random, bg thumbnails */
   #themePickerModal{z-index:1650}
   .theme-pick-card{max-width:640px}
@@ -2155,6 +2250,24 @@
   .pet-pick-pers{font-size:.8rem;font-weight:700;color:var(--ink-soft);line-height:1.4;min-height:2.8em}
   .pet-pick-bonus{font-size:.8rem;font-weight:900;color:var(--gold-ink);background:rgba(245,185,33,.16);
     border:1.5px dashed var(--gold-d);border-radius:999px;padding:2px 10px}
+
+  /* v5.1.0 evolution branches */
+  .branch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+  .branch-card{border:2.5px solid var(--line);background:var(--paper2);border-radius:16px;padding:10px 7px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+  .branch-card img{width:100%;max-width:118px;height:104px;object-fit:contain}
+  .branch-card b{font-size:.98rem}
+  .branch-tag{font-size:.72rem;font-weight:900;border-radius:999px;padding:2px 10px;color:#fff;background:#7c3aed}
+  .branch-card.br-atk .branch-tag{background:#c2410c}.branch-card.br-def .branch-tag{background:#15803d}.branch-card.br-heal .branch-tag{background:#db2777}
+  .branch-fx{font-size:.74rem;font-weight:800;color:var(--ink-soft);line-height:1.4}
+  .branch-card.current{border-color:var(--gold-d);box-shadow:0 0 0 2px var(--gold) inset}
+  .branch-card .btn{margin-top:auto;width:100%}
+  .branch-prog{height:14px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:6px 0}
+  .branch-prog i{display:block;height:100%;background:linear-gradient(90deg,#37d67a,#f5c542);border-radius:999px}
+  .branch-preview{display:flex;gap:6px;justify-content:center;margin-top:6px}
+  .branch-preview figure{margin:0;flex:1 1 0;text-align:center}
+  .branch-preview img{width:100%;max-width:64px;height:58px;object-fit:contain}
+  .branch-preview figcaption{font-size:.62rem;font-weight:800;color:var(--ink-soft);line-height:1.3}
+  @media(max-width:520px){.branch-grid{gap:7px}.branch-card img{height:84px}.branch-card b{font-size:.88rem}}
   .pet-evo-strip{display:flex;align-items:flex-start;justify-content:center;gap:2px;margin:8px 0 2px;width:100%}
   .pet-evo-strip figure{margin:0;flex:1 1 0;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center}
   .pet-evo-strip img{width:100%;max-width:74px;height:74px;object-fit:contain;display:block;margin:0 auto;flex:0 0 auto}
@@ -6363,7 +6476,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
       <details class="howto-details"><summary>📖 玩法說明（撳開睇）</summary>
       <div class="howto" id="howtoBox">
         <div><b>👾 每題一隻怪獸</b>普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。</div>
-        <div><b>🐾 寵物主角</b>你揀嘅屬性寵物就係打關主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻越威風。</div>
+        <div><b>🐾 寵物主角</b>你揀嘅屬性寵物就係打關主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，Lv.60 後答啱 100 題再三揀一進化分支（攻擊／防禦／回復）。</div>
         <div><b>🧩 隨機砌編號</b>189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。</div>
         <div><b>🏰 10 個 Checkpoint</b>每到一個開寶箱，集齊 10 個寶藏完成尋寶。</div>
         <div><b>🩸 回合制血條</b>唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。</div>
@@ -6592,7 +6705,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.0.1</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.1.2</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -6611,6 +6724,14 @@ body.is-playing #answerArea .btnrow{display:none !important}
 </div>
 <div id="petSelect" class="pet-select hidden" role="dialog" aria-modal="true" aria-labelledby="petSelectTitle">
   <div class="pet-select-inner" id="petSelectInner"></div>
+</div>
+<div id="branchModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="branchTitle" onclick="if(event.target===this) closeBranchPicker()">
+  <div class="app-card" style="max-width:640px">
+    <h2 id="branchTitle">🌿 進化分支</h2>
+    <p id="branchDesc" style="font-weight:800;line-height:1.55"></p>
+    <div class="branch-grid" id="branchGrid" role="group" aria-label="三條進化分支"></div>
+    <div class="btnrow"><button type="button" class="btn btn-ghost" onclick="closeBranchPicker()">遲啲先揀</button></div>
+  </div>
 </div>
 <div id="confirmModal" class="app-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
   <div class="app-card">
@@ -6635,14 +6756,15 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>🔎 閱讀字體（總覽／原文／白話）</span><select id="setReadFont" onchange="setReadFont(this.value)" aria-label="閱讀字體大小"><option value="1">標準</option><option value="1.15">大</option><option value="1.3">特大</option></select></div>
     <div class="set-row"><span>🔤 全域字體</span><select id="setUiFont" onchange="setUiFont(this.value)" aria-label="全域字體大小"><option value="1">標準</option><option value="1.12">大</option></select></div>
     <div class="set-row"><span>🎲 主題動畫</span><select id="setIntroLen" onchange="setIntroLen(this.value)" aria-label="入場主題動畫長度"><option value="full">完整（5 秒）</option><option value="short">簡短</option><option value="off">關</option></select></div>
+    <div class="set-row"><span>🌀 時空門開場</span><label class="set-check"><input type="checkbox" id="setSplash" onchange="setSplash(this.checked)"> 開</label></div>
     <div class="set-row"><span>📖 原文語言</span><select id="setLawLang" onchange="setLawLang(this.value)" aria-label="法例原文語言"><option value="both">中英對照（預設）</option><option value="zh">中文</option><option value="en">英文</option></select></div>
     <div class="set-row"><span>📳 震動回饋</span><label class="set-check"><input type="checkbox" id="setVibrate" onchange="setVibrate(this.checked)"> 開</label></div>
     <div class="set-row"><span>🧩 砌滿自動提交</span><label class="set-check"><input type="checkbox" id="setAutoSubmit" onchange="setAutoSubmit(this.checked)"> 開</label></div>
     <div class="set-row set-nick-row"><span>🐾 訓練員名稱</span><span class="nick-edit"><input type="text" id="setNickname" class="nick-input" maxlength="24" placeholder="未設定" aria-label="訓練員名稱" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" onclick="saveNicknameFromSettings()">儲存</button></span></div>
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
-    <p class="set-note">音樂跟 checkpoint 場景變，Boss 戰加速。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v5.0.1<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="set-note">🎵 18 個主題各有自己嘅背景音樂同環境聲（音階、速度、音色都唔同），Boss 戰加速；音樂開關同音量同時控制環境聲。設定會自動保存。</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v5.1.2<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <p class="set-note set-note-tiny">💾 紀錄只存喺呢條連結／呢部裝置，兩條連結（Muse 同主畫面版）嘅進度唔互通，唔好撈亂用。</p>
@@ -6767,6 +6889,26 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="ti-sub" id="themeIntroSub"></div>
     <div class="ti-peek" id="themeIntroPeek" aria-hidden="true"></div>
     <div class="ti-skip">撳一下跳過 ▶</div>
+  </div>
+</div>
+<div id="portalSplash" class="hidden" role="dialog" aria-modal="true" aria-label="時空門開場，撳一下進入" tabindex="0" onclick="hidePortalSplash()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();hidePortalSplash()}">
+  <div id="portalSplashBg" aria-hidden="true"></div>
+  <div id="portalSplashVeil" aria-hidden="true"></div>
+  <div class="ps-stage">
+    <div class="ps-portal-wrap" aria-hidden="true">
+      <div class="ps-portal-core"></div>
+      <div class="ps-portal"></div>
+      <div class="ps-portal-ring2"></div>
+      <div class="ps-ring-wave"></div>
+      <div class="ps-ring-wave w2"></div>
+      <div class="ps-shadow"></div>
+      <span class="ps-pet" id="portalSplashPet"></span>
+      <span id="portalSplashSparks"></span>
+    </div>
+    <div class="ps-title" id="portalSplashTitle">🌀 時空門開啟！</div>
+    <div class="ps-sub" id="portalSplashSub"></div>
+    <div><span class="ps-theme" id="portalSplashTheme"></span></div>
+    <div><span class="ps-enter">👆 撳一下進入 ▶</span></div>
   </div>
 </div>
 <div id="treasureModal" class="hidden" role="status" aria-live="polite"><div class="treasure-card">
@@ -7618,7 +7760,7 @@ function tileAnswerOf(q){ return q.a || String(q.n).replace(/\.$/, ""); }
    Looking a provision up mid-question (全條例總覽 / topic overview /
    original text) marks that question looked-up: a correct answer then
    earns no score, coins, exp or mastery — it is practice only. */
-var APP_VERSION = "5.0.1";
+var APP_VERSION = "5.1.2";
 var ELEMENTS = {
   grass:{ icon:"🌿", name:"草屬性", cls:"el-grass", beats:"water" },
   fire:{ icon:"🔥", name:"火屬性", cls:"el-fire", beats:"grass" },
@@ -9045,7 +9187,7 @@ var STATES = {};
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
 var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎨 每局開波前揀主題（18 個＋🎲隨機）。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.0.1";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.1.2";
 function freshState(){
   return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterDeck:null, monsterDeckTheme:"", lastBossIdx:-1, bossDeck:null, bossDeckTheme:"", lastTrainMonsterIdx:-1, trainMonsterDeck:null, trainMonsterDeckTheme:"", monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, lookedUpKey:"", monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
@@ -9321,6 +9463,62 @@ function hideThemeIntro(){
   if(el){ el.classList.add("hidden"); el.classList.remove("show"); }
   if(themeIntroTimer){ clearTimeout(themeIntroTimer); themeIntroTimer = null; }
 }
+/* v5.1.1: 🌀 時空門開場 — on app open the pet jumps out of a light
+   portal over the last-played theme background (SETTINGS.lastTheme,
+   set when a theme is chosen; first run falls back to 魔法森林).
+   v5.1.2: no auto-dismiss — stays until the player taps anywhere
+   (or presses Enter/Space); SETTINGS.splash off disables it.
+   Sits above every modal, so a first-run pet pick / nickname prompt
+   underneath is simply revealed when it ends. */
+function hidePortalSplash(){
+  var el = $("portalSplash");
+  if(!el || el.classList.contains("hidden")) return;
+  el.classList.add("leaving");
+  setTimeout(function(){ el.classList.add("hidden"); el.classList.remove("show","leaving"); }, 320);
+}
+function showPortalSplash(){
+  if(typeof SETTINGS !== "undefined" && SETTINGS.splash === false) return;
+  var el = $("portalSplash");
+  if(!el) return;
+  var e = (typeof themePoolEntry === "function" && SETTINGS.lastTheme)
+    ? themePoolEntry(SETTINGS.lastTheme) : null;
+  var hadLast = !!e;
+  if(!e) e = themePoolEntry("cap6");
+  var bg = $("portalSplashBg");
+  if(bg && e) bg.style.backgroundImage = "url(" + e.bg + ")";
+  var petEl = $("portalSplashPet");
+  if(petEl){
+    var petHtml = "";
+    try{
+      var pd = petDef(petChosenId()), ps = petState(petChosenId());
+      petHtml = '<img data-pet-id="' + pd.id + '" data-pet-stage="' + ps.stage +
+        '" src="' + petImg(pd.id, ps.stage) + '" alt="" draggable="false" decoding="async">' +
+        (typeof petAccHTML === "function" ? petAccHTML() : "");
+    }catch(err){}
+    petEl.innerHTML = petHtml;
+  }
+  var sparks = $("portalSplashSparks");
+  if(sparks){
+    var sp = "";
+    for(var i = 0; i < 10; i++){
+      var ang = (i / 10) * Math.PI * 2 + 0.3;
+      var dist = 105 + (i % 3) * 26;
+      sp += '<span class="ps-spark" style="left:50%;top:50%;--dx:' +
+        Math.round(Math.cos(ang) * dist) + 'px;--dy:' + Math.round(Math.sin(ang) * dist) +
+        'px;animation-delay:' + (0.55 + i * 0.05).toFixed(2) + 's"></span>';
+    }
+    sparks.innerHTML = sp;
+  }
+  var nick = (SETTINGS.nickname || "").trim();
+  setText("portalSplashTitle", "🌀 時空門開啟！");
+  setText("portalSplashSub", nick ? "歡迎返嚟，" + nick + "！" : "歡迎嚟到法例大冒險！");
+  setText("portalSplashTheme", e ? ((hadLast ? "上次主題：" : "") + e.icon + " " + e.name) : "");
+  el.setAttribute("aria-label", "時空門開場" + (e ? "，背景係" + e.name : "") + "。撳一下進入。");
+  el.classList.remove("hidden","leaving");
+  void el.offsetWidth;
+  el.classList.add("show");
+  try{ el.focus({preventScroll:true}); }catch(err){}
+}
 function showThemeIntro(sub){
   if(typeof SETTINGS !== "undefined" && SETTINGS.introLen === "off") return;
   var e = runThemeEntry(), el = $("themeIntro");
@@ -9471,7 +9669,7 @@ function renderTopicCards(){
     var extra = " · 🏆掌握 " + masteredN + (wrongN ? " · 📕錯題 " + wrongN : "");
     if(st.finished) el.textContent = "🏆 已完成 · " + totalScore(st) + " 分" + extra;
     else if(st.gameOver) el.textContent = "🩸 Game Over · " + totalScore(st) + " 分" + extra;
-    else el.textContent = "進行中 · 已答啱 " + st.score + " / " + (st.runTotal || total) + " · 🩸 " + st.blood + "/10" + extra;
+    else el.textContent = "進行中 · 已答啱 " + st.score + " / " + (st.runTotal || total) + " · 🩸 " + st.blood + "/" + (st.maxBlood || 10) + extra;
   });
   if(!anyStarted && typeof hasAnyProgress === "function") anyStarted = hasAnyProgress();
   var guide = $("homeGuide");
@@ -9653,17 +9851,21 @@ function renderRank(){
     return;
   }
   var def = petDef(PET.chosen), st = petState(PET.chosen);
-  var info = petLevelInfo(st), evo = petEvoInfo(st);
+  var info = petLevelInfo(st), evo = petEvoInfo(st), bprog = petBranchProgress(st);
   icon.textContent = def.icon;
-  name.textContent = def.stages[st.stage - 1] + " · Lv." + info.level;
-  if(next) next.textContent = evo.final ? "最終形態 👑"
+  name.textContent = petDisplayName(def, st) + " · Lv." + info.level;
+  if(next) next.textContent = bprog.branch ? "🌿 " + PET_BRANCH_EFFECT[bprog.branch].label + "分支"
+    : bprog.eligible ? "✨ 可以揀進化分支！去寵物屋企揀"
+    : evo.final ? "🌿 分支進度 " + bprog.count + "/" + bprog.need + "（答啱計）"
     : "Lv." + evo.reqLevel + " 自動進化做「" + def.stages[st.stage] + "」，仲差 " + evo.levelsLeft + " 級";
-  fill.style.width = evo.pct + "%";
-  text.textContent = "進化進度 " + evo.pct + "%";
-  if(hr) hr.textContent = def.icon + " " + def.stages[st.stage - 1] + " Lv." + info.level;
-  if(prn) prn.textContent = def.stages[st.stage - 1] + " Lv." + info.level + "（你）";
+  fill.style.width = (evo.final && !bprog.branch ? bprog.count : evo.pct) + "%";
+  text.textContent = evo.final && !bprog.branch
+    ? "分支進度 " + bprog.count + "/" + bprog.need
+    : "進化進度 " + evo.pct + "%";
+  if(hr) hr.textContent = def.icon + " " + petDisplayName(def, st) + " Lv." + info.level;
+  if(prn) prn.textContent = petDisplayName(def, st) + " Lv." + info.level + "（你）";
   var fr = $("finalRankLine");
-  if(fr && typeof G !== "undefined" && G.finished) fr.textContent = totalScore(G) + " 分 · " + def.icon + " " + def.stages[st.stage - 1] +
+  if(fr && typeof G !== "undefined" && G.finished) fr.textContent = totalScore(G) + " 分 · " + def.icon + " " + petDisplayName(def, st) +
     " Lv." + info.level + "（第 " + st.stage + " 階段） · " + THEME.treasureWord + " " +
     treasuresOpened() + " / " + CHECKPOINTS.length + bonusTxt();
 }
@@ -10248,8 +10450,54 @@ var MUSIC_PALETTES = {
     [74,0,78,81, 0,78,74,0, 78,0,81,0, 86,0,81,78],
     [71,0,74,78, 0,74,71,0, 74,0,71,0, 69,0,71,0],
     [79,0,74,79, 83,0,79,74, 79,0,83,0, 86,0,83,79],
-    [76,0,73,76, 81,0,76,73, 76,0,81,0, 85,0,81,76]] }
+    [76,0,73,76, 81,0,76,73, 76,0,81,0, 85,0,81,76]] },
+  /* Pentatonic C : C – F – G – Am, melody only C D E G A (orient / sakura) */
+  penta: { roots:[36,41,43,45], chords:[[48,52,55],[53,57,60],[55,59,62],[57,60,64]], melody:[
+    [72,0,76,79, 0,81,79,76, 74,0,72,0, 76,0,74,0],
+    [77,0,76,72, 74,0,79,0, 81,0,79,76, 74,0,72,0],
+    [79,0,74,79, 0,81,79,74, 76,0,74,72, 74,0,76,0],
+    [76,0,72,76, 81,0,79,76, 74,0,72,74, 72,0,0,0]] },
+  /* Desert D harmonic minor : Dm – Bb – A – Dm, augmented-2nd flavour */
+  desert: { roots:[38,34,33,38], chords:[[50,53,57],[46,50,53],[45,49,52],[50,53,57]], melody:[
+    [74,0,75,73, 0,74,0,69, 70,0,74,0, 73,0,0,0],
+    [70,0,74,77, 0,75,74,70, 69,0,70,0, 74,0,0,0],
+    [69,0,73,76, 0,75,73,69, 70,0,69,0, 73,0,0,0],
+    [74,0,77,81, 0,79,77,75, 74,0,73,0, 74,0,0,0]] },
+  /* Spooky A harmonic minor : Am – E – Am – E, sparse and low */
+  spooky: { roots:[33,40,33,40], chords:[[57,60,64],[52,56,59],[57,60,64],[52,56,59]], melody:[
+    [69,0,0,68, 0,0,64,0, 65,0,0,64, 0,0,0,0],
+    [64,0,0,68, 0,0,71,0, 68,0,0,64, 0,0,0,0],
+    [69,0,0,72, 0,0,68,0, 65,0,0,64, 0,0,68,0],
+    [71,0,0,68, 0,0,64,0, 0,0,0,0, 68,0,0,0]] }
 };
+/* v5.1.0: per-theme BGM + ambient for all 18 themes. Each theme has
+   its own scale (palette), tempo, lead/bass/arp timbre, drum density,
+   brightness, key shift and ambient layer (amb, see scheduleAmbient).
+   Checkpoint progress still adds a little tempo (+1 BPM per segment)
+   and Boss battles still speed up, on top of the theme identity.
+   Everything routes through musicMaster, so the music toggle and
+   volume slider control BGM and ambient together. */
+var THEME_MUSIC = {
+  cap6:    {pal:"major",  bpm:118, lead:"triangle", bass:"triangle", arp:"triangle", drums:1, arpRate:2, pad:1, sparkle:1, bright:2800, shift:0,  leadVol:0.07,  amb:"birds"},    /* 🌲 魔法森林 */
+  cap6a:   {pal:"dark",   bpm:102, lead:"sine",     bass:"sine",     arp:"sine",     drums:0, arpRate:4, pad:1, sparkle:1, bright:2000, shift:7,  leadVol:0.08,  amb:"space"},    /* 🚀 太空 */
+  cap6e:   {pal:"major",  bpm:112, lead:"triangle", bass:"sine",     arp:"sine",     drums:0, arpRate:2, pad:1, sparkle:1, bright:3000, shift:5,  leadVol:0.07,  amb:"waves"},    /* 🌊 海洋 */
+  cap32:   {pal:"dark",   bpm:122, lead:"square",   bass:"sine",     arp:"square",   drums:1, arpRate:1, pad:1, sparkle:1, bright:3600, shift:3,  leadVol:0.055, amb:"alien"},    /* 👽 外星殖民 */
+  cap32h:  {pal:"hero",   bpm:126, lead:"square",   bass:"triangle", arp:"triangle", drums:2, arpRate:2, pad:0, sparkle:0, bright:2400, shift:2,  leadVol:0.058, amb:"steam"},    /* ⚙️ 蒸氣龐克天空城 */
+  cap32d:  {pal:"hero",   bpm:142, lead:"square",   bass:"sawtooth", arp:"square",   drums:2, arpRate:1, pad:0, sparkle:0, bright:3000, shift:-2, leadVol:0.055, amb:"cyber"},    /* 🤖 賽博龐克廢土 */
+  desert:  {pal:"desert", bpm:104, lead:"sawtooth", bass:"triangle", arp:"triangle", drums:1, arpRate:2, pad:1, sparkle:0, bright:1800, shift:0,  leadVol:0.062, amb:"desert"},   /* 🏜️ 沙漠遺跡 */
+  ice:     {pal:"major",  bpm:108, lead:"sine",     bass:"triangle", arp:"sine",     drums:0, arpRate:1, pad:1, sparkle:1, bright:4800, shift:9,  leadVol:0.075, amb:"ice"},      /* ❄️ 冰雪王國 */
+  volcano: {pal:"hero",   bpm:140, lead:"sawtooth", bass:"sawtooth", arp:"triangle", drums:2, arpRate:1, pad:0, sparkle:0, bright:1600, shift:-4, leadVol:0.07,  amb:"volcano"},  /* 🌋 火山熔岩島 */
+  mushroom:{pal:"major",  bpm:124, lead:"triangle", bass:"triangle", arp:"triangle", drums:1, arpRate:2, pad:0, sparkle:1, bright:3200, shift:4,  leadVol:0.07,  amb:"mushroom"}, /* 🍄 蘑菇村莊 */
+  orient:  {pal:"penta",  bpm:100, lead:"triangle", bass:"sine",     arp:"sine",     drums:0, arpRate:2, pad:1, sparkle:1, bright:2600, shift:2,  leadVol:0.075, amb:"orient"},   /* 🏮 東方仙境 */
+  circus:  {pal:"major",  bpm:148, lead:"square",   bass:"triangle", arp:"triangle", drums:2, arpRate:1, pad:0, sparkle:1, bright:3400, shift:0,  leadVol:0.055, amb:"circus"},   /* 🎪 馬戲嘉年華 */
+  dino:    {pal:"hero",   bpm:116, lead:"sawtooth", bass:"triangle", arp:"triangle", drums:2, arpRate:4, pad:0, sparkle:0, bright:1500, shift:-2, leadVol:0.065, amb:"dino"},     /* 🦖 恐龍世界 */
+  pirate:  {pal:"hero",   bpm:128, lead:"triangle", bass:"triangle", arp:"sine",     drums:1, arpRate:2, pad:0, sparkle:0, bright:2600, shift:7,  leadVol:0.07,  amb:"pirate"},   /* 🏴‍☠️ 海盜寶島 */
+  candy:   {pal:"major",  bpm:132, lead:"sine",     bass:"triangle", arp:"sine",     drums:1, arpRate:1, pad:0, sparkle:1, bright:4600, shift:9,  leadVol:0.07,  amb:"candy"},    /* 🍰 糖果王國 */
+  medieval:{pal:"hero",   bpm:108, lead:"triangle", bass:"triangle", arp:"triangle", drums:1, arpRate:2, pad:1, sparkle:0, bright:2000, shift:2,  leadVol:0.07,  amb:"medieval"}, /* ⚔️ 中世紀城堡 */
+  sakura:  {pal:"penta",  bpm:96,  lead:"sine",     bass:"sine",     arp:"sine",     drums:0, arpRate:4, pad:1, sparkle:1, bright:3800, shift:7,  leadVol:0.08,  amb:"sakura"},   /* 🌸 櫻花神社 */
+  halloween:{pal:"spooky",bpm:92,  lead:"sine",     bass:"sine",     arp:"triangle", drums:0, arpRate:4, pad:1, sparkle:0, bright:1200, shift:0,  leadVol:0.085, amb:"halloween"} /* 🎃 萬聖夜鎮 */
+};
+function themeMusicFor(key){ return THEME_MUSIC[key] || null; }
 /* One mood per checkpoint, in checkpoint order. drums: 0 sparse,
    1 normal, 2 driving. arpRate: steps between arpeggio notes
    (1 = sixteenths, 2 = eighths, 4 = quarters). shift transposes the
@@ -10290,17 +10538,28 @@ var MUSIC_MOODS_CAP6E = [
   {pal:"hero",  bpm:134, lead:"sawtooth", bass:"sawtooth", arp:"triangle", drums:2, arpRate:1, pad:0, sparkle:0, bright:2400, shift:-2, leadVol:0.065}, /* 🐚 深海洞穴 tense */
   {pal:"grand", bpm:130, lead:"sawtooth", bass:"sawtooth", arp:"triangle", drums:2, arpRate:2, pad:1, sparkle:1, bright:3000, shift:0,  leadVol:0.07}   /* 👑 海底寶藏殿 grand, triumphant */
 ];
+var musicMoodCache = null;
 function musicMoodForStep(step){
   var tkMood = (typeof runThemeKey === "function") ? runThemeKey() : TOPIC;
+  var themeMood = themeMusicFor(tkMood);
   var moods = (tkMood === "cap6a" || tkMood === "cap32h") ? MUSIC_MOODS_CAP6A
             : (tkMood === "cap6e" || tkMood === "cap32d") ? MUSIC_MOODS_CAP6E : MUSIC_MOODS_CAP6;
-  if(step % 16 === 0 || musicMoodSeg < 0 || musicMoodTopic !== TOPIC){
+  if(step % 16 === 0 || musicMoodSeg < 0 || musicMoodTopic !== tkMood || !musicMoodCache){
     var seg = 0;
     try{ if(typeof G !== "undefined" && G && typeof currentSeg === "function") seg = currentSeg(); }catch(e){}
     musicMoodSeg = Math.max(0, Math.min(moods.length - 1, seg));
-    musicMoodTopic = TOPIC;
+    musicMoodTopic = tkMood;
+    if(themeMood){
+      /* theme identity + checkpoint intensity (+1 BPM per segment,
+         drums lift near the end of the journey) */
+      musicMoodCache = {};
+      Object.keys(themeMood).forEach(function(k){ musicMoodCache[k] = themeMood[k]; });
+      musicMoodCache.bpm = themeMood.bpm + Math.min(9, musicMoodSeg);
+      if(musicMoodSeg >= 8) musicMoodCache.drums = Math.max(themeMood.drums, 1);
+      musicMoodCache.themeKey = tkMood;
+    } else musicMoodCache = moods[musicMoodSeg];
   }
-  return moods[musicMoodSeg];
+  return musicMoodCache;
 }
 function musicBpm(mood, boss){ return Math.min(156, mood.bpm + (boss ? 18 : 0)); }
 function musicBossNow(){
@@ -10373,6 +10632,153 @@ function musicKick(t0, vol){
     o.start(t0); o.stop(t0 + 0.2);
   }catch(e){}
 }
+
+/* ===== v5.1.0 per-theme ambient layer =====
+   Scheduled from scheduleMusicStep, all through musicMaster so the
+   music toggle + volume slider govern it exactly like the BGM.
+   Deterministic step-hash variation (no Math.random in the
+   scheduler) keeps loops musical instead of noisy. */
+function musicAmbHash(step, salt){
+  var x = (step * 2654435761 + (salt || 0) * 40503) >>> 0;
+  x = (x ^ (x >> 13)) >>> 0;
+  return (x % 1000) / 1000;
+}
+function musicAmbTone(freq, t0, dur, type, vol, slideTo){
+  try{
+    var o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + Math.min(0.03, dur * 0.3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(musicMaster);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }catch(e){}
+}
+function musicAmbNoise(t0, dur, vol, filterType, freq, sweepTo){
+  try{
+    if(!sfxNoiseBuf){
+      var len = Math.floor(sfxCtx.sampleRate * 0.5);
+      sfxNoiseBuf = sfxCtx.createBuffer(1, len, sfxCtx.sampleRate);
+      var d = sfxNoiseBuf.getChannelData(0);
+      for(var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    var src = sfxCtx.createBufferSource(); src.buffer = sfxNoiseBuf; src.loop = true;
+    var f = sfxCtx.createBiquadFilter(); f.type = filterType; f.frequency.setValueAtTime(freq, t0);
+    if(sweepTo) f.frequency.exponentialRampToValueAtTime(Math.max(40, sweepTo), t0 + dur);
+    var g = sfxCtx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), t0 + dur * 0.45);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(musicMaster);
+    src.start(t0, musicAmbHash(Math.floor(t0 * 10), 7) * 0.3); src.stop(t0 + dur + 0.05);
+  }catch(e){}
+}
+function scheduleAmbient(mood, step, t0, stepDur){
+  var amb = mood.amb;
+  if(!amb) return;
+  var bar = Math.floor(step / 16) % 4, s = step % 16;
+  var h = musicAmbHash(step, amb.length * 31 + amb.charCodeAt(0));
+  var rootF = mtof(57 + (mood.shift || 0)); /* A3-ish reference */
+  switch(amb){
+    case "birds": /* 🌲 forest birdsong */
+      if((s === 4 || s === 12) && h > 0.25){
+        var bf = 2200 + h * 900;
+        musicAmbTone(bf, t0, 0.09, "sine", 0.028, bf * 1.35);
+        musicAmbTone(bf * 1.2, t0 + 0.11, 0.08, "sine", 0.022, bf * 0.95);
+      }
+      if(s === 0 && bar === 0) musicAmbNoise(t0, stepDur * 16, 0.012, "bandpass", 900, 1400);
+      break;
+    case "space": /* 🚀 sonar pings + deep hum */
+      if(s === 0) musicAmbTone(bar % 2 ? 1320 : 880, t0, 0.9, "sine", 0.03, (bar % 2 ? 1320 : 880) * 0.99);
+      if(s === 8 && h > 0.4) musicAmbTone(1760, t0, 0.5, "sine", 0.016);
+      if(step % 64 === 0) musicAmbTone(55, t0, stepDur * 60, "sine", 0.035);
+      break;
+    case "waves": /* 🌊 ocean swell */
+      if(s === 0) musicAmbNoise(t0, stepDur * 16, 0.05, "lowpass", 420, 950);
+      if(s === 10 && h > 0.5) musicAmbTone(1400 + h * 600, t0, 0.16, "sine", 0.014, 900); /* bubble */
+      break;
+    case "alien": /* 👽 theremin warble */
+      if(s === 0 || s === 8){
+        var af = 520 + h * 320;
+        musicAmbTone(af, t0, stepDur * 6, "sine", 0.026, af * (bar % 2 ? 0.72 : 1.45));
+      }
+      if(s === 14) musicAmbTone(1900, t0, 0.07, "square", 0.01, 2600);
+      break;
+    case "steam": /* ⚙️ clock ticks, steam hiss, clanks */
+      if(s % 4 === 0) musicAmbNoise(t0, 0.03, 0.03, "highpass", 5200);
+      if(s === 0 && bar % 2 === 1) musicAmbNoise(t0, stepDur * 8, 0.035, "bandpass", 2600, 1200);
+      if(s === 12 && h > 0.45) musicAmbTone(196, t0, 0.22, "square", 0.02, 185);
+      break;
+    case "cyber": /* 🤖 glitch blips + static */
+      if(s % 2 === 1 && h > 0.55) musicAmbTone(700 + Math.floor(h * 8) * 180, t0, 0.05, "square", 0.014);
+      if(s === 0 && bar === 3) musicAmbNoise(t0, 0.18, 0.03, "highpass", 3800, 7000);
+      break;
+    case "desert": /* 🏜️ wind over dunes */
+      if(s === 0) musicAmbNoise(t0, stepDur * 16, 0.038, "bandpass", 480 + bar * 160, 900 - bar * 120);
+      if(s === 8 && bar % 2 === 0) musicKick(t0, 0.12);
+      break;
+    case "ice": /* ❄️ crystal chimes + cold wind */
+      if(s % 4 === 2 && h > 0.3) musicAmbTone([1568, 1760, 2093, 2349][Math.floor(h * 4) % 4], t0, 0.7, "sine", 0.024);
+      if(s === 0 && bar % 2 === 0) musicAmbNoise(t0, stepDur * 16, 0.016, "bandpass", 1100, 700);
+      break;
+    case "volcano": /* 🌋 rumble + lava bubbles */
+      if(s === 0) musicAmbNoise(t0, stepDur * 16, 0.05, "lowpass", 160, 90);
+      if((s === 6 || s === 13) && h > 0.35) musicAmbTone(240 + h * 160, t0, 0.18, "sine", 0.03, 90);
+      break;
+    case "mushroom": /* 🍄 bouncy plucks + soft birds */
+      if(s % 4 === 2) musicAmbTone(rootF * [1, 1.25, 1.5, 2][bar], t0, 0.16, "triangle", 0.03, rootF * [1, 1.25, 1.5, 2][bar] * 0.94);
+      if(s === 12 && h > 0.4) musicAmbTone(2600, t0, 0.08, "sine", 0.018, 3200);
+      break;
+    case "orient": /* 🏮 guzheng gliss + temple bell */
+      if(s === 0){
+        [0, 2, 4, 7, 9].forEach(function(semi, i){
+          musicAmbTone(mtof(69 + semi + (mood.shift || 0)), t0 + i * 0.07, 0.5, "triangle", 0.026);
+        });
+      }
+      if(step % 64 === 0) musicAmbTone(196, t0, 2.2, "sine", 0.045, 194);
+      break;
+    case "circus": /* 🎪 whistle + drum roll into the loop */
+      if(s === 4 && bar % 2 === 0) musicAmbTone(1500, t0, 0.28, "sine", 0.026, 2300);
+      if(bar === 3 && s >= 12) musicAmbNoise(t0, stepDur * 0.9, 0.035, "bandpass", 1700);
+      break;
+    case "dino": /* 🦖 tribal thump + distant roar */
+      if(s === 0 || s === 10) musicKick(t0, 0.3);
+      if(step % 64 === 32) musicAmbTone(110, t0, 1.1, "sawtooth", 0.03, 62);
+      if(s === 6 && h > 0.5) musicAmbTone(1800, t0, 0.1, "sine", 0.016, 1300);
+      break;
+    case "pirate": /* 🏴‍☠️ waves + seagulls + creaking hull */
+      if(s === 0) musicAmbNoise(t0, stepDur * 16, 0.042, "lowpass", 380, 820);
+      if(s === 8 && h > 0.35) musicAmbTone(1750, t0, 0.32, "sine", 0.024, 1150);
+      if(s === 14 && bar % 2 === 1) musicAmbTone(140, t0, 0.4, "sawtooth", 0.014, 105);
+      break;
+    case "candy": /* 🍰 music-box sparkle + bubble pops */
+      if(s % 2 === 0 && h > 0.35) musicAmbTone([2093, 2349, 2637, 3136][Math.floor(h * 4) % 4], t0, 0.4, "sine", 0.02);
+      if(s === 12 && h > 0.5) musicAmbTone(620, t0, 0.09, "sine", 0.026, 980);
+      break;
+    case "medieval": /* ⚔️ horn call + lute plucks */
+      if(step % 64 === 0){
+        musicAmbTone(rootF / 2, t0, 1.4, "sawtooth", 0.03);
+        musicAmbTone(rootF * 0.75, t0 + 0.02, 1.3, "sawtooth", 0.02);
+      }
+      if(s % 4 === 2 && h > 0.3) musicAmbTone(rootF * [1, 1.5, 2, 1.5][bar], t0, 0.3, "triangle", 0.024);
+      break;
+    case "sakura": /* 🌸 koto pluck + wind chime + breeze */
+      if(s === 0 || s === 8) musicAmbTone(mtof(69 + [0, 4, 7, 9][bar] + (mood.shift || 0)), t0, 0.8, "triangle", 0.03);
+      if(s % 4 === 3 && h > 0.45) musicAmbTone([2637, 3136, 3520][Math.floor(h * 3) % 3], t0, 0.9, "sine", 0.018);
+      if(s === 0 && bar % 2 === 1) musicAmbNoise(t0, stepDur * 16, 0.014, "bandpass", 800, 1300);
+      break;
+    case "halloween": /* 🎃 owl, church bell, night wind */
+      if(s === 4 && bar % 2 === 0){
+        musicAmbTone(392, t0, 0.22, "sine", 0.034, 370);
+        musicAmbTone(392, t0 + 0.3, 0.34, "sine", 0.034, 349);
+      }
+      if(step % 64 === 0) musicAmbTone(164.8, t0, 2.6, "sine", 0.05, 163);
+      if(s === 0 && bar % 2 === 1) musicAmbNoise(t0, stepDur * 16, 0.026, "bandpass", 620, 340);
+      break;
+  }
+}
 function scheduleMusicStep(step, t0, mood, boss){
   var bar = Math.floor(step / 16) % 4, s = step % 16;
   var pal = MUSIC_PALETTES[mood.pal] || MUSIC_PALETTES.hero;
@@ -10429,6 +10835,7 @@ function scheduleMusicStep(step, t0, mood, boss){
     musicTone(mel + shift, t0, stepDur * 1.9, mood.lead, mood.leadVol, mood.bright);
     if(boss || mood.pal === "grand") musicTone(mel + shift - 12, t0, stepDur * 1.9, "triangle", 0.042, 1800);
   }
+  scheduleAmbient(mood, step, t0, stepDur);
 }
 function musicSchedulerTick(){
   if(!sfxCtx) return;
@@ -10816,8 +11223,12 @@ function battlePet2dHTML(def, st){
      Homepage / pet
      page / picker / evolution route / HP portrait keep the
      front-facing pet-*.webp art. */
+  var branch = petBranchOf(def.id, st);
+  var backSrc = branch ? petBranchImg(def.id, branch, true)
+    : "assets/battle2d/pet-" + def.id + "-" + st.stage + "-back.webp";
   return '<span class="battle-pet"><img class="pet2d-img face-right" data-pet2d="' + def.id + '-' + st.stage +
-    '" src="assets/battle2d/pet-' + def.id + '-' + st.stage + '-back.webp" alt="' + esc(def.stages[st.stage - 1]) +
+    (branch ? "-branch-" + branch : "") +
+    '" src="' + backSrc + '" alt="' + esc(petDisplayName(def, st)) +
     '" draggable="false" decoding="async" style="--pet2d-scale:' + scale + ';--pet2d-flip:1">' +
     petAccHTML() + '</span><span class="pet-shield-bubble" aria-hidden="true"></span>';
 }
@@ -11337,10 +11748,11 @@ function attackDamage(){
   var dmg = 1, notes = [];
   if(adv > 0){ dmg += 1; notes.push("⚔️ 屬性剋制，傷害加倍"); }
   var fire = !!G.skills.fireArmed;
-  if(fire){ G.skills.fireArmed = false; G.skills.fireCd = 3; lastFireballUsed = true; dmg += 1; }
+  if(fire){ G.skills.fireArmed = false; G.skills.fireCd = petBranchCd(3); lastFireballUsed = true; dmg += 1; }
   else lastFireballUsed = false;
   var ult = !!G.ultArmed;
   if(ult){ G.ultArmed = false; G.energy = 0; dmg = 3; notes.push(petUltName() + "！"); }
+  if(petBranchIs("atk")){ dmg += 1; notes.push("⚔️ 攻擊分支 +1 傷害"); }
   if(G.boss && G.boss.mechanic === "weakness" && adv > 0 && !ult){ dmg += 1; notes.push("🎯 弱點命中，額外 +1 傷害"); }
   return { dmg:dmg, adv:adv, fire:fire, ult:ult, notes:notes };
 }
@@ -11362,7 +11774,22 @@ function applyBossAttack(atk){
 }
 function gainEnergy(ok, lookedUp){
   if(G.trainMode) return;
-  if(ok){ if(!lookedUp) G.energy = Math.min(100, (G.energy || 0) + 20); }
+  if(ok){
+    if(!lookedUp){
+      G.energy = Math.min(100, (G.energy || 0) + (petBranchIs("atk") ? 24 : 20));
+      if(petBranchIs("heal")){
+        G.branchHealCount = (G.branchHealCount || 0) + 1;
+        if(G.branchHealCount >= 5){
+          G.branchHealCount = 0;
+          syncBranchBlood();
+          if(G.blood < G.maxBlood){
+            G.blood += 1;
+            G.branchHealMsg = "💚 回復分支：答啱 5 題回 1 血（🩸 " + G.blood + "/" + G.maxBlood + "）";
+          }
+        }
+      }
+    }
+  }
   else { G.energy = Math.floor((G.energy || 0) / 2); if(G.energy < 100) G.ultArmed = false; }
 }
 function playElementUltimate(avEl){
@@ -11559,6 +11986,7 @@ function popMonsterHp(){ var bar = $("monsterBlood"); if(!bar || reducedMotion()
    At 3 drops or fewer everything pulses red as a warning. In training
    the row says so instead — training never costs blood. */
 function renderBlood(){
+  syncBranchBlood();
   var blood = Math.max(0, Math.min(G.maxBlood, G.blood));
   var low = !G.trainMode && blood <= 3;
   var row = $("playerBlood");
@@ -11610,10 +12038,11 @@ function damageMonster(dmg){
 function hurtPlayer(){
   if(G.skills.shieldArmed){
     G.skills.shieldArmed = false;
-    G.skills.shieldCd = 5;
+    G.skills.shieldCd = petBranchCd(5);
     var pfB = $("playerFighter"); if(pfB) pfB.classList.remove("shield-on");
     return "shielded";
   }
+  if(petBranchIs("def") && Math.random() < 0.3) return "branchShielded";
   G.blood = Math.max(0, G.blood - 1);
   if(G.blood <= 0){
     G.gameOverPending = true;
@@ -11833,7 +12262,7 @@ function useSkill(id){
 /* Consume the armed fireball for a correct answer : returns the damage
    dealt to a Boss (2 while armed, otherwise 1) and starts its cooldown. */
 function fireballDamage(){
-  if(G.skills.fireArmed){ G.skills.fireArmed = false; G.skills.fireCd = 3; lastFireballUsed = true; return 2; }
+  if(G.skills.fireArmed){ G.skills.fireArmed = false; G.skills.fireCd = petBranchCd(3); lastFireballUsed = true; return 2; }
   lastFireballUsed = false;
   return 1;
 }
@@ -12742,7 +13171,7 @@ function askLeaveTheme(){
   if(!G.runTheme || !themePoolEntry(G.runTheme)) return;
   var e = themePoolEntry(G.runTheme);
   askConfirm("離開主題？",
-    "離開「" + e.icon + " " + e.name + "」？今局進度（已答啱 " + G.score + " 題、🩸 " + G.blood + "/10）、錯題簿、掌握度同紀錄全部保留；" +
+    "離開「" + e.icon + " " + e.name + "」？今局進度（已答啱 " + G.score + " 題、🩸 " + G.blood + "/" + G.maxBlood + "）、錯題簿、掌握度同紀錄全部保留；" +
     "下次入嚟會先揀新主題（18 個＋🎲隨機）先繼續，" +
     "而家打緊嘅怪獸／Boss 會換成新主題嘅，血量照舊。",
     "離開主題", leaveTheme);
@@ -12787,7 +13216,7 @@ function resetJourneySilent(){
   G.runAnswered = 0; G.runWrong = 0; G.runCoins = 0; G.runExp = 0; G.bossDefeated = 0; G.runRecorded = false;
   G.answered = false; G.currentQ = null; G.lastYours = ""; G.finished = false;
   G.pendingTreasure = -1; G.pendingAllDone = false; G.streak = 0; G.bestStreak = 0; G.walking = false; G.feedbackQ = null; G.treasureShown = false; G.currentMonster = null; G.lastMonsterIdx = -1; G.monsterDeck = null; G.monsterDeckTheme = ""; G.lastBossIdx = -1; G.bossDeck = null; G.bossDeckTheme = ""; G.lastTrainMonsterIdx = -1; G.trainMonsterDeck = null; G.trainMonsterDeckTheme = ""; G.monsterAlive = false; G.monsterFresh = false;
-  G.blood = G.maxBlood; G.monsterHp = 1; G.monsterMaxHp = 1; G.lastBossHeal = 0;
+  syncBranchBlood(); G.blood = G.maxBlood; G.branchHealCount = 0; G.branchHealMsg = ""; G.monsterHp = 1; G.monsterMaxHp = 1; G.lastBossHeal = 0;
   G.boss = null; G.pendingBoss = -1; G.bossQMode = false; G.finalBossDone = false; G.bonus = 0; G.bossJustDefeated = -1; G.bossJustDefeatedTreasure = -2; G.bossBonusFlash = false; G.battleMsg = ""; G.bossSeq = 0; G.nextBossAt = 10; G.pendingBossTreasure = false; G.gameOver = false; G.gameOverPending = false; G.gameOverMonsterName = ""; G.gameOverWasBoss = false; G.skills = { fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 };
   G.trainMode = false; G.energy = 0; G.ultArmed = false; G.lookedUpKey = ""; G.monsterRare = false; G.pendingTreasureChoice = false; renderComboAura();
   G.tilePool = []; G.tileBuilt = []; G.tileAnswer = ""; G.themeLeft = false; syncTileCharge();
@@ -12942,6 +13371,13 @@ function pushWrong(q, yours){
 /* After a wrong answer, replace the generic battle status with the
    blood-loss / shield / Game Over note and refresh both HP bars. */
 function applyBattleMsg(){
+  if(G.branchHealMsg && !G.battleMsg){
+    var stH2 = $("battleStatus");
+    if(stH2){ stH2.className = "battle-status win"; stH2.textContent = G.branchHealMsg; }
+    G.branchHealMsg = ""; G.battleNote = "";
+    renderBlood(); renderMonsterHp(); renderSkills();
+    return;
+  }
   if(!G.battleMsg && G.battleNote){
     var stN = $("battleStatus");
     if(stN){ stN.className = "battle-status win"; stN.textContent = G.battleNote; }
@@ -12951,6 +13387,7 @@ function applyBattleMsg(){
     var st = $("battleStatus");
     if(st){
       if(G.battleMsg === "shield"){ st.className = "battle-status win"; st.textContent = "🛡️ 護盾擋住咗怪獸攻擊，冇扣血！（🩸 " + G.blood + "/" + G.maxBlood + "）"; }
+      else if(G.battleMsg === "branchShielded"){ st.className = "battle-status win"; st.textContent = "🛡️ 防禦分支護盾擋住咗怪獸攻擊，冇扣血！（🩸 " + G.blood + "/" + G.maxBlood + "）"; }
       else if(G.battleMsg === "ended"){ st.className = "battle-status lose"; st.textContent = "🩸 血扣晒 — Game Over！"; }
       else if(G.battleMsg === "lost"){ st.className = "battle-status lose"; st.textContent = "💥 怪獸反擊！"; } /* v4.7.12: 答案框唔show答錯扣1血嗰句 */
     }
@@ -14194,7 +14631,7 @@ function flipQuestionCard(){
    keeps its own records. */
 var SAVE_KEY = "bankruptcyQuiz.v1";
 var SESSION_ID = "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
-var SETTINGS = { musicOn:true, musicVol:0.25, sfxOn:true, anim:"rich", vibrate:true, autoSubmit:true, todaySide:"all", todaySideChosen:false, readFont:1, uiFont:1, introLen:"full", lawLang:"both", themeChoice:"random", seenV42:false, seenV44:false, seenV441:false, seenV45:false, storageWarnSeen:false, reportEnabled:true, nickname:"", nickAsked:false, deviceId:"", opens:0, lastTheme:"", themeStats:{}, recentSearches:[], tutorialDone:false, lawCheckDismissed:0 };
+var SETTINGS = { musicOn:true, musicVol:0.25, sfxOn:true, anim:"rich", vibrate:true, autoSubmit:true, todaySide:"all", todaySideChosen:false, readFont:1, uiFont:1, introLen:"full", splash:true, lawLang:"both", themeChoice:"random", seenV42:false, seenV44:false, seenV441:false, seenV45:false, storageWarnSeen:false, reportEnabled:true, nickname:"", nickAsked:false, deviceId:"", opens:0, lastTheme:"", themeStats:{}, recentSearches:[], tutorialDone:false, lawCheckDismissed:0 };
 var lastTopicPlayed = "";
 var HAD_SAVE = false;          /* a save existed before this load (returning player) */
 var STORAGE_OK = true;         /* localStorage probe / last saveAll result */
@@ -14652,7 +15089,7 @@ function renderContinue(){
   var st = STATES[best];
   btn.classList.remove("hidden");
   btn.textContent = "▶️ 繼續上次：" + TOPIC_SHORT[best] +
-    " · 已答啱 " + st.score + " / " + (st.runTotal || st.queue.length) + " · 🩸 " + st.blood + "/10";
+    " · 已答啱 " + st.score + " / " + (st.runTotal || st.queue.length) + " · 🩸 " + st.blood + "/" + (st.maxBlood || 10);
   btn.setAttribute("data-topic", best);
 }
 function continueLast(){
@@ -14679,7 +15116,7 @@ function closeConfirm(yes){
 }
 function askResetJourney(){
   if(runInProgress(G) && (G.qPos > 0 || G.score > 0)){
-    askConfirm("重新開始？", "而家呢局（已答啱 " + G.score + " 題、🩸 " + G.blood + "/10）會結束，開一局新嘅。錯題簿、掌握度同統計會保留。", "重新開始", function(){ resetJourney(); });
+    askConfirm("重新開始？", "而家呢局（已答啱 " + G.score + " 題、🩸 " + G.blood + "/" + G.maxBlood + "）會結束，開一局新嘅。錯題簿、掌握度同統計會保留。", "重新開始", function(){ resetJourney(); });
   } else resetJourney();
 }
 function askPlayReset(){
@@ -14743,6 +15180,7 @@ function applySettings(){
   applyReadFont();
   applyUiFont();
   var si = $("setIntroLen"); if(si) si.value = SETTINGS.introLen || "full";
+  var ssp = $("setSplash"); if(ssp) ssp.checked = SETTINGS.splash !== false;
   if(typeof applyLawLangUI === "function") applyLawLangUI();
   updateMusicToggles();
   updateSfxToggles();
@@ -14757,6 +15195,8 @@ function setAnimLevel(v){
   saveAll();
 }
 function setVibrate(on){ SETTINGS.vibrate = !!on; if(on) vibrate(20); saveAll(); }
+/* v5.1.1: 🌀 時空門開場 on/off (default on, saved). */
+function setSplash(on){ SETTINGS.splash = !!on; saveAll(); toast(on ? "🌀 時空門開場：開" : "🌀 時空門開場：關"); }
 /* v4.7.30: auto-submit is a player choice (default on, saved).
    Off = filling the last slot waits; the player taps 出招 to submit,
    and can still remove/clear tiles first. Turning it off cancels any
@@ -16165,7 +16605,7 @@ function scIsBossFoe(){
 }
 function scInitBattle(){
   if(!SC || SC.blood != null) return;
-  SC.blood = 10; SC.maxBlood = 10;
+  SC.maxBlood = petMaxBlood(); SC.blood = SC.maxBlood; SC.branchHealCount = 0; SC.branchHealMsg = "";
   SC.energy = 0; SC.ultArmed = false; SC.streak = 0;
   SC.skills = { fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 };
   SC.bossSeq = 0; SC.nextBossAt = 10; SC.pendingBoss = false;
@@ -16241,6 +16681,7 @@ function scSetBattleStatus(txt, cls){
 function scRenderBlood(){
   if(!SC) return;
   scInitBattle();
+  syncBranchBlood();
   var blood = Math.max(0, Math.min(SC.maxBlood, SC.blood));
   var low = blood <= 3;
   var row = $("scPlayerBlood");
@@ -16324,14 +16765,14 @@ function scRenderBattle(){
      pet / stage / accessory actually changed */
   var def = petDef(petChosenId()), st = petState(petChosenId());
   var pav = $("scPlayerAvatar");
-  var petKey = def.id + ":" + st.stage + ":" + (PET.equipped || "");
+  var petKey = def.id + ":" + st.stage + ":" + petBranchOf(def.id, st) + ":" + (PET.equipped || "");
   if(pav && arena.dataset.petKey !== petKey){
     arena.dataset.petKey = petKey;
     pav.innerHTML = battlePet2dHTML(def, st);  /* v4.7.0: 2D battle pet */
   }
   var info = petLevelInfo(st);
   var pn = $("scPlayerName");
-  if(pn) pn.innerHTML = esc(def.stages[st.stage - 1] + " Lv." + info.level) +
+  if(pn) pn.innerHTML = esc(petDisplayName(def, st) + " Lv." + info.level) +
     " " + elementBadgeHTML(petElement(def.id));
   setText("scPlayerSub", def.atk.label + "攻擊 · 答錯扣 1 滴血");
   /* Boss figure, scene and weather — swapped only for a new Boss */
@@ -16366,7 +16807,7 @@ function scRenderBattle(){
   var mav = $("scMonsterAvatar");
   if(mav) mav.classList.toggle("rare-glow", !!boss.rare && !boss.boss);
   setText("scMonsterEn", (boss.boss ? "BOSS · " : "") + boss.def.en);
-  arena.setAttribute("aria-label", "情境戰鬥場景：左邊" + def.stages[st.stage - 1] + "對右邊" +
+  arena.setAttribute("aria-label", "情境戰鬥場景：左邊" + petDisplayName(def, st) + "對右邊" +
     (boss.boss ? " Boss " : "怪獸") + boss.def.name + "，下面係名牌同血量");
   scRenderBlood();
   scRenderBossHp(false);
@@ -16481,7 +16922,22 @@ function scUseSkill(id){
 }
 function scGainEnergy(ok, lookedUp){
   if(!scBattleEnabled()) return;
-  if(ok){ if(!lookedUp) SC.energy = Math.min(100, (SC.energy || 0) + 20); }
+  if(ok){
+    if(!lookedUp){
+      SC.energy = Math.min(100, (SC.energy || 0) + (petBranchIs("atk") ? 24 : 20));
+      if(petBranchIs("heal")){
+        SC.branchHealCount = (SC.branchHealCount || 0) + 1;
+        if(SC.branchHealCount >= 5){
+          SC.branchHealCount = 0;
+          syncBranchBlood();
+          if(SC.blood < SC.maxBlood){
+            SC.blood += 1;
+            SC.branchHealMsg = "💚 回復分支：答啱 5 題回 1 血（🩸 " + SC.blood + "/" + SC.maxBlood + "）";
+          }
+        }
+      }
+    }
+  }
   else { SC.energy = Math.floor((SC.energy || 0) / 2); if(SC.energy < 100) SC.ultArmed = false; }
 }
 function scAttackDamage(){
@@ -16489,10 +16945,11 @@ function scAttackDamage(){
   var dmg = 1, notes = [];
   if(adv > 0){ dmg += 1; notes.push("⚔️ 屬性剋制，傷害加倍"); }
   var fire = !!SC.skills.fireArmed;
-  if(fire){ SC.skills.fireArmed = false; SC.skills.fireCd = 3; lastFireballUsed = true; dmg += 1; }
+  if(fire){ SC.skills.fireArmed = false; SC.skills.fireCd = petBranchCd(3); lastFireballUsed = true; dmg += 1; }
   else lastFireballUsed = false;
   var ult = !!SC.ultArmed;
   if(ult){ SC.ultArmed = false; SC.energy = 0; dmg = 3; notes.push(petUltName() + "！"); }
+  if(petBranchIs("atk")){ dmg += 1; notes.push("⚔️ 攻擊分支 +1 傷害"); }
   if(SC.boss.mechanic === "weakness" && adv > 0 && !ult){ dmg += 1; notes.push("🎯 弱點命中，額外 +1 傷害"); }
   return { dmg:dmg, adv:adv, fire:fire, ult:ult, notes:notes };
 }
@@ -16531,10 +16988,11 @@ function scApplyBossAttack(atk){
 function scHurtPlayer(){
   if(SC.skills.shieldArmed){
     SC.skills.shieldArmed = false;
-    SC.skills.shieldCd = 5;
+    SC.skills.shieldCd = petBranchCd(5);
     var pfB = $("scPlayerFighter"); if(pfB) pfB.classList.remove("shield-on");
     return "shielded";
   }
+  if(petBranchIs("def") && Math.random() < 0.3) return "branchShielded";
   SC.blood = Math.max(0, SC.blood - 1);
   if(SC.blood <= 0){
     SC.gameOverPending = true;
@@ -16610,7 +17068,7 @@ function scMonsterAttackFX(result){
   var rm = reducedMotion();
   if(mf) mf.classList.add("attacking","enraged");
   spawnChargeFX(av, boss.topic);
-  playHurtSfx({ boss:!!boss.boss, topic:boss.topic, shielded:result === "shielded", ended:result === "ended" });
+  playHurtSfx({ boss:!!boss.boss, topic:boss.topic, shielded:result === "shielded" || result === "branchShielded", ended:result === "ended" });
   setTimeout(function(){
     if(pf) pf.classList.add("hurt");
     if(ar) ar.classList.add("arena-shake");
@@ -16619,8 +17077,8 @@ function scMonsterAttackFX(result){
     spawnBattleParticles("hurt", pfAv);
   }, rm ? 0 : 680);
   var foeWord = boss.boss ? "Boss" : "怪獸";
-  if(result === "shielded")
-    scSetBattleStatus("🛡️ 護盾擋住咗" + foeWord + "攻擊，冇扣血！（🩸 " + SC.blood + "/" + SC.maxBlood + "）", "win");
+  if(result === "shielded" || result === "branchShielded")
+    scSetBattleStatus("🛡️ " + (result === "branchShielded" ? "防禦分支護盾" : "護盾") + "擋住咗" + foeWord + "攻擊，冇扣血！（🩸 " + SC.blood + "/" + SC.maxBlood + "）", "win");
   else if(result === "ended")
     scSetBattleStatus("🩸 血扣晒 — Game Over！", "lose");
   else
@@ -17117,6 +17575,8 @@ function scTileSubmit(){
       /* v4.7.12: 答案框唔show答錯扣1血嗰句 — only shield / Game Over notes remain */
       var hurtNote = hurtResult === "shielded"
         ? "🛡️ 護盾擋住咗" + foeWord2 + "攻擊，冇扣血！"
+        : hurtResult === "branchShielded"
+          ? "🛡️ 防禦分支護盾擋住咗" + foeWord2 + "攻擊，冇扣血！"
         : hurtResult === "ended"
           ? "🩸 血扣晒 — Game Over！"
           : "";
@@ -17130,6 +17590,10 @@ function scTileSubmit(){
         : petAward(10, "scenario", q.topic, q.n);
     SC.coinsGained = (SC.coinsGained || 0) + (PET.lastGainCoins || 0);
     SC.expGained = (SC.expGained || 0) + (PET.lastGainExp || 0);
+  }
+  if(SC.branchHealMsg){
+    SC.battleNote += (SC.battleNote ? " " : "") + SC.branchHealMsg;
+    SC.branchHealMsg = "";
   }
   /* Every 10 correct answers in the session, the next question is a
      Boss battle. Reaching the threshold exactly on the last question
@@ -17857,6 +18321,210 @@ var PET_DEFS = [
     atk:{ glyph:"💦", label:"💦 水炮", glow:"rgba(94,234,212,.95)" },
     skills:[["💦","水炮衝擊"],["🫧","海洋療癒"],["🐚","貝殼護盾"]] }
 ];
+
+/* ===== v5.1.0 evolution branches =====
+   Lv.60 (final stage) + 100 more correct answers (any mode, counted
+   in petAward) unlocks a one-of-three branch choice per pet. First
+   choice is free; switching branch later costs coins. Branch art:
+   front pet-<id>-branch-<atk|def|heal>.webp (evo-branch4 sheets),
+   back pet-<id>-branch-<...>-back.webp for the battle arena.
+   Effects — atk: +1 damage on every correct answer (ultimate 3->4)
+   and ultimate energy charges 20% faster (+24 instead of +20);
+   def: blood cap 10 -> 13 and a 30% shield chance on a wrong answer
+   (no blood lost); heal: +1 blood every 5 correct answers and
+   shorter skill cooldowns (attack 3->2 turns, shield 5->3 turns). */
+var PET_BRANCH_NEED = 100;
+var PET_BRANCH_SWITCH_COST = 500;
+var PET_BRANCHES = {
+  fairy:{ atk:{ name:"毒菇巫師", icon:"🍄", tag:"攻擊" },
+          def:{ name:"古樹守護者", icon:"🌳", tag:"防禦" },
+          heal:{ name:"花仙子", icon:"🌸", tag:"治療" } },
+  dragon:{ atk:{ name:"炎龍", icon:"🔥", tag:"爆發" },
+           def:{ name:"熔岩龍", icon:"🌋", tag:"坦克" },
+           heal:{ name:"雷炎龍", icon:"⚡", tag:"連擊" } },
+  turtle:{ atk:{ name:"旋渦龜", icon:"🌀", tag:"控制" },
+           def:{ name:"鋼甲龜", icon:"🛡️", tag:"護盾" },
+           heal:{ name:"潮汐龜", icon:"🌊", tag:"回復" } }
+};
+var PET_BRANCH_EFFECT = {
+  atk:{ icon:"⚔️", label:"攻擊型", desc:"答啱傷害 +1 · 大招充能快 20%（每題 +24 能量）" },
+  def:{ icon:"🛡️", label:"防禦型", desc:"血量上限 10 → 13 · 答錯 30% 機會護盾擋住唔扣血" },
+  heal:{ icon:"💚", label:"回復型", desc:"每答啱 5 題回 1 血 · 技能冷卻短啲（攻擊技 3→2 題、護盾技 5→3 題）" }
+};
+var PET_BRANCH_KEYS = ["atk", "def", "heal"];
+function petBranchValid(b){ return PET_BRANCH_KEYS.indexOf(b) >= 0 ? b : ""; }
+function petBranchOf(id, st){
+  st = st || (typeof PET !== "undefined" && PET.pets ? PET.pets[id] : null);
+  return st ? petBranchValid(st.branch) : "";
+}
+function petBranchDef(id, branch){
+  return (PET_BRANCHES[id] && PET_BRANCHES[id][branch]) || null;
+}
+function petBranchImg(id, branch, back){
+  return "assets/battle2d/pet-" + id + "-branch-" + branch + (back ? "-back" : "") + ".webp";
+}
+/* Display name: branch form replaces the stage-5 name once chosen. */
+function petDisplayName(def, st){
+  if(!def) return "";
+  st = st || petState(def.id);
+  var b = petBranchOf(def.id, st), bd = b ? petBranchDef(def.id, b) : null;
+  return bd ? bd.name : def.stages[Math.max(1, Math.min(5, st.stage || 1)) - 1];
+}
+function petBranchProgress(st){
+  var level = petLevelInfo(st).level;
+  var count = Math.max(0, Math.min(PET_BRANCH_NEED, Math.floor((st && st.branchCorrect) || 0)));
+  return { level:level, count:count, need:PET_BRANCH_NEED,
+           branch:petBranchValid(st && st.branch),
+           eligible:level >= 60 && count >= PET_BRANCH_NEED && !petBranchValid(st && st.branch) };
+}
+function petActiveBranch(){
+  if(typeof PET === "undefined" || !petDef(PET.chosen)) return "";
+  return petBranchOf(PET.chosen);
+}
+function petBranchIs(kind){ return petActiveBranch() === kind; }
+function petMaxBlood(){ return petBranchIs("def") ? 13 : 10; }
+function petBranchCd(base){
+  if(!petBranchIs("heal")) return base;
+  return base >= 5 ? 3 : 2;
+}
+/* Keep every run's blood cap in step with the active branch: gaining
+   the def branch adds the 3 extra drops, leaving it clamps back. */
+function syncBranchBlood(){
+  var max = petMaxBlood();
+  function adj(st){
+    if(!st || typeof st.blood !== "number") return;
+    var old = st.maxBlood || 10;
+    if(old === max) return;
+    if(max > old && st.blood > 0) st.blood += (max - old);
+    st.maxBlood = max;
+    st.blood = Math.max(0, Math.min(max, st.blood));
+  }
+  if(typeof STATES !== "undefined") TOPIC_KEYS.forEach(function(k){ adj(STATES[k]); });
+  if(typeof G !== "undefined" && G) adj(G);
+  if(typeof SC !== "undefined" && SC && SC.blood != null) adj(SC);
+}
+function petBranchCardHTML(def, st, branch, mode){
+  var bd = petBranchDef(def.id, branch), fx = PET_BRANCH_EFFECT[branch];
+  var prog = petBranchProgress(st), current = prog.branch === branch;
+  var btn;
+  if(current) btn = '<button type="button" class="btn btn-ghost" disabled>✅ 用緊呢條</button>';
+  else if(prog.branch)
+    btn = '<button type="button" class="btn btn-sun" onclick="petChooseBranch(\'' + def.id + "','" + branch + '\')">🪙 ' +
+      PET_BRANCH_SWITCH_COST + ' 轉呢條</button>';
+  else if(prog.eligible)
+    btn = '<button type="button" class="btn btn-play" onclick="petChooseBranch(\'' + def.id + "','" + branch + '\')">揀佢進化 ▶</button>';
+  else
+    btn = '<button type="button" class="btn btn-ghost" disabled>🔒 Lv.60 後答啱 ' + prog.count + '/' + prog.need + '</button>';
+  return '<div class="branch-card br-' + branch + (current ? " current" : "") + '">' +
+    '<img src="' + petBranchImg(def.id, branch) + '" alt="' + esc(bd.name) + '" loading="lazy">' +
+    '<b>' + bd.icon + ' ' + esc(bd.name) + '</b>' +
+    '<span class="branch-tag">' + fx.icon + ' ' + fx.label + ' · ' + bd.tag + '</span>' +
+    '<span class="branch-fx">' + fx.desc + '</span>' + btn + '</div>';
+}
+var branchPickerPet = "";
+function openBranchPicker(petId){
+  var def = petDef(petId || petChosenId());
+  if(!def) return;
+  branchPickerPet = def.id;
+  var st = petState(def.id), prog = petBranchProgress(st);
+  var title = $("branchTitle"), desc = $("branchDesc"), grid = $("branchGrid");
+  if(title) title.textContent = prog.branch ? "🌿 轉進化分支" : "🌿 進化分支三揀一！";
+  if(desc) desc.innerHTML = prog.branch
+    ? esc(def.name) + "而家係「<b>" + esc(petDisplayName(def, st)) + "</b>」。轉分支要 🪙 " +
+      PET_BRANCH_SWITCH_COST + " 金幣（而家有 🪙 " + (PET.coins || 0) + "），效果即刻生效，唔使驚揀錯。"
+    : esc(def.name) + "已經 Lv." + prog.level + "，Lv.60 之後答啱咗 " + prog.count +
+      " 題，可以揀一條進化分支！第一揀免費，之後可以用 🪙 " + PET_BRANCH_SWITCH_COST + " 金幣轉分支。";
+  if(grid) grid.innerHTML = PET_BRANCH_KEYS.map(function(b){
+    return petBranchCardHTML(def, st, b, "picker");
+  }).join("");
+  var modal = $("branchModal");
+  if(modal) modal.classList.remove("hidden");
+  var first = grid ? grid.querySelector("button:not([disabled])") : null;
+  if(first) first.focus();
+}
+function closeBranchPicker(){
+  var modal = $("branchModal");
+  if(modal) modal.classList.add("hidden");
+}
+/* Prompt once when a pet first becomes eligible (incl. old Lv.60+
+   saves seeded in petNormalize); dismissing leaves the pet-page
+   chart + home hero as the way back in. */
+function maybeShowBranchPicker(petId){
+  var def = petDef(petId || (typeof PET !== "undefined" ? PET.chosen : ""));
+  if(!def) return false;
+  var st = petState(def.id);
+  if(!petBranchProgress(st).eligible || st.branchPrompted) return false;
+  var ps = $("petSelect"), nm = $("nicknameModal");
+  if((ps && !ps.classList.contains("hidden")) || (nm && !nm.classList.contains("hidden"))) return false;
+  st.branchPrompted = true;
+  saveAll();
+  openBranchPicker(def.id);
+  return true;
+}
+function petChooseBranch(petId, branch){
+  var def = petDef(petId);
+  if(!def || !petBranchValid(branch)) return;
+  var st = petState(def.id), prog = petBranchProgress(st);
+  if(prog.branch === branch) return;
+  if(prog.branch){
+    if((PET.coins || 0) < PET_BRANCH_SWITCH_COST){
+      toast("🪙 金幣唔夠轉分支，差 " + (PET_BRANCH_SWITCH_COST - (PET.coins || 0)));
+      return;
+    }
+    PET.coins -= PET_BRANCH_SWITCH_COST;
+  } else if(!prog.eligible){
+    toast("🔒 未夠條件：Lv.60 之後要答啱 " + PET_BRANCH_NEED + " 題（而家 " + prog.count + "/" + prog.need + "）");
+    return;
+  }
+  st.branch = branch;
+  st.branchCorrect = PET_BRANCH_NEED;
+  st.branchPrompted = true;
+  var bd = petBranchDef(def.id, branch), fx = PET_BRANCH_EFFECT[branch];
+  syncBranchBlood();
+  saveAll();
+  closeBranchPicker();
+  petApplyChosen();
+  if(typeof renderBlood === "function") renderBlood();
+  var scArena = $("scBattleArena");
+  if(scArena) scArena.dataset.petKey = "";
+  if(typeof SC !== "undefined" && SC && typeof scRenderBattle === "function") scRenderBattle();
+  if(!$("petView").classList.contains("hidden")) renderPetHome();
+  ensureAudio(); playSfx("promo"); vibrate([30, 60, 30]);
+  toast("🌿 " + def.name + "進化做「" + bd.icon + " " + bd.name + "」（" + fx.label + "）！" + fx.desc);
+  announce(def.name + "進化做" + bd.name + "，" + fx.label + "。" + fx.desc);
+}
+/* Evolution chart block for the pet home: progress + 3 branch cards. */
+function petBranchHTML(def, st){
+  var prog = petBranchProgress(st);
+  var status = prog.branch
+    ? "而家係「<b>" + esc(petDisplayName(def, st)) + "</b>」，轉分支要 🪙 " + PET_BRANCH_SWITCH_COST + " 金幣。"
+    : prog.eligible
+      ? "✨ 夠條件喇！揀一條分支進化（第一揀免費）。"
+      : prog.level >= 60
+        ? "Lv.60 之後答啱 <b>" + prog.count + " / " + prog.need + "</b> 題就可以揀分支（任何模式都計）。"
+        : "升到 <b>Lv.60</b> 之後再答啱 " + prog.need + " 題，就可以三揀一進化分支（而家 Lv." + prog.level + "）。";
+  return '<h3 class="pet-sec-h">🌿 進化分支（Lv.60 後答啱 ' + prog.need + ' 題三揀一）</h3>' +
+    '<div class="pet-evo-box"><p>' + status + '</p>' +
+    (prog.branch ? "" : '<div class="branch-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + prog.need +
+      '" aria-valuenow="' + prog.count + '" aria-label="分支進度 ' + prog.count + ' / ' + prog.need + '"><i style="width:' +
+      Math.round(prog.count / prog.need * 100) + '%"></i></div>') +
+    '<div class="branch-grid">' + PET_BRANCH_KEYS.map(function(b){
+      return petBranchCardHTML(def, st, b, "chart");
+    }).join("") + '</div></div>';
+}
+/* Small branch preview inside the pet-picker evolution details. */
+function petBranchPreviewHTML(def){
+  return '<div class="branch-preview" aria-label="進化分支：' + PET_BRANCH_KEYS.map(function(b){
+      var bd = petBranchDef(def.id, b);
+      return bd.name + "（" + PET_BRANCH_EFFECT[b].label + "）";
+    }).join("、") + '">' + PET_BRANCH_KEYS.map(function(b){
+      var bd = petBranchDef(def.id, b), fx = PET_BRANCH_EFFECT[b];
+      return '<figure><img src="' + petBranchImg(def.id, b) + '" alt="' + esc(bd.name) + '" loading="lazy">' +
+        '<figcaption>' + bd.icon + ' ' + esc(bd.name) + '<br>' + fx.icon + ' ' + fx.label + '</figcaption></figure>';
+    }).join("") + '</div>' +
+    '<p class="pet-sub" style="text-align:center;margin:4px 0 0">🌿 Lv.60 後答啱 ' + PET_BRANCH_NEED +
+    ' 題三揀一進化分支：⚔️ 攻擊 +1 傷害 · 🛡️ 防禦 13 血 · 💚 回復每 5 題回 1 血</p>';
+}
 function petHomeBgClass(def){
   if(!def) return "bg-ocean";
   return "bg-" + petBgId(def.id);
@@ -17956,6 +18624,20 @@ function petNormalize(st){
   var derived = petStageForLevel(level);
   if(derived > stage){ st.stage = derived; changed = true; }
   if("fullness" in st){ delete st.fullness; changed = true; }
+  /* v5.1.0 branches: sanitise; old saves with no counter seed it
+     from exp earned past Lv.60 (~10 exp per correct answer), so a
+     long-time Lv.60+ pet is prompted instead of starting from 0. */
+  var branch = petBranchValid(st.branch);
+  if(st.branch !== branch){ st.branch = branch; changed = true; }
+  if(typeof st.branchCorrect !== "number"){
+    st.branchCorrect = branch ? PET_BRANCH_NEED
+      : level >= 60 ? Math.min(PET_BRANCH_NEED, Math.floor((exp - petExpForLevel(60)) / 10)) : 0;
+    changed = true;
+  }
+  var bc = Math.max(0, Math.min(PET_BRANCH_NEED, Math.floor(st.branchCorrect)));
+  if(branch) bc = PET_BRANCH_NEED;
+  if(st.branchCorrect !== bc){ st.branchCorrect = bc; changed = true; }
+  if(typeof st.branchPrompted !== "boolean"){ st.branchPrompted = !!st.branchPrompted; changed = true; }
   return changed;
 }
 function petLevelLabel(){
@@ -18064,7 +18746,7 @@ function petDef(id){
 }
 function petState(id){
   if(!PET.pets) PET.pets = {};
-  if(!PET.pets[id]) PET.pets[id] = { stage:1, exp:0, level:1, equipped:"" };
+  if(!PET.pets[id]) PET.pets[id] = { stage:1, exp:0, level:1, equipped:"", branch:"", branchCorrect:0, branchPrompted:false };
   var st = PET.pets[id];
   petNormalize(st);
   if(typeof st.equipped !== "string") st.equipped = "";
@@ -18078,6 +18760,10 @@ function petState(id){
    art so the protagonist faces the player. */
 function petImg(id, stage){
   stage = Math.max(1, Math.min(5, stage || 1));
+  if(stage === 5){
+    var branch = petBranchOf(id);
+    if(branch) return petBranchImg(id, branch);
+  }
   return "assets/battle2d/pet-" + id + "-" + stage + ".webp";
 }
 function petImgScale(stage){ return [1.08,1,1,1,1][Math.max(1, Math.min(5, stage)) - 1]; }
@@ -18087,7 +18773,7 @@ function petStageLabel(){
   if(!petDef(PET.chosen)) return "🐾 未揀寵物";
   var def = petDef(PET.chosen), st = petState(PET.chosen);
   var stars = (typeof petPrestigeStars === "function") ? petPrestigeStars(st) : 0;
-  return def.icon + " " + def.stages[st.stage - 1] + " Lv." + petLevelInfo(st).level +
+  return def.icon + " " + petDisplayName(def, st) + " Lv." + petLevelInfo(st).level +
     (stars ? " ⭐×" + stars : "") + "（第 " + st.stage + " 階段）";
 }
 function petAttackFx(){
@@ -18101,9 +18787,9 @@ function petSkills(){
   var def = PET.chosen ? petDef(PET.chosen) : null;
   var names = def ? def.skills : [["✨","重擊"],["💚","回復"],["🛡️","護盾"]];
   return [
-    { id:"fire", icon:names[0][0], name:names[0][1], unlockStage:2, unlockMast:5, desc:"答啱額外 +1 傷害，2 血以上怪獸同 Boss 用得（冷卻 3 題）" },
+    { id:"fire", icon:names[0][0], name:names[0][1], unlockStage:2, unlockMast:5, desc:"答啱額外 +1 傷害，2 血以上怪獸同 Boss 用得（冷卻 " + petBranchCd(3) + " 題" + (petBranchIs("heal") ? "，回復分支縮短咗" : "") + "）" },
     { id:"heal", icon:names[1][0], name:names[1][1], unlockStage:2, unlockMast:15, desc:"Boss 戰 1 次：回 1 滴血" },
-    { id:"shield", icon:names[2][0], name:names[2][1], unlockStage:3, unlockMast:30, desc:"擋下一次扣血（冷卻 5 題）" }
+    { id:"shield", icon:names[2][0], name:names[2][1], unlockStage:3, unlockMast:30, desc:"擋下一次扣血（冷卻 " + petBranchCd(5) + " 題" + (petBranchIs("heal") ? "，回復分支縮短咗" : "") + "）" }
   ];
 }
 /* v4.7.26: pets are 2D painted art everywhere; the old three.js
@@ -18145,7 +18831,10 @@ function petLoad(saved){
           exp:Math.max(0, st.exp || 0),
           level:typeof st.level === "number" ? Math.max(1, Math.floor(st.level)) : null,
           equipped:typeof st.equipped === "string" ? st.equipped : null,
-          prestigePaid:typeof st.prestigePaid === "number" ? Math.max(0, Math.floor(st.prestigePaid)) : 0
+          prestigePaid:typeof st.prestigePaid === "number" ? Math.max(0, Math.floor(st.prestigePaid)) : 0,
+          branch:typeof st.branch === "string" ? st.branch : "",
+          branchCorrect:typeof st.branchCorrect === "number" ? st.branchCorrect : null,
+          branchPrompted:!!st.branchPrompted
         };
         if("fullness" in st) levelChanged = true;
       } else {
@@ -18619,6 +19308,13 @@ function petGainExp(amount){
 function petAward(base, kind, topic, qNum){
   if(!base || base <= 0) return "";
   petEnsureMeta();
+  /* v5.1.0: branch counter — correct answers AFTER reaching Lv.60
+     (level checked before this answer's exp lands), any mode. */
+  var branchPetId = PET.chosen, branchWas60 = false, branchNote = "";
+  if(petDef(branchPetId) && (kind === "main" || kind === "train" || kind === "scenario")){
+    var bst0 = petState(branchPetId);
+    branchWas60 = petLevelInfo(bst0).level >= 60 && !petBranchOf(branchPetId, bst0);
+  }
   var coins = base, notes = [];
   var lm = (qNum != null && typeof LAST_MASTERY !== "undefined" && LAST_MASTERY &&
     LAST_MASTERY.n === qNum && (!topic || LAST_MASTERY.topic === topic)) ? LAST_MASTERY : null;
@@ -18682,6 +19378,14 @@ function petAward(base, kind, topic, qNum){
     coins += prestigeReward;
     notes.push("⭐ 傳說星獎勵 🪙 +" + prestigeReward);
   }
+  if(branchWas60){
+    var bst = petState(branchPetId);
+    bst.branchCorrect = Math.min(PET_BRANCH_NEED, (bst.branchCorrect || 0) + 1);
+    if(bst.branchCorrect >= PET_BRANCH_NEED){
+      branchNote = " · 🌿 進化分支解鎖！";
+      setTimeout(function(){ maybeShowBranchPicker(branchPetId); }, 1500);
+    } else branchNote = " · 🌿 分支 " + bst.branchCorrect + "/" + PET_BRANCH_NEED;
+  }
   PET.lastGainCoins = coins + daily;
   PET.lastGainExp = expGain;
   PET.lastGainLevelUp = gainInfo && gainInfo.leveled ? gainInfo.toLevel : 0;
@@ -18704,7 +19408,7 @@ function petAward(base, kind, topic, qNum){
     noteRewardGain(coins + daily, expGain);
   else syncRewardHud();
   return "🪙 +" + (coins + daily) + " 金幣" +
-    (expGain ? " · ⭐ 經驗 +" + expGain : "");
+    (expGain ? " · ⭐ 經驗 +" + expGain : "") + branchNote;
 }
 /* ---------- bottom tab bar ---------- */
 /* Keep the fixed tab bar glued to the *visible* bottom on iOS: when
@@ -18792,25 +19496,29 @@ function renderPetEntry(){
   petEnsureMeta();
   var taskSum = petTaskSummary();
   var def = petDef(petChosenId()), st = petState(petChosenId());
-  var info = petLevelInfo(st), evo = petEvoInfo(st);
+  var info = petLevelInfo(st), evo = petEvoInfo(st), bprog = petBranchProgress(st);
   el.className = "pet-entry pet-hero " + petHomeBgClass(def);
   el.innerHTML =
     '<span class="hero-stage" aria-hidden="true"><span class="hero-hab"></span><span class="hero-shadow"></span>' +
     '<span class="hero-pet"><img data-pet-id="' + def.id + '" data-pet-stage="' + st.stage + '" src="' + petImg(def.id, st.stage) + '" alt="' +
-    esc(def.stages[st.stage - 1]) + '" style="--pet-img-scale:' + petImgScale(st.stage) + '">' + petAccHTML() + '</span></span>' +
-    '<span class="hero-strip"><span class="hero-info"><span class="hero-name">' + def.icon + ' ' + esc(def.stages[st.stage - 1]) +
+    esc(petDisplayName(def, st)) + '" style="--pet-img-scale:' + petImgScale(st.stage) + '">' + petAccHTML() + '</span></span>' +
+    '<span class="hero-strip"><span class="hero-info"><span class="hero-name">' + def.icon + ' ' + esc(petDisplayName(def, st)) +
     ' Lv.' + info.level + (petPrestigeStars(st) ? ' ⭐×' + petPrestigeStars(st) : '') + '</span>' +
     '<span class="hero-sub">' + esc(def.name) + ' · 第 ' + st.stage + ' / 5 階段' +
-    (evo.final ? ' · 👑 最終形態'
+    (bprog.branch ? ' · 🌿 ' + PET_BRANCH_EFFECT[bprog.branch].label + '分支'
+      : bprog.eligible ? ' · ✨ 可以揀進化分支！'
+      : evo.final ? ' · 🌿 分支 ' + bprog.count + '/' + bprog.need
       : ' · Lv.' + evo.reqLevel + ' 自動進化做' + esc(def.stages[st.stage])) + '</span>' +
     '<span class="hero-bar-row"><span>⭐ 經驗</span><span class="hero-bar exp"><i style="width:' + info.pct + '%"></i></span>' +
     '<span>' + info.into + '/' + info.need + ' · 差 ' + info.toNext + ' 升 Lv.' + (info.level + 1) + '</span></span>' +
-    '<span class="hero-bar-row"><span>✨ 進化</span><span class="hero-bar evo"><i style="width:' + evo.pct + '%"></i></span>' +
-    '<span>' + (evo.final ? '👑 最終形態'
+    '<span class="hero-bar-row"><span>' + (evo.final && !bprog.branch ? '🌿 分支' : '✨ 進化') + '</span><span class="hero-bar evo"><i style="width:' + (evo.final && !bprog.branch ? bprog.count : evo.pct) + '%"></i></span>' +
+    '<span>' + (bprog.branch ? '🌿 ' + esc(petDisplayName(def, st))
+      : bprog.eligible ? '✨ 揀分支啦'
+      : evo.final ? '答啱 ' + bprog.count + '/' + bprog.need
       : 'Lv.' + info.level + '/' + evo.reqLevel + ' · 差 ' + evo.levelsLeft + ' 級') + '</span></span></span>' +
     '<span class="hero-pills"><span class="pet-pill coin">🪙 ' + (PET.coins || 0) + '</span>' +
     '<span class="pet-pill">📅 任務 ' + taskSum.done + '/' + taskSum.total + '</span></span></span>';
-  el.setAttribute("aria-label", def.name + "屋企：" + def.stages[st.stage - 1] + "，Lv." + info.level +
+  el.setAttribute("aria-label", def.name + "屋企：" + petDisplayName(def, st) + "，Lv." + info.level +
     "，第 " + st.stage + " 階段，經驗 " + info.into + " / " + info.need + "，差 " + info.toNext +
     " 經驗升 Lv." + (info.level + 1) +
     (evo.final ? "，已經係最終形態"
@@ -18837,7 +19545,7 @@ function renderPetHero(){
   var sub = $("playerAttackSub");
   if(sub) sub.textContent = def.atk.label + "攻擊 · 答錯扣 1 滴血";
   var arena = $("battleArena");
-  if(arena) arena.setAttribute("aria-label", "戰鬥場景：左邊" + def.stages[st.stage - 1] + "對右邊怪獸，下面係名牌同進度");
+  if(arena) arena.setAttribute("aria-label", "戰鬥場景：左邊" + petDisplayName(def, st) + "對右邊怪獸，下面係名牌同進度");
   setText("journeyPawnEmoji", def.icon);
   setText("stripPawn", def.icon);
   setText("lbPawn", def.icon);
@@ -18850,7 +19558,7 @@ function renderResultPet(id){
   if(!el) return;
   var def = petDef(petChosenId()), st = petState(petChosenId());
   el.innerHTML = '<span class="rp-stage"><span class="hero-shadow"></span>' +
-    '<img data-pet-id="' + def.id + '" data-pet-stage="' + st.stage + '" src="' + petImg(def.id, st.stage) + '" alt="' + esc(def.stages[st.stage - 1]) + '" style="--pet-img-scale:' + petImgScale(st.stage) + '">' +
+    '<img data-pet-id="' + def.id + '" data-pet-stage="' + st.stage + '" src="' + petImg(def.id, st.stage) + '" alt="' + esc(petDisplayName(def, st)) + '" style="--pet-img-scale:' + petImgScale(st.stage) + '">' +
 '</span>';
   pet3dMount("result", el.querySelector(".pet3d-slot"));
 }
@@ -18891,9 +19599,10 @@ function petEvoStripHTML(def){
     }).join("、") + '，而家第 ' + st.stage + ' 階段，Lv.' + petLevelInfo(st).level + '">';
   def.stages.forEach(function(name, i){
     if(i) html += '<span class="pet-evo-arrow" aria-hidden="true">→</span>';
+    var dispName = i === 4 ? petDisplayName(def, st) : name;
     html += '<figure class="' + (i + 1 === st.stage ? "now" : i + 1 > st.stage ? "locked" : "") + '">' +
-      '<img data-pet-id="' + def.id + '" data-pet-stage="' + (i + 1) + '" src="' + petImg(def.id, i + 1) + '" alt="' + esc(name) + '" loading="lazy">' +
-      '<figcaption>' + esc(name) + (i + 1 === st.stage ? "（而家）" : "") +
+      '<img data-pet-id="' + def.id + '" data-pet-stage="' + (i + 1) + '" src="' + petImg(def.id, i + 1) + '" alt="' + esc(dispName) + '" loading="lazy">' +
+      '<figcaption>' + esc(dispName) + (i + 1 === st.stage ? "（而家）" : "") +
       '<br>Lv.' + PET_EVO_LV[i] + (i ? ' 進化' : '') + '</figcaption></figure>';
   });
   return html + '</div>';
@@ -18929,8 +19638,8 @@ function renderPetSelect(){
       '<div class="pet-pick-name">' + def.icon + ' ' + esc(def.name) + '</div>' +
       '<div class="pet-pick-pers">' + esc(def.pers) + '</div>' +
       '</div></div>' +
-       '<details class="pet-evo-details"><summary>✨ 進化路線（Lv.15／30／45／60，撳開睇）</summary>' +
-      petEvoStripFor(def, 0) + '</details>' +
+       '<details class="pet-evo-details"><summary>✨ 進化路線＋🌿 分支（Lv.15／30／45／60，撳開睇）</summary>' +
+      petEvoStripFor(def, 0) + petBranchPreviewHTML(def) + '</details>' +
       '<button type="button" class="btn btn-play" onclick="petChoose(\'' + def.id + '\')">揀' +
       esc(def.name) + ' ▶</button></div>';
   });
@@ -19017,7 +19726,10 @@ function petSwitch(id){
   petLoadMirror();
   saveAll();
   petApplyChosen();
+  syncBranchBlood();
+  if(typeof renderBlood === "function") renderBlood();
   if(!$("petView").classList.contains("hidden")) renderPetHome();
+  setTimeout(function(){ maybeShowBranchPicker(id); }, 600);
   ensureAudio(); playSfx("tap"); vibrate(20);
   petSpawnHearts(8);
   toast(def.icon + " 轉咗" + def.name + "（" + def.element + "）做主角，之前隻寵物進度保留晒");
@@ -19051,15 +19763,15 @@ function petSceneHTML(def, st){
     }
   }
   return '<div class="pet-scene hab-' + def.id + ' ' + petHomeBgClass(def) + '" id="petScene">' + particles +
-    '<div class="pet-scene-name"><b>' + def.icon + ' ' + esc(def.stages[st.stage - 1]) +
+    '<div class="pet-scene-name"><b>' + def.icon + ' ' + esc(petDisplayName(def, st)) +
     ' Lv.' + petLevelInfo(st).level + '</b>' +
     '<span>' + esc(def.name) + ' · ' + def.element + ' · 第 ' + st.stage + ' / 5 階段 · 打關主角</span></div>' +
     '<div class="pet-ground" aria-hidden="true"></div><div class="pet-evo-ring" aria-hidden="true"></div>' +
     '<button type="button" class="pet-actor" id="petActor" onclick="petTap()" aria-label="撳下' +
-      esc(def.stages[st.stage - 1]) + '同佢玩">' +
+      esc(petDisplayName(def, st)) + '同佢玩">' +
     '<span class="pet-idle idle-' + def.id + '">' +
     '<img class="pet-img" id="petImg" data-pet-id="' + def.id + '" data-pet-stage="' + st.stage + '" style="--pet-img-scale:' + petImgScale(st.stage) +
-    '" src="' + petImg(def.id, st.stage) + '" alt="' + esc(def.stages[st.stage - 1]) + '">' +
+    '" src="' + petImg(def.id, st.stage) + '" alt="' + esc(petDisplayName(def, st)) + '">' +
     petAccHTML() + '</span></button>' +
     '<div class="pet-drag-hint" aria-hidden="true">' + def.moveHint + '</div></div>';
 }
@@ -19115,7 +19827,7 @@ function renderPetHome(){
   petEnsureMeta();
   var def = petDef(petChosenId()), st = petState(petChosenId());
   var mast = petMasteredTotal();
-  var info = petLevelInfo(st), evo = petEvoInfo(st);
+  var info = petLevelInfo(st), evo = petEvoInfo(st), bprog = petBranchProgress(st);
   var mastPct = Math.max(0, Math.min(100, Math.round(mast / totalProvisions() * 100)));
   var html =
     '<div class="pet-head"><h2>' + def.icon + ' ' + esc(def.name) + '嘅' + def.home + '屋企</h2>' +
@@ -19126,8 +19838,10 @@ function renderPetHome(){
     '<div class="pet-bar-row"><span>⭐ Lv.' + info.level + ' 經驗</span><div class="pet-bar exp"><i style="width:' +
       info.pct + '%"></i></div><span class="pet-bar-num">' + info.into + ' / ' + info.need +
       ' · 差 ' + info.toNext + ' 升 Lv.' + (info.level + 1) + '</span></div>' +
-    '<div class="pet-bar-row"><span>✨ 進化進度</span><div class="pet-bar evo"><i style="width:' + evo.pct + '%"></i></div>' +
-    '<span class="pet-bar-num">' + (evo.final ? '👑 最終形態'
+    '<div class="pet-bar-row"><span>' + (evo.final && !bprog.branch ? '🌿 分支進度' : '✨ 進化進度') + '</span><div class="pet-bar evo"><i style="width:' + (evo.final && !bprog.branch ? bprog.count : evo.pct) + '%"></i></div>' +
+    '<span class="pet-bar-num">' + (bprog.branch ? '🌿 ' + esc(petDisplayName(def, st))
+      : bprog.eligible ? '✨ 可以揀分支！'
+      : evo.final ? '答啱 ' + bprog.count + ' / ' + bprog.need
       : 'Lv.' + info.level + ' / ' + evo.reqLevel + ' · 差 ' + evo.levelsLeft + ' 級') + '</span></div>' +
     '<div class="pet-bar-row"><span>🏆 掌握條文</span><div class="pet-bar mast"><i style="width:' + mastPct + '%"></i></div>' +
     '<span class="pet-bar-num">' + mast + ' / ' + totalProvisions() + ' 條</span></div></div>';
@@ -19140,11 +19854,15 @@ function renderPetHome(){
       '</p></div>';
   } else {
     var starsNow = petPrestigeStars(st);
-    html += '<div class="pet-evo-box"><p>👑 已經係最終形態 <b>' + esc(def.stages[4]) + '</b>（Lv.' + info.level +
+    html += '<div class="pet-evo-box"><p>👑 已經係最終形態 <b>' + esc(petDisplayName(def, st)) + '</b>（Lv.' + info.level +
       (starsNow ? ' · ⭐ 傳說星 ×' + starsNow : '') +
-      '），打關最威風就係佢。Lv.60 之後每升 5 級得一粒傳說星 + 🪙200，繼續做 quiz 升 Lv 啦。</p></div>';
+      '），打關最威風就係佢。Lv.60 之後每升 5 級得一粒傳說星 + 🪙200' +
+      (bprog.branch ? '；分支效果：' + PET_BRANCH_EFFECT[bprog.branch].desc + '。'
+        : bprog.eligible ? '；✨ 進化分支已經解鎖，喺下面三揀一啦！'
+        : '；再答啱 ' + (bprog.need - bprog.count) + ' 題就解鎖進化分支。') + '</p></div>';
   }
   html += '<h3 class="pet-sec-h">' + def.icon + ' 進化路線（Lv.15／30／45／60 進化）</h3>' + petEvoStripHTML(def);
+  html += petBranchHTML(def, st);
   /* switch pets: each keeps its own progress */
   html += '<h3 class="pet-sec-h">🔀 轉寵物（每隻進度分開保存）</h3><div class="pet-switch-grid">';
   PET_DEFS.forEach(function(d){
@@ -19155,10 +19873,11 @@ function renderPetHome(){
       (current ? "，而家用緊" : "，撳嚟轉做主角") + '">' +
       (current ? '<span class="pet-current-tag">而家用緊</span>' : "") +
       '<img data-pet-id="' + d.id + '" data-pet-stage="' + dst.stage + '" src="' + petImg(d.id, dst.stage) +
-      '" alt="' + esc(d.stages[dst.stage - 1]) + '" loading="lazy">' +
+      '" alt="' + esc(petDisplayName(d, dst)) + '" loading="lazy">' +
       '<span class="pet-elem-badge ' + d.elemClass + '">' + d.elemIcon + ' ' + d.element + '</span>' +
       '<b>' + d.icon + ' ' + esc(d.name) + '</b>' +
-      '<span>' + esc(d.stages[dst.stage - 1]) + ' · Lv.' + dinfo.level + ' · 第 ' + dst.stage + ' / 5 階段<br>⭐ 經驗 ' +
+      '<span>' + esc(petDisplayName(d, dst)) + ' · Lv.' + dinfo.level + ' · 第 ' + dst.stage + ' / 5 階段' +
+      (petBranchOf(d.id, dst) ? ' · 🌿 ' + PET_BRANCH_EFFECT[petBranchOf(d.id, dst)].label : '') + '<br>⭐ 經驗 ' +
       dinfo.into + '/' + dinfo.need + ' · 差 ' + dinfo.toNext + ' 升 Lv.' + (dinfo.level + 1) + '</span>' +
       '<span class="price">' + (current ? "✅ 主角" : "轉做主角") + '</span></button>';
   });
@@ -19221,6 +19940,7 @@ function renderPetHome(){
     '<li>🏆 首次掌握一條新條文額外 <b>+20 經驗</b>（金幣 +5）；重做已掌握條文經驗減至 <b>+3</b>（金幣 +5）</li>' +
     '<li>👑 打低 Boss <b>+30 經驗</b>、金幣 +50 · 完成每日任務 <b>+20 經驗</b></li>' +
     '<li>✨ 升 Lv 自動進化（唔使㩒掣）：<b>Lv.15</b> 第二階段 · <b>Lv.30</b> 第三階段 · <b>Lv.45</b> 第四階段 · <b>Lv.60</b> 最終形態；每級所需經驗逐步增加，越後越慢</li>' +
+    '<li>🌿 <b>進化分支</b>：Lv.60 之後再答啱 <b>100 題</b>（任何模式）三揀一，第一揀免費、轉分支 🪙 ' + PET_BRANCH_SWITCH_COST + '：⚔️ 攻擊型答啱傷害 +1、大招充能快 20%；🛡️ 防禦型血量上限 13、答錯 30% 機會唔扣血；💚 回復型每答啱 5 題回 1 血、技能冷卻短啲</li>' +
     '<li>🪙 金幣：答啱一題（主遊戲／情境題）<b>+10</b>，錯題訓練答啱 <b>+20</b>（啱啱答錯唔耐減半，已掌握減至 +5）· 完成獎勵<b>按答啱比例派</b>，亂答刷唔到幣</li>' +
     '<li>⚔️ 屬性剋制：🌿 草剋 🌊 水、🌊 水剋 🔥 火、🔥 火剋 🌿 草；剋制答啱傷害加倍，被剋制傷害照常。連續答啱儲能量，滿格放大招（3 傷害）</li>' +
     '<li>👑 每答啱 10 題打 Boss（5 血）：打低回 2 血兼寶藏三揀一；✨ 稀有怪（3 血）打低額外 <b>🪙20 + ⭐10</b>；普通怪 1–3 血，後期多啲血，屬性剋制一擊打 2 血</li>' +
@@ -19610,7 +20330,7 @@ function reportPayload(eventName){
     if(def){
       var pst = petState(PET.chosen);
       pet = { id:def.id, name:def.name, level:petLevelInfo(pst).level,
-              stage:pst.stage || 1, stageName:def.stages[(pst.stage || 1) - 1] || "" };
+              stage:pst.stage || 1, stageName:petDisplayName(def, pst), branch:petBranchOf(def.id, pst) };
     }
   }catch(e){}
   return {
@@ -19927,11 +20647,15 @@ if(petDef(PET.chosen)){
   }
 }
 if(!petDef(PET.chosen) && typeof showPetSelect === "function") showPetSelect();
+if(typeof syncBranchBlood === "function") syncBranchBlood();
+if(petDef(PET.chosen) && typeof maybeShowBranchPicker === "function")
+  setTimeout(function(){ maybeShowBranchPicker(PET.chosen); }, 1600);
 renderStorageWarn();
 renderUpdateNote();
 renderPwaUI();
 registerServiceWorker();
 initReporting();
+showPortalSplash(); /* v5.1.1: 🌀 時空門開場 */
 /* v4.7.26: pets are 2D painted art; no 3D engine loads at all. */
 </script>
 <style id="v5css">

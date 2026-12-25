@@ -1,4 +1,4 @@
-/* 破產清盤Quiz service worker (v5.0.1)
+/* 破產清盤Quiz service worker (v5.1.0)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
@@ -18,7 +18,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v5.0.1";
+var CACHE_VERSION = "bo-quiz-v5.1.2";
 var SHELL = [
   "./",
   "index.html",
@@ -43,7 +43,16 @@ var SHELL = [
   "assets/battle2d/pet-turtle-2.webp",
   "assets/battle2d/pet-turtle-3.webp",
   "assets/battle2d/pet-turtle-4.webp",
-  "assets/battle2d/pet-turtle-5.webp"
+  "assets/battle2d/pet-turtle-5.webp",
+  "assets/battle2d/pet-fairy-branch-atk.webp",
+  "assets/battle2d/pet-fairy-branch-def.webp",
+  "assets/battle2d/pet-fairy-branch-heal.webp",
+  "assets/battle2d/pet-dragon-branch-atk.webp",
+  "assets/battle2d/pet-dragon-branch-def.webp",
+  "assets/battle2d/pet-dragon-branch-heal.webp",
+  "assets/battle2d/pet-turtle-branch-atk.webp",
+  "assets/battle2d/pet-turtle-branch-def.webp",
+  "assets/battle2d/pet-turtle-branch-heal.webp"
 ];
 
 self.addEventListener("install", function (event) {
