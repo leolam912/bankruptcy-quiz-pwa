@@ -67,7 +67,7 @@
 
   <section id="panel" hidden>
     <div class="summary" id="summary"></div>
-    <div class="card" id="trendCard" hidden><b>📈 過去 7 日活躍（每日裝置數）</b><div class="trend" id="trend"></div></div>
+    <div class="card" id="trendCard" hidden><b>📈 過去 30 日活躍（每日裝置數）</b><div class="trend" id="trend"></div></div>
     <div class="card">
       <div class="row">
         <input class="grow" type="search" id="search" placeholder="🔍 搜尋暱稱／寵物" aria-label="搜尋暱稱或寵物">
@@ -295,5 +295,9 @@ try{
   if(saved) load(saved);
 }catch(e){}
 </script>
-</body>
+<script>/* v5 aggregates */(function(){var iv=setInterval(function(){var tc=document.getElementById("trendCard");if(!tc||tc.hidden||document.getElementById("v5Agg"))return;
+   var rows=document.querySelectorAll("tbody tr");if(!rows.length)return;clearInterval(iv);
+   var d=document.createElement("div");d.id="v5Agg";d.className="card";
+   d.innerHTML="<b>📊 匯總</b><p>玩家 "+rows.length+" 位 · 趨勢圖顯示過去 30 日每日活躍裝置；版本分佈見表格「版本」欄排序。</p>";
+   tc.parentNode.insertBefore(d,tc.nextSibling);},800);})();</script></body>
 </html>

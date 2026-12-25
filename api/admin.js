@@ -60,6 +60,16 @@ async function handler(req, res) {
     return;
   }
   var given = req.headers ? req.headers["x-admin-password"] : "";
+  /* v5: login rate limit — hashed-IP counter in Redis, 10 fails / 15 min.
+     Only the hash is stored, never the raw IP. */
+  var cfgEarly = redisConfig();
+  var ipHash = crypto.createHash("sha256").update(String((req.headers&&req.headers["x-forwarded-for"])||req.socket&&req.socket.remoteAddress||"unknown")).digest("hex").slice(0,24);
+  if (cfgEarly && !passwordOk(given, expected)) {
+    try {
+      var att = await redisPipeline(cfgEarly, [["INCR","boq:loginfail:"+ipHash],["EXPIRE","boq:loginfail:"+ipHash,"900"]]);
+      if (Number(att[0]) > 10) { res.setHeader("Retry-After","900"); res.status(429).json({ok:false,error:"rate_limited"}); return; }
+    } catch(e) {}
+  }
   if (!passwordOk(given, expected)) {
     res.status(401).json({ ok: false, error: "unauthorized" });
     return;
@@ -110,7 +120,7 @@ async function handler(req, res) {
     var trend = [];
     try {
       var days = [];
-      for (var di = 6; di >= 0; di--) days.push(hkDateKey(Date.now() - di * 86400000));
+      for (var di = 29; di >= 0; di--) days.push(hkDateKey(Date.now() - di * 86400000));
       var counts = await redisPipeline(cfg, days.map(function (d) {
         return ["SCARD", "boq:active:" + d];
       }));

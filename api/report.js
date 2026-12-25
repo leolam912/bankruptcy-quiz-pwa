@@ -91,6 +91,9 @@ function validate(body) {
 
   var appVersion = cleanStr(body.appVersion == null ? "" : body.appVersion, 16);
   if (appVersion === null) return null;
+  if (appVersion && !/^\d+\.\d+\.\d+$/.test(appVersion)) return null; /* v5 anti-forge */
+  if (accuracy != null && attempts > 0 && Math.abs(accuracy - Math.round(correct/attempts*1000)/10) > 1) return null;
+  if (mastered.total > mastered.bk + mastered.co) return null;
 
   return {
     deviceId: deviceId, nickname: nickname, event: event,
