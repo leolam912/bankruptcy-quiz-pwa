@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<!-- PWA (v4.7.28): add to iPhone home screen -> standalone full-screen app.
+<!-- PWA (v4.8.0): add to iPhone home screen -> standalone full-screen app.
      The service worker (sw.js) sits beside this file so its scope covers
      the whole app; manifest sits at the app root beside sw.js, icons live under assets/. All paths are
      relative so the public link works under any prefix. iOS uses the
@@ -3715,6 +3715,18 @@
   body.is-playing.theme-acolony::before,body.is-sc-boss.theme-acolony::before{background-image:url(assets/battle2d/bg-alien.webp)}
   body.is-playing.theme-acourt::before,body.is-sc-boss.theme-acourt::before{background-image:url(assets/battle2d/bg-steamcity.webp)}
   body.is-playing.theme-aexile::before,body.is-sc-boss.theme-aexile::before{background-image:url(assets/battle2d/bg-cyberwaste.webp)}
+  body.is-playing.theme-desert::before,body.is-sc-boss.theme-desert::before{background-image:url(assets/battle2d/bg-desert.webp)}
+  body.is-playing.theme-ice::before,body.is-sc-boss.theme-ice::before{background-image:url(assets/battle2d/bg-ice.webp)}
+  body.is-playing.theme-volcano::before,body.is-sc-boss.theme-volcano::before{background-image:url(assets/battle2d/bg-volcano.webp)}
+  body.is-playing.theme-mushroom::before,body.is-sc-boss.theme-mushroom::before{background-image:url(assets/battle2d/bg-mushroom.webp)}
+  body.is-playing.theme-orient::before,body.is-sc-boss.theme-orient::before{background-image:url(assets/battle2d/bg-orient.webp)}
+  body.is-playing.theme-circus::before,body.is-sc-boss.theme-circus::before{background-image:url(assets/battle2d/bg-circus.webp)}
+  body.is-playing.theme-dino::before,body.is-sc-boss.theme-dino::before{background-image:url(assets/battle2d/bg-dino.webp)}
+  body.is-playing.theme-pirate::before,body.is-sc-boss.theme-pirate::before{background-image:url(assets/battle2d/bg-pirate.webp)}
+  body.is-playing.theme-candy::before,body.is-sc-boss.theme-candy::before{background-image:url(assets/battle2d/bg-candy.webp)}
+  body.is-playing.theme-medieval::before,body.is-sc-boss.theme-medieval::before{background-image:url(assets/battle2d/bg-medieval.webp)}
+  body.is-playing.theme-sakura::before,body.is-sc-boss.theme-sakura::before{background-image:url(assets/battle2d/bg-sakura.webp)}
+  body.is-playing.theme-halloween::before,body.is-sc-boss.theme-halloween::before{background-image:url(assets/battle2d/bg-halloween.webp)}
   body.is-playing::after,body.is-sc-boss::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(2,10,6,.42),rgba(2,10,6,0) 22%,rgba(2,10,6,0) 58%,rgba(2,10,6,.55) 100%)}
   body.is-playing .title-strip,body.is-sc-boss .title-strip,
@@ -5369,6 +5381,180 @@ body.is-playing #answerArea .btnrow{display:none !important}
     background:linear-gradient(180deg,#a855f7,#7c3aed 55%,#5b21b6);
     box-shadow:0 0 20px rgba(192,38,211,.75),inset 0 2.5px 5px rgba(255,255,255,.55),0 5px 11px rgba(0,0,0,.5);
     text-shadow:0 2px 4px rgba(0,0,0,.65)}
+
+  /* ===== v4.7.30: tile press feedback + auto-submit =====
+     Tapping a tile vibrates where the platform supports it
+     (navigator.vibrate, respecting the 震動 setting); iOS Safari /
+     home-screen PWA has no vibrate API, so the tapped tile face
+     flashes bright and the slot it lands in pulses a gold ring —
+     immediate visual confirmation on every platform. Filling the
+     last slot auto-submits after a short beat (see tileTap). */
+  .tile-pool .tile-btn.tile-press-flash .tile-face{filter:brightness(1.45) saturate(1.35)}
+  .tile-slot.tile-press-flash{animation:tilePressFlash .24s ease-out both !important}
+  @keyframes tilePressFlash{0%{transform:scale(1.18);box-shadow:0 0 0 5px rgba(255,217,100,.95),0 0 22px rgba(255,205,60,.95)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,217,100,0)}}
+  @media (prefers-reduced-motion: reduce){.tile-slot.tile-press-flash{animation:none !important}}
+
+  /* v4.7.30: HP bar colour stages — pet and monster alike read
+     green while healthy (>50%), yellow when hurt (>25%), red when
+     critical, so both bars speak the same language. Stage class is
+     set by hpStageClass() in every blood/HP renderer. */
+  .blood-row.hp-high .blood-segs i:not(.off),
+  .battle-meta .blood-row.hp-high .blood-segs i:not(.off){background:linear-gradient(180deg,#a7f3c5,#22c55e 55%,#15803d)}
+  .blood-row.hp-mid .blood-segs i:not(.off),
+  .battle-meta .blood-row.hp-mid .blood-segs i:not(.off){background:linear-gradient(180deg,#fde68a,#f59e0b 55%,#b45309)}
+  .blood-row.hp-low .blood-segs i:not(.off),
+  .battle-meta .blood-row.hp-low .blood-segs i:not(.off){background:linear-gradient(180deg,#ffb3ab,#ef4444 55%,#b91c1c)}
+  .battle-meta .blood-row.hp-mid{border-color:#eab308}
+  .battle-meta .blood-row.hp-low{border-color:#ef4444}
+  .blood-row.hp-low .blood-segs i:not(.off){animation:bloodSegPulse .92s ease-in-out infinite}
+  /* v4.7.30: Boss entrance warning — a hazard banner that sweeps
+     across the arena as the Boss spawns. Absolutely positioned
+     overlay with pointer-events off: the one-screen fixed layout
+     never moves, and taps pass straight through. */
+  .boss-warning{position:absolute;left:0;right:0;top:36%;z-index:30;pointer-events:none;
+    display:flex;flex-direction:column;align-items:center;gap:1px;padding:12px 14px;text-align:center;
+    background:linear-gradient(90deg,transparent,rgba(60,5,5,.90) 16%,rgba(96,8,8,.94) 50%,rgba(60,5,5,.90) 84%,transparent);
+    border-top:3px solid #f5b921;border-bottom:3px solid #f5b921;
+    animation:bossWarn 1.7s ease-out both}
+  .boss-warning::before,.boss-warning::after{content:"";position:absolute;left:0;right:0;height:6px;
+    background:repeating-linear-gradient(45deg,#f5b921 0 12px,#1a0505 12px 24px)}
+  .boss-warning::before{top:-3px}
+  .boss-warning::after{bottom:-3px}
+  .boss-warning b{font-size:1.4rem;font-weight:1000;letter-spacing:.16em;color:#ffd964;
+    text-shadow:0 2px 0 #7c2d12,0 3px 8px rgba(0,0,0,.8);line-height:1.15}
+  .boss-warning span{font-size:.88rem;font-weight:800;color:#ffe9a8;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+  @keyframes bossWarn{0%{opacity:0;transform:translateY(-16px) scale(.94)}12%{opacity:1;transform:translateY(0) scale(1)}
+    18%{transform:translateX(-3px)}24%{transform:translateX(3px)}30%{transform:translateX(0)}
+    82%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+  @media(max-width:520px){.boss-warning b{font-size:1.12rem}.boss-warning span{font-size:.78rem}.boss-warning{padding:9px 10px}}
+  @media (prefers-reduced-motion: reduce){.boss-warning{animation:none !important}
+    .blood-row.hp-low .blood-segs i:not(.off){animation:none !important}}
+
+  /* v4.7.34: after answer feedback, tapping a blank / non-interactive
+     area advances like the 下一題 button (see blankTapNext below).
+     This tiny hint sits under the feedback actions so players know. */
+  .feedback .fb-blank-hint{flex:none;margin-top:5px;text-align:center;
+    font-size:.72rem;font-weight:800;letter-spacing:.04em;opacity:.72}
+
+  /* ===== v4.7.34: feedback box redesign (Chi 1-5) =====
+     1) Feedback replaces the question area in place: placeFeedbackSheet()
+        stretches the sheet from just below the spell-card tabs to the
+        tray bottom, and the question text / ask line hide while it is
+        expanded (peek brings them back) — no overlap, no duplicate title.
+     2) Structured lines: verdict + answer / English name / Chinese name /
+        Cue / explanation each on its own line.
+     3) The answer number is the largest type in the box.
+     4) 下一題 is the primary action: wider, taller, larger type than
+        法例原文 (and 睇情境題 when present).
+     5) Rewards shrink to a small pill beside the answer number.
+     One-screen fixed skeleton and blank-tap-next are unchanged. */
+  body.is-playing:has(#feedbackArea .feedback:not(.sheet-peek)) #qName,
+  body.is-playing:has(#feedbackArea .feedback:not(.sheet-peek)) .qhint,
+  body.is-sc-boss:has(#scFeedback .feedback:not(.sheet-peek)) #scText,
+  body.is-sc-boss:has(#scFeedback .feedback:not(.sheet-peek)) #scAsk{visibility:hidden}
+  #feedbackArea.fb-placed .feedback,#scFeedback.fb-placed .feedback{
+    height:100% !important;max-height:none !important}
+  .feedback .fb-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .feedback .fb-verdict{flex:none;font-size:calc(.8rem*var(--fb-scale,1));font-weight:1000;
+    padding:3px 10px;border-radius:999px;line-height:1.25;
+    background:rgba(74,222,128,.22);color:#bbf7d0;border:1.5px solid rgba(74,222,128,.65)}
+  .feedback.no .fb-verdict{background:rgba(248,113,113,.20);color:#fecaca;border-color:rgba(248,113,113,.65)}
+  .feedback .fb-answer{font-family:"Fredoka","Baloo 2",sans-serif;font-weight:1000;
+    font-size:calc(1.85rem*var(--fb-scale,1));line-height:1.05;letter-spacing:.01em;
+    color:#ffd964;text-shadow:0 2px 0 rgba(122,72,0,.85),0 3px 10px rgba(0,0,0,.55)}
+  .feedback .fb-reward{margin-left:auto;flex:none}
+  .feedback .fb-reward .fb-coins{margin:0;padding:1px 8px;border-width:1.5px;
+    font-size:calc(.72rem*var(--fb-scale,1));font-weight:800;opacity:.92}
+  .feedback .fb-names{margin-top:7px;padding-top:7px;
+    border-top:1px solid rgba(255,233,168,.28)}
+  .feedback .fb-en{font-size:calc(.98rem*var(--fb-scale,1));font-weight:800;line-height:1.35}
+  .feedback .fb-zh{margin-top:2px;font-size:calc(.92rem*var(--fb-scale,1));
+    font-weight:700;line-height:1.35;opacity:.92}
+  .feedback .fb-cue{margin-top:7px;padding:6px 10px;border-radius:11px;
+    background:rgba(255,233,168,.13);border:1px solid rgba(255,233,168,.35);
+    font-size:calc(.88rem*var(--fb-scale,1));font-weight:700;line-height:1.4}
+  .feedback .fb-yours{margin-top:6px;font-size:calc(.85rem*var(--fb-scale,1));
+    font-weight:800;opacity:.85}
+  .feedback .fb-why{margin-top:7px;padding:7px 10px;border-radius:11px;
+    background:rgba(125,211,252,.12);border:1px solid rgba(125,211,252,.35);
+    font-size:calc(.9rem*var(--fb-scale,1));line-height:1.45}
+  .feedback .fb-why-label{display:block;margin-bottom:2px;font-weight:1000;
+    font-size:calc(.82rem*var(--fb-scale,1));color:#bae6fd}
+  .feedback .fb-note{margin-bottom:5px;font-size:calc(.86rem*var(--fb-scale,1));font-weight:800}
+  .feedback .fb-train-line{font-size:calc(.84rem*var(--fb-scale,1));line-height:1.38}
+  /* actions: next is primary, law / scenario secondary */
+  .feedback .fb-actions{align-items:stretch}
+  .feedback .fb-actions .btn{flex:1 1 0;min-height:44px;font-size:.88rem}
+  .feedback .fb-actions .law-btn,.feedback .fb-actions .sc-link-btn{flex:.92 1 0}
+  body.is-playing .feedback .fb-actions .btn:last-child,
+  body.is-sc-boss .feedback .fb-actions .btn:last-child,
+  .feedback .fb-actions .btn:last-child{
+    flex:1.6 1 0;min-height:54px;font-size:1.1rem;font-weight:1000;border-radius:15px}
+  @media(max-height:620px){
+    .feedback .fb-answer{font-size:calc(1.55rem*var(--fb-scale,1))}
+    .feedback .fb-actions .btn{min-height:38px;font-size:.8rem}
+    body.is-playing .feedback .fb-actions .btn:last-child,
+    body.is-sc-boss .feedback .fb-actions .btn:last-child,
+    .feedback .fb-actions .btn:last-child{min-height:46px;font-size:1rem}
+  }
+
+  /* ===== v4.7.34: wrong-feedback fits one screen, one verdict =====
+     Screenshot: the diff-chip comparison row was clipped behind the
+     action buttons (only chip tops visible) and the verdict showed
+     three times (arena pill, charge tab, feedback pill). Fixes:
+     the feedback pill is now the only verdict label (arena/tab show
+     the battle event instead); the redundant "you built" line is
+     merged into the comparison row; comparison sits above the Cue;
+     every feedback size/margin scales with --fb-scale (chips too)
+     and fitFeedbackSheet may shrink further, then .fb-tight trims
+     the fixed chrome and caps a very long Cue/why box with its own
+     scroll so comparison + actions are never clipped. */
+  #feedbackArea .feedback,#scFeedback .feedback{padding:7px 11px 8px}
+  .feedback .fb-peek{min-height:20px;margin-bottom:3px;font-size:.7rem}
+  .feedback .fb-head{gap:7px}
+  .feedback .fb-answer{font-size:calc(1.62rem*var(--fb-scale,1))}
+  .feedback .fb-verdict{font-size:calc(.76rem*var(--fb-scale,1));padding:2px 9px}
+  .feedback .fb-names{margin-top:calc(5px*var(--fb-scale,1));
+    padding-top:calc(5px*var(--fb-scale,1))}
+  .feedback .fb-en{font-size:calc(.94rem*var(--fb-scale,1));line-height:1.3}
+  .feedback .fb-zh{font-size:calc(.88rem*var(--fb-scale,1));line-height:1.3}
+  .feedback .diff-box{margin-top:calc(6px*var(--fb-scale,1));gap:3px 14px}
+  .feedback .diff-row{margin-top:0;gap:4px;
+    font-size:calc(.82rem*var(--fb-scale,1))}
+  .feedback .diff-chip{min-width:calc(23px*var(--fb-scale,1));
+    height:calc(25px*var(--fb-scale,1));padding:0 4px;border-width:2px;
+    font-size:calc(.88rem*var(--fb-scale,1))}
+  .feedback .fb-cue{margin-top:calc(6px*var(--fb-scale,1));
+    padding:calc(5px*var(--fb-scale,1)) 9px;
+    font-size:calc(.85rem*var(--fb-scale,1));line-height:1.35;
+    overflow-wrap:anywhere}
+  .feedback .fb-why{margin-top:calc(6px*var(--fb-scale,1));
+    padding:calc(6px*var(--fb-scale,1)) 9px;
+    font-size:calc(.87rem*var(--fb-scale,1));line-height:1.38;
+    overflow-wrap:anywhere}
+  .feedback .fb-train-line{margin-top:calc(4px*var(--fb-scale,1))}
+  .feedback .fb-actions{margin-top:6px}
+  .feedback .fb-actions .btn{min-height:42px}
+  body.is-playing .feedback .fb-actions .btn:last-child,
+  body.is-sc-boss .feedback .fb-actions .btn:last-child,
+  .feedback .fb-actions .btn:last-child{min-height:50px;font-size:1.05rem}
+  .feedback .fb-blank-hint{margin-top:3px;font-size:.68rem}
+  .feedback.fb-tight .fb-blank-hint{display:none}
+  .feedback.fb-tight .fb-peek{min-height:18px}
+  .feedback.fb-tight .fb-actions .btn{min-height:38px}
+  body.is-playing .feedback.fb-tight .fb-actions .btn:last-child,
+  body.is-sc-boss .feedback.fb-tight .fb-actions .btn:last-child,
+  .feedback.fb-tight .fb-actions .btn:last-child{min-height:44px}
+  .feedback.fb-tight .fb-cue,.feedback.fb-tight .fb-why{
+    max-height:4.6em;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin}
+  @media(max-height:620px){
+    .feedback .fb-answer{font-size:calc(1.42rem*var(--fb-scale,1))}
+    .feedback .fb-actions .btn{min-height:38px}
+    body.is-playing .feedback .fb-actions .btn:last-child,
+    body.is-sc-boss .feedback .fb-actions .btn:last-child,
+    .feedback .fb-actions .btn:last-child{min-height:44px;font-size:1rem}
+  }
 </style>
 </head>
 <body>
@@ -5942,7 +6128,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.28</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.8.0</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -5987,11 +6173,12 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>🎲 主題動畫</span><select id="setIntroLen" onchange="setIntroLen(this.value)" aria-label="入場主題動畫長度"><option value="full">完整（5 秒）</option><option value="short">簡短</option><option value="off">關</option></select></div>
     <div class="set-row"><span>📖 原文語言</span><select id="setLawLang" onchange="setLawLang(this.value)" aria-label="法例原文語言"><option value="both">中英對照（預設）</option><option value="zh">中文</option><option value="en">英文</option></select></div>
     <div class="set-row"><span>📳 震動回饋</span><label class="set-check"><input type="checkbox" id="setVibrate" onchange="setVibrate(this.checked)"> 開</label></div>
+    <div class="set-row"><span>🧩 砌滿自動提交</span><label class="set-check"><input type="checkbox" id="setAutoSubmit" onchange="setAutoSubmit(this.checked)"> 開</label></div>
     <div class="set-row set-nick-row"><span>🐾 訓練員名稱</span><span class="nick-edit"><input type="text" id="setNickname" class="nick-input" maxlength="24" placeholder="未設定" aria-label="訓練員名稱" autocomplete="off"><button type="button" class="btn btn-ghost btn-sm" onclick="saveNicknameFromSettings()">儲存</button></span></div>
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
     <p class="set-note">音樂跟 checkpoint 場景變，Boss 戰加速。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.7.28<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.8.0<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <p class="set-note set-note-tiny">💾 紀錄只存喺呢條連結／呢部裝置，兩條連結（Muse 同主畫面版）嘅進度唔互通，唔好撈亂用。</p>
@@ -6959,7 +7146,7 @@ function tileAnswerOf(q){ return q.a || String(q.n).replace(/\.$/, ""); }
    Looking a provision up mid-question (全條例總覽 / topic overview /
    original text) marks that question looked-up: a correct answer then
    earns no score, coins, exp or mastery — it is practice only. */
-var APP_VERSION = "4.7.28";
+var APP_VERSION = "4.8.0";
 var ELEMENTS = {
   grass:{ icon:"🌿", name:"草屬性", cls:"el-grass", beats:"water" },
   fire:{ icon:"🔥", name:"火屬性", cls:"el-fire", beats:"grass" },
@@ -7125,6 +7312,7 @@ function buildTilePool(q){
   return pool;
 }
 function renderTileArea(q){
+  tileAutoToken++;
   G.tileAnswer = tileAnswerOf(q);
   G.tilePool = buildTilePool(q);
   G.tileBuilt = [];
@@ -7169,7 +7357,7 @@ function paintTiles(animate){
         '<button type="button" class="btn btn-ghost tile-clear" onclick="tileClear()"' + (G.tileBuilt.length && !G.answered ? "" : " disabled") + '>🧹 清除</button>' +
         '<button type="button" class="btn btn-play tile-submit" onclick="tileSubmit()"' + (full && !G.answered ? "" : " disabled") + '>' + (full ? "⚔️ 蓄力完成 · 出招 " + esc(tilePrefixOf(TOPIC, G.currentQ)) + esc(tileBuiltString()) : "✅ 提交") + '</button>' +
       '</div>' +
-      '<p class="tile-hint">🧩 砌磚蓄力 · 砌滿出招攻擊 · 撳格仔拎走</p>' +
+      '<p class="tile-hint">🧩 砌磚蓄力 · ' + (autoSubmitOn() ? "砌滿自動出招" : "砌滿撳出招提交") + ' · 撳格仔拎走</p>' +
     '</div>';
   moveSlotsToCloud("slotCloud", area);
   syncTileCharge();
@@ -7243,7 +7431,7 @@ function syncSpellCard(mode){
     (isBoss && shield ? " · 🛡️" : "");
   var txt = $(sc ? "scSpellChargeTxt" : "spellChargeTxt");
   if(txt) txt.textContent = answered
-    ? (ok ? (lookedUp ? "練習完成" : (isBoss && shield ? "護盾裂開 🛡️" : "答啱 ⚔️")) : "答錯咗")
+    ? (ok ? (lookedUp ? "練習完成" : (isBoss && shield ? "護盾裂開 🛡️" : "⚔️ 命中！")) : "砌磚蓄力 100%")
     : p >= 1 ? "蓄力完成 ⚔️" : "砌磚蓄力 " + Math.round(p * 100) + "%";
   /* v4.7.7: energy bar cancelled (bar + 能量 x/y + lightning coin
      removed). Tile-charge still reads from the pet glow, the 蓄力%
@@ -7387,6 +7575,24 @@ function releaseTileCharge(ok, mode){
     if(token === (sc ? scTileChargeToken : tileChargeToken)) pf.classList.remove("charge-fizzle");
   }, 600);
 }
+/* v4.7.30: press feedback + auto-submit. tilePressFeedback() is the
+   haptic tick (vibrate() respects the 震動 setting and no-ops where
+   the API is missing, e.g. iOS) plus an immediate visual flash on
+   the tile face and the slot it fills, so iPhone players still feel
+   the tap. When the last slot fills, the answer auto-submits after
+   a short beat so the final tile is seen landing; removing a tile
+   or clearing inside that beat cancels it (token bump), and the
+   出招 button still submits instantly if tapped first. v4.7.30:
+   gated by the 砌滿自動提交 setting (default on) — off waits for a
+   manual 出招 tap. */
+var tileAutoToken = 0;
+var scTileAutoToken = 0;
+function tilePressFlash(el){
+  if(!el || reducedMotion()) return;
+  el.classList.remove("tile-press-flash"); void el.offsetWidth;
+  el.classList.add("tile-press-flash");
+  setTimeout(function(){ el.classList.remove("tile-press-flash"); }, 240);
+}
 function tileTap(idx){
   if(G.answered || !G.currentQ || G.walking) return;
   if(G.tileBuilt.length >= G.tileAnswer.length) return;
@@ -7400,13 +7606,28 @@ function tileTap(idx){
   var to = tileCenterOf(slotsBefore[slotIdx]);
   G.tileBuilt.push(idx);
   paintTiles();
+  vibrate(12);
+  tilePressFlash(document.querySelector('#tileArea .tile-btn[data-tile="' + idx + '"]'));
   flyTileSpark(from, to, 0);
   popTileEl(document.querySelector('#tileArea .tile-btn[data-tile="' + idx + '"]'), "tile-used-pop", 0);
   var slotsAfter = document.querySelectorAll("#slotCloud .tile-slot");
+  tilePressFlash(slotsAfter[slotIdx]);
   popTileEl(slotsAfter[slotIdx], "slot-pop", 240);
+  var autoToken = ++tileAutoToken;
+  if(autoSubmitOn() && G.tileBuilt.length >= G.tileAnswer.length){
+    var autoQ = G.currentQ;
+    setTimeout(function(){
+      if(autoToken !== tileAutoToken || !autoSubmitOn()) return;
+      if(G.answered || G.walking || G.currentQ !== autoQ) return;
+      if(G.tileBuilt.length < G.tileAnswer.length) return;
+      tileSubmit();
+    }, 380);
+  }
 }
 function tileRemove(slotIdx){
   if(G.answered || slotIdx < 0 || slotIdx >= G.tileBuilt.length) return;
+  tileAutoToken++;
+  vibrate(8);
   /* Reverse link: the spark flies back from the slot to its tile and
      the hero's charge dims a step (synced by paintTiles). */
   var tileIdx = G.tileBuilt[slotIdx];
@@ -7422,6 +7643,8 @@ function tileRemove(slotIdx){
 }
 function tileClear(){
   if(G.answered || !G.tileBuilt.length) return;
+  tileAutoToken++;
+  vibrate(8);
   /* Quick reverse of every placed tile, staggered, while the hero's
      charge resets (synced by paintTiles). */
   var slotsBefore = document.querySelectorAll("#slotCloud .tile-slot");
@@ -7443,6 +7666,7 @@ function tileClear(){
 }
 function tileSubmit(){
   if(G.answered || !G.currentQ || G.walking) return;
+  tileAutoToken++;
   if(G.tileBuilt.length < G.tileAnswer.length) return;
   var built = tileBuiltString();
   /* Release the built-up charge into the existing battle animation:
@@ -8510,13 +8734,212 @@ var BOSSES_CAP32D = [
   {name:"幻彩全息龍王", en:"Hologram Dragon", emoji:"🐲", color:"#67e8f9", boss:true}
 ];
 var PAWN_SVG_CAP32D = '<svg viewBox="0 0 40 46" width="100%" height="100%" aria-hidden="true"><rect x="8" y="12" width="24" height="20" rx="7" fill="#1e1033" stroke="#22d3ee" stroke-width="2.4"/><circle cx="15" cy="22" r="3" fill="#22d3ee"/><circle cx="25" cy="22" r="3" fill="#f0abfc"/><path d="M20 12 V5 M14 5 h12" stroke="#db2777" stroke-width="2.4" stroke-linecap="round"/><rect x="14" y="34" width="12" height="4" rx="2" fill="#db2777"/><ellipse cx="20" cy="43" rx="15" ry="2.6" fill="#22d3ee" opacity="0.55"/></svg>';
+/* ===== v4.8.0: 12 new random themes (18 total) =====
+   沙漠遺跡/冰雪王國/火山熔岩島/蘑菇村莊/東方仙境/馬戲嘉年華/
+   恐龍世界/海盜寶島/糖果王國/中世紀城堡/櫻花神社/萬聖夜鎮.
+   Each: painted bg + 12 monsters (preview dex roster); Bosses reuse
+   the same art with crown + shield, like the original themes. */
+var MONSTERS_DESERT = [
+  {"name": "木乃伊貓", "en": "Mummy Cat", "emoji": "🐱", "color": "#e8dcc0", "bg": "radial-gradient(circle at 32% 28%,#f5efe3,#978f7d 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "法老獅王", "en": "Pharaoh Lion", "emoji": "🦁", "color": "#f2c14e", "bg": "radial-gradient(circle at 32% 28%,#f9e3af,#9d7d33 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "虹翼聖甲蟲", "en": "Rainbow Scarab", "emoji": "🪲", "color": "#67e8f9", "bg": "radial-gradient(circle at 32% 28%,#bbf5fc,#4397a2 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "探險沙狐", "en": "Desert Fox Explorer", "emoji": "🦊", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "眼鏡蛇祭司", "en": "Cobra Priest", "emoji": "🐍", "color": "#2dd4bf", "bg": "radial-gradient(circle at 32% 28%,#a0ece2,#1d8a7c 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "駱駝商人", "en": "Camel Merchant", "emoji": "🐪", "color": "#e7c08a", "bg": "radial-gradient(circle at 32% 28%,#f4e3ca,#967d5a 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "沙蠍武士", "en": "Sand Scorpion Warrior", "emoji": "🦂", "color": "#f97316", "bg": "radial-gradient(circle at 32% 28%,#fcc096,#a24b0e 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "禿鷹守衛", "en": "Vulture Guard", "emoji": "🦅", "color": "#d6c7b2", "bg": "radial-gradient(circle at 32% 28%,#ede6dc,#8b8174 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "掘金沙鼠", "en": "Gold Mouse Miner", "emoji": "🐭", "color": "#fcd34d", "bg": "radial-gradient(circle at 32% 28%,#feebaf,#a48932 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "蜥蜴石匠", "en": "Lizard Stonemason", "emoji": "🦎", "color": "#84cc16", "bg": "radial-gradient(circle at 32% 28%,#c8e896,#56850e 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "胡狼守墓者", "en": "Jackal Tomb Guardian", "emoji": "🐺", "color": "#f5b921", "bg": "radial-gradient(circle at 32% 28%,#fae09b,#9f7815 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "綠洲河馬", "en": "Oasis Hippo", "emoji": "🦛", "color": "#c084fc", "bg": "radial-gradient(circle at 32% 28%,#e3c8fe,#7d56a4 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_DESERT = [{"name": "巨型法老獅王", "en": "Pharaoh Lion", "emoji": "🦁", "color": "#f2c14e", "boss": true}, {"name": "傳說眼鏡蛇祭司", "en": "Cobra Priest", "emoji": "🐍", "color": "#2dd4bf", "boss": true}, {"name": "暗黑禿鷹守衛", "en": "Vulture Guard", "emoji": "🦅", "color": "#d6c7b2", "boss": true}, {"name": "黃金胡狼守墓者", "en": "Jackal Tomb Guardian", "emoji": "🐺", "color": "#f5b921", "boss": true}, {"name": "狂暴法老獅王", "en": "Pharaoh Lion", "emoji": "🦁", "color": "#f2c14e", "boss": true}, {"name": "遠古眼鏡蛇祭司", "en": "Cobra Priest", "emoji": "🐍", "color": "#2dd4bf", "boss": true}, {"name": "幻彩禿鷹守衛", "en": "Vulture Guard", "emoji": "🦅", "color": "#d6c7b2", "boss": true}, {"name": "終極胡狼守墓者", "en": "Jackal Tomb Guardian", "emoji": "🐺", "color": "#f5b921", "boss": true}];
+var MONSTERS_ICE = [
+  {"name": "企鵝騎士", "en": "Penguin Knight", "emoji": "🐧", "color": "#93c5fd", "bg": "radial-gradient(circle at 32% 28%,#cee5fe,#6080a4 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "北極熊王", "en": "Polar Bear King", "emoji": "🐻‍❄️", "color": "#f8fafc", "bg": "radial-gradient(circle at 32% 28%,#fcfdfe,#a1a2a4 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "冰晶小龍", "en": "Ice Crystal Dragon", "emoji": "🐲", "color": "#7dd3fc", "bg": "radial-gradient(circle at 32% 28%,#c4ebfe,#5189a4 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "雪鴞法師", "en": "Snow Owl Mage", "emoji": "🦉", "color": "#a5b4fc", "bg": "radial-gradient(circle at 32% 28%,#d6ddfe,#6b75a4 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "海豹滑冰手", "en": "Seal Skater", "emoji": "🦭", "color": "#cbd5e1", "bg": "radial-gradient(circle at 32% 28%,#e8ecf2,#848a92 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "馴鹿雪橇手", "en": "Reindeer Sledder", "emoji": "🦌", "color": "#d9a066", "bg": "radial-gradient(circle at 32% 28%,#eed4ba,#8d6842 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "北極狐公主", "en": "Arctic Fox Princess", "emoji": "🦊", "color": "#fbcfe8", "bg": "radial-gradient(circle at 32% 28%,#fde9f5,#a38797 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "雪兔弓手", "en": "Snow Bunny Archer", "emoji": "🐰", "color": "#5eead4", "bg": "radial-gradient(circle at 32% 28%,#b7f6ec,#3d988a 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "海象長老", "en": "Walrus Elder", "emoji": "🦭", "color": "#b08968", "bg": "radial-gradient(circle at 32% 28%,#dbcabb,#725944 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "冰狼獵手", "en": "Ice Wolf Hunter", "emoji": "🐺", "color": "#94a3b8", "bg": "radial-gradient(circle at 32% 28%,#cfd6df,#606a78 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "雪貂信使", "en": "Ferret Messenger", "emoji": "🦦", "color": "#fca5a5", "bg": "radial-gradient(circle at 32% 28%,#fed6d6,#a46b6b 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "麝牛壯漢", "en": "Musk Ox Strongman", "emoji": "🐂", "color": "#a16207", "bg": "radial-gradient(circle at 32% 28%,#d5b88f,#694005 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_ICE = [{"name": "巨型北極熊王", "en": "Polar Bear King", "emoji": "🐻‍❄️", "color": "#f8fafc", "boss": true}, {"name": "傳說海豹滑冰手", "en": "Seal Skater", "emoji": "🦭", "color": "#cbd5e1", "boss": true}, {"name": "暗黑雪兔弓手", "en": "Snow Bunny Archer", "emoji": "🐰", "color": "#5eead4", "boss": true}, {"name": "黃金雪貂信使", "en": "Ferret Messenger", "emoji": "🦦", "color": "#fca5a5", "boss": true}, {"name": "狂暴北極熊王", "en": "Polar Bear King", "emoji": "🐻‍❄️", "color": "#f8fafc", "boss": true}, {"name": "遠古海豹滑冰手", "en": "Seal Skater", "emoji": "🦭", "color": "#cbd5e1", "boss": true}, {"name": "幻彩雪兔弓手", "en": "Snow Bunny Archer", "emoji": "🐰", "color": "#5eead4", "boss": true}, {"name": "終極雪貂信使", "en": "Ferret Messenger", "emoji": "🦦", "color": "#fca5a5", "boss": true}];
+var MONSTERS_VOLCANO = [
+  {"name": "熔岩蜥蜴", "en": "Lava Lizard", "emoji": "🦎", "color": "#f87171", "bg": "radial-gradient(circle at 32% 28%,#fcbfbf,#a14949 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "岩漿巨人", "en": "Magma Giant", "emoji": "🗿", "color": "#78716c", "bg": "radial-gradient(circle at 32% 28%,#c2bfbd,#4e4946 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "火鳳凰", "en": "Fire Phoenix", "emoji": "🐦‍🔥", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "熔岩龜", "en": "Volcano Turtle", "emoji": "🐢", "color": "#a3e635", "bg": "radial-gradient(circle at 32% 28%,#d6f4a4,#6a9622 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "火山蝙蝠", "en": "Volcano Bat", "emoji": "🦇", "color": "#c084fc", "bg": "radial-gradient(circle at 32% 28%,#e3c8fe,#7d56a4 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "灰燼狐", "en": "Ash Fox", "emoji": "🦊", "color": "#d6d3d1", "bg": "radial-gradient(circle at 32% 28%,#edebea,#8b8988 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "黑曜石蠍", "en": "Obsidian Scorpion", "emoji": "🦂", "color": "#57534e", "bg": "radial-gradient(circle at 32% 28%,#b3b2af,#393633 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "火山羊", "en": "Volcano Goat", "emoji": "🐐", "color": "#44403c", "bg": "radial-gradient(circle at 32% 28%,#aba9a7,#2c2a27 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "熔火螃蟹", "en": "Molten Crab", "emoji": "🦀", "color": "#ef4444", "bg": "radial-gradient(circle at 32% 28%,#f8abab,#9b2c2c 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "煙霧貓頭鷹", "en": "Smoke Owl", "emoji": "🦉", "color": "#a8a29e", "bg": "radial-gradient(circle at 32% 28%,#d8d5d3,#6d6967 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "火蠑螈巫師", "en": "Salamander Wizard", "emoji": "🦎", "color": "#fdba74", "bg": "radial-gradient(circle at 32% 28%,#fee0c0,#a4794b 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "玄武岩犀牛", "en": "Basalt Rhino", "emoji": "🦏", "color": "#6b7280", "bg": "radial-gradient(circle at 32% 28%,#bcc0c6,#464a53 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_VOLCANO = [{"name": "巨型岩漿巨人", "en": "Magma Giant", "emoji": "🗿", "color": "#78716c", "boss": true}, {"name": "傳說火山蝙蝠", "en": "Volcano Bat", "emoji": "🦇", "color": "#c084fc", "boss": true}, {"name": "暗黑火山羊", "en": "Volcano Goat", "emoji": "🐐", "color": "#44403c", "boss": true}, {"name": "黃金火蠑螈巫師", "en": "Salamander Wizard", "emoji": "🦎", "color": "#fdba74", "boss": true}, {"name": "狂暴岩漿巨人", "en": "Magma Giant", "emoji": "🗿", "color": "#78716c", "boss": true}, {"name": "遠古火山蝙蝠", "en": "Volcano Bat", "emoji": "🦇", "color": "#c084fc", "boss": true}, {"name": "幻彩火山羊", "en": "Volcano Goat", "emoji": "🐐", "color": "#44403c", "boss": true}, {"name": "終極火蠑螈巫師", "en": "Salamander Wizard", "emoji": "🦎", "color": "#fdba74", "boss": true}];
+var MONSTERS_MUSHROOM = [
+  {"name": "蘑菇精靈", "en": "Mushroom Fairy", "emoji": "🧚", "color": "#fda4af", "bg": "radial-gradient(circle at 32% 28%,#fed6db,#a46b72 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "蝸牛騎士", "en": "Snail Knight", "emoji": "🐌", "color": "#d9b38c", "bg": "radial-gradient(circle at 32% 28%,#eeddcb,#8d745b 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "螢火蟲燈手", "en": "Firefly Lantern Keeper", "emoji": "🪲", "color": "#fde047", "bg": "radial-gradient(circle at 32% 28%,#fef1ac,#a4922e 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "蘑菇長老", "en": "Mushroom Elder", "emoji": "🍄", "color": "#fca5a5", "bg": "radial-gradient(circle at 32% 28%,#fed6d6,#a46b6b 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "青蛙郵差", "en": "Frog Postman", "emoji": "🐸", "color": "#4ade80", "bg": "radial-gradient(circle at 32% 28%,#aef0c6,#309053 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "瓢蟲裁縫", "en": "Ladybug Tailor", "emoji": "🐞", "color": "#f87171", "bg": "radial-gradient(circle at 32% 28%,#fcbfbf,#a14949 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "刺蝟麵包師", "en": "Hedgehog Baker", "emoji": "🦔", "color": "#d9a066", "bg": "radial-gradient(circle at 32% 28%,#eed4ba,#8d6842 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "松鼠採菇手", "en": "Squirrel Mushroom Picker", "emoji": "🐿️", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "螢光蛾舞者", "en": "Glow Moth Dancer", "emoji": "🦋", "color": "#c4b5fd", "bg": "radial-gradient(circle at 32% 28%,#e4defe,#7f76a4 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "田鼠農夫", "en": "Vole Farmer", "emoji": "🐭", "color": "#a3d97e", "bg": "radial-gradient(circle at 32% 28%,#d6eec5,#6a8d52 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "蜜蜂養蜂人", "en": "Bee Beekeeper", "emoji": "🐝", "color": "#facc15", "bg": "radial-gradient(circle at 32% 28%,#fde896,#a2850e 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "蜘蛛織匠", "en": "Spider Weaver", "emoji": "🕷️", "color": "#c084fc", "bg": "radial-gradient(circle at 32% 28%,#e3c8fe,#7d56a4 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_MUSHROOM = [{"name": "巨型蝸牛騎士", "en": "Snail Knight", "emoji": "🐌", "color": "#d9b38c", "boss": true}, {"name": "傳說青蛙郵差", "en": "Frog Postman", "emoji": "🐸", "color": "#4ade80", "boss": true}, {"name": "暗黑松鼠採菇手", "en": "Squirrel Mushroom Picker", "emoji": "🐿️", "color": "#fb923c", "boss": true}, {"name": "黃金蜜蜂養蜂人", "en": "Bee Beekeeper", "emoji": "🐝", "color": "#facc15", "boss": true}, {"name": "狂暴蝸牛騎士", "en": "Snail Knight", "emoji": "🐌", "color": "#d9b38c", "boss": true}, {"name": "遠古青蛙郵差", "en": "Frog Postman", "emoji": "🐸", "color": "#4ade80", "boss": true}, {"name": "幻彩松鼠採菇手", "en": "Squirrel Mushroom Picker", "emoji": "🐿️", "color": "#fb923c", "boss": true}, {"name": "終極蜜蜂養蜂人", "en": "Bee Beekeeper", "emoji": "🐝", "color": "#facc15", "boss": true}];
+var MONSTERS_ORIENT = [
+  {"name": "仙鶴劍客", "en": "Crane Swordsman", "emoji": "🦩", "color": "#f8fafc", "bg": "radial-gradient(circle at 32% 28%,#fcfdfe,#a1a2a4 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "麒麟瑞獸", "en": "Qilin", "emoji": "🦄", "color": "#2dd4bf", "bg": "radial-gradient(circle at 32% 28%,#a0ece2,#1d8a7c 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "九尾狐仙", "en": "Nine-tailed Fox Immortal", "emoji": "🦊", "color": "#fda4af", "bg": "radial-gradient(circle at 32% 28%,#fed6db,#a46b72 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "竹葉小獸", "en": "Bamboo Leaf Beast", "emoji": "🐼", "color": "#86efac", "bg": "radial-gradient(circle at 32% 28%,#c9f8da,#579b70 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "白虎道士", "en": "White Tiger Taoist", "emoji": "🐯", "color": "#f5f5f4", "bg": "radial-gradient(circle at 32% 28%,#fafafa,#9f9f9f 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "青龍幼龍", "en": "Azure Dragon Whelp", "emoji": "🐲", "color": "#38bdf8", "bg": "radial-gradient(circle at 32% 28%,#a5e1fc,#247ba1 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "玄龜長老", "en": "Black Tortoise Elder", "emoji": "🐢", "color": "#5f7a5a", "bg": "radial-gradient(circle at 32% 28%,#b7c3b5,#3e4f3a 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "朱雀歌姬", "en": "Vermilion Bird Songstress", "emoji": "🐦", "color": "#f87171", "bg": "radial-gradient(circle at 32% 28%,#fcbfbf,#a14949 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "熊貓茶師", "en": "Panda Tea Master", "emoji": "🐼", "color": "#e7e5e4", "bg": "radial-gradient(circle at 32% 28%,#f4f3f3,#969594 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "金鯉仙子", "en": "Golden Koi Fairy", "emoji": "🐠", "color": "#fdba74", "bg": "radial-gradient(circle at 32% 28%,#fee0c0,#a4794b 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "玉兔藥師", "en": "Jade Rabbit Herbalist", "emoji": "🐰", "color": "#bbf7d0", "bg": "radial-gradient(circle at 32% 28%,#e0fbea,#7aa187 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "鹿仙童子", "en": "Deer Immortal Child", "emoji": "🦌", "color": "#fcd9a8", "bg": "radial-gradient(circle at 32% 28%,#feeed8,#a48d6d 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_ORIENT = [{"name": "巨型麒麟瑞獸", "en": "Qilin", "emoji": "🦄", "color": "#2dd4bf", "boss": true}, {"name": "傳說白虎道士", "en": "White Tiger Taoist", "emoji": "🐯", "color": "#f5f5f4", "boss": true}, {"name": "暗黑朱雀歌姬", "en": "Vermilion Bird Songstress", "emoji": "🐦", "color": "#f87171", "boss": true}, {"name": "黃金玉兔藥師", "en": "Jade Rabbit Herbalist", "emoji": "🐰", "color": "#bbf7d0", "boss": true}, {"name": "狂暴麒麟瑞獸", "en": "Qilin", "emoji": "🦄", "color": "#2dd4bf", "boss": true}, {"name": "遠古白虎道士", "en": "White Tiger Taoist", "emoji": "🐯", "color": "#f5f5f4", "boss": true}, {"name": "幻彩朱雀歌姬", "en": "Vermilion Bird Songstress", "emoji": "🐦", "color": "#f87171", "boss": true}, {"name": "終極玉兔藥師", "en": "Jade Rabbit Herbalist", "emoji": "🐰", "color": "#bbf7d0", "boss": true}];
+var MONSTERS_CIRCUS = [
+  {"name": "小丑猴", "en": "Clown Monkey", "emoji": "🐵", "color": "#f9a8d4", "bg": "radial-gradient(circle at 32% 28%,#fcd8ec,#a26d8a 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "獅子團長", "en": "Lion Ringmaster", "emoji": "🦁", "color": "#f2c14e", "bg": "radial-gradient(circle at 32% 28%,#f9e3af,#9d7d33 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "魔術兔", "en": "Magician Bunny", "emoji": "🐰", "color": "#c4b5fd", "bg": "radial-gradient(circle at 32% 28%,#e4defe,#7f76a4 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "空中松鼠", "en": "Aerial Squirrel", "emoji": "🐿️", "color": "#5eead4", "bg": "radial-gradient(circle at 32% 28%,#b7f6ec,#3d988a 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "大象大力士", "en": "Elephant Strongman", "emoji": "🐘", "color": "#cbd5e1", "bg": "radial-gradient(circle at 32% 28%,#e8ecf2,#848a92 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "雜耍浣熊", "en": "Juggling Raccoon", "emoji": "🦝", "color": "#a8a29e", "bg": "radial-gradient(circle at 32% 28%,#d8d5d3,#6d6967 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "馬戲海豹", "en": "Circus Seal", "emoji": "🦭", "color": "#93c5fd", "bg": "radial-gradient(circle at 32% 28%,#cee5fe,#6080a4 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "小丑豬", "en": "Clown Pig", "emoji": "🐷", "color": "#fbcfe8", "bg": "radial-gradient(circle at 32% 28%,#fde9f5,#a38797 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "飛刀鼬", "en": "Knife-throwing Weasel", "emoji": "🦦", "color": "#d9a066", "bg": "radial-gradient(circle at 32% 28%,#eed4ba,#8d6842 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "馴獸老虎", "en": "Circus Tiger", "emoji": "🐯", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "氣球鸚鵡", "en": "Balloon Parrot", "emoji": "🦜", "color": "#4ade80", "bg": "radial-gradient(circle at 32% 28%,#aef0c6,#309053 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "鼓手河馬", "en": "Drummer Hippo", "emoji": "🦛", "color": "#c084fc", "bg": "radial-gradient(circle at 32% 28%,#e3c8fe,#7d56a4 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_CIRCUS = [{"name": "巨型獅子團長", "en": "Lion Ringmaster", "emoji": "🦁", "color": "#f2c14e", "boss": true}, {"name": "傳說大象大力士", "en": "Elephant Strongman", "emoji": "🐘", "color": "#cbd5e1", "boss": true}, {"name": "暗黑小丑豬", "en": "Clown Pig", "emoji": "🐷", "color": "#fbcfe8", "boss": true}, {"name": "黃金氣球鸚鵡", "en": "Balloon Parrot", "emoji": "🦜", "color": "#4ade80", "boss": true}, {"name": "狂暴獅子團長", "en": "Lion Ringmaster", "emoji": "🦁", "color": "#f2c14e", "boss": true}, {"name": "遠古大象大力士", "en": "Elephant Strongman", "emoji": "🐘", "color": "#cbd5e1", "boss": true}, {"name": "幻彩小丑豬", "en": "Clown Pig", "emoji": "🐷", "color": "#fbcfe8", "boss": true}, {"name": "終極氣球鸚鵡", "en": "Balloon Parrot", "emoji": "🦜", "color": "#4ade80", "boss": true}];
+var MONSTERS_DINO = [
+  {"name": "暴龍探險家", "en": "T-Rex Explorer", "emoji": "🦖", "color": "#4ade80", "bg": "radial-gradient(circle at 32% 28%,#aef0c6,#309053 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "三角龍守衛", "en": "Triceratops Guard", "emoji": "🦕", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "翼龍飛行員", "en": "Pterosaur Pilot", "emoji": "🦅", "color": "#c084fc", "bg": "radial-gradient(circle at 32% 28%,#e3c8fe,#7d56a4 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "甲龍工匠", "en": "Ankylosaurus Craftsman", "emoji": "🦕", "color": "#2dd4bf", "bg": "radial-gradient(circle at 32% 28%,#a0ece2,#1d8a7c 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "劍龍武士", "en": "Stegosaurus Samurai", "emoji": "🦕", "color": "#60a5fa", "bg": "radial-gradient(circle at 32% 28%,#b7d6fd,#3e6ba2 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "迅猛龍獵手", "en": "Velociraptor Hunter", "emoji": "🦖", "color": "#f87171", "bg": "radial-gradient(circle at 32% 28%,#fcbfbf,#a14949 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "梁龍瞭望員", "en": "Diplodocus Lookout", "emoji": "🦕", "color": "#a3d97e", "bg": "radial-gradient(circle at 32% 28%,#d6eec5,#6a8d52 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "副櫛龍樂手", "en": "Parasaurolophus Musician", "emoji": "🦕", "color": "#f9a8d4", "bg": "radial-gradient(circle at 32% 28%,#fcd8ec,#a26d8a 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "厚頭龍拳手", "en": "Pachycephalosaurus Boxer", "emoji": "🦖", "color": "#a8a29e", "bg": "radial-gradient(circle at 32% 28%,#d8d5d3,#6d6967 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "滄龍漁夫", "en": "Mosasaurus Fisher", "emoji": "🦈", "color": "#38bdf8", "bg": "radial-gradient(circle at 32% 28%,#a5e1fc,#247ba1 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "始祖鳥信使", "en": "Archaeopteryx Messenger", "emoji": "🐦", "color": "#fcd9a8", "bg": "radial-gradient(circle at 32% 28%,#feeed8,#a48d6d 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "恐爪龍廚師", "en": "Deinonychus Chef", "emoji": "🦖", "color": "#e7c08a", "bg": "radial-gradient(circle at 32% 28%,#f4e3ca,#967d5a 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_DINO = [{"name": "巨型三角龍守衛", "en": "Triceratops Guard", "emoji": "🦕", "color": "#fb923c", "boss": true}, {"name": "傳說劍龍武士", "en": "Stegosaurus Samurai", "emoji": "🦕", "color": "#60a5fa", "boss": true}, {"name": "暗黑副櫛龍樂手", "en": "Parasaurolophus Musician", "emoji": "🦕", "color": "#f9a8d4", "boss": true}, {"name": "黃金始祖鳥信使", "en": "Archaeopteryx Messenger", "emoji": "🐦", "color": "#fcd9a8", "boss": true}, {"name": "狂暴三角龍守衛", "en": "Triceratops Guard", "emoji": "🦕", "color": "#fb923c", "boss": true}, {"name": "遠古劍龍武士", "en": "Stegosaurus Samurai", "emoji": "🦕", "color": "#60a5fa", "boss": true}, {"name": "幻彩副櫛龍樂手", "en": "Parasaurolophus Musician", "emoji": "🦕", "color": "#f9a8d4", "boss": true}, {"name": "終極始祖鳥信使", "en": "Archaeopteryx Messenger", "emoji": "🐦", "color": "#fcd9a8", "boss": true}];
+var MONSTERS_PIRATE = [
+  {"name": "鸚鵡船長", "en": "Parrot Captain", "emoji": "🦜", "color": "#f87171", "bg": "radial-gradient(circle at 32% 28%,#fcbfbf,#a14949 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "章魚水手", "en": "Octopus Sailor", "emoji": "🐙", "color": "#c084fc", "bg": "radial-gradient(circle at 32% 28%,#e3c8fe,#7d56a4 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "鯊魚劍客", "en": "Shark Swordsman", "emoji": "🦈", "color": "#94a3b8", "bg": "radial-gradient(circle at 32% 28%,#cfd6df,#606a78 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "海龜領航員", "en": "Sea Turtle Navigator", "emoji": "🐢", "color": "#4ade80", "bg": "radial-gradient(circle at 32% 28%,#aef0c6,#309053 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "螃蟹炮手", "en": "Crab Cannoneer", "emoji": "🦀", "color": "#ef4444", "bg": "radial-gradient(circle at 32% 28%,#f8abab,#9b2c2c 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "海馬信使", "en": "Seahorse Messenger", "emoji": "🐠", "color": "#facc15", "bg": "radial-gradient(circle at 32% 28%,#fde896,#a2850e 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "水母燈手", "en": "Jellyfish Lantern Keeper", "emoji": "🪼", "color": "#f9a8d4", "bg": "radial-gradient(circle at 32% 28%,#fcd8ec,#a26d8a 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "海鷗瞭望員", "en": "Seagull Lookout", "emoji": "🐧", "color": "#e2e8f0", "bg": "radial-gradient(circle at 32% 28%,#f2f5f8,#93979c 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "河豚廚師", "en": "Pufferfish Chef", "emoji": "🐡", "color": "#fde68a", "bg": "radial-gradient(circle at 32% 28%,#fef4ca,#a4965a 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "鱷魚大副", "en": "Crocodile First Mate", "emoji": "🐊", "color": "#65a30d", "bg": "radial-gradient(circle at 32% 28%,#bad692,#426a08 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "海獺尋寶者", "en": "Otter Treasure Hunter", "emoji": "🦦", "color": "#b08968", "bg": "radial-gradient(circle at 32% 28%,#dbcabb,#725944 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "電鰻燈手", "en": "Electric Eel Lamp Keeper", "emoji": "🐍", "color": "#60a5fa", "bg": "radial-gradient(circle at 32% 28%,#b7d6fd,#3e6ba2 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_PIRATE = [{"name": "巨型章魚水手", "en": "Octopus Sailor", "emoji": "🐙", "color": "#c084fc", "boss": true}, {"name": "傳說螃蟹炮手", "en": "Crab Cannoneer", "emoji": "🦀", "color": "#ef4444", "boss": true}, {"name": "暗黑海鷗瞭望員", "en": "Seagull Lookout", "emoji": "🐧", "color": "#e2e8f0", "boss": true}, {"name": "黃金海獺尋寶者", "en": "Otter Treasure Hunter", "emoji": "🦦", "color": "#b08968", "boss": true}, {"name": "狂暴章魚水手", "en": "Octopus Sailor", "emoji": "🐙", "color": "#c084fc", "boss": true}, {"name": "遠古螃蟹炮手", "en": "Crab Cannoneer", "emoji": "🦀", "color": "#ef4444", "boss": true}, {"name": "幻彩海鷗瞭望員", "en": "Seagull Lookout", "emoji": "🐧", "color": "#e2e8f0", "boss": true}, {"name": "終極海獺尋寶者", "en": "Otter Treasure Hunter", "emoji": "🦦", "color": "#b08968", "boss": true}];
+var MONSTERS_CANDY = [
+  {"name": "薑餅騎士", "en": "Gingerbread Knight", "emoji": "🍪", "color": "#d9a066", "bg": "radial-gradient(circle at 32% 28%,#eed4ba,#8d6842 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "棉花糖羊", "en": "Cotton Candy Sheep", "emoji": "🐑", "color": "#fbcfe8", "bg": "radial-gradient(circle at 32% 28%,#fde9f5,#a38797 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "棒棒糖精靈", "en": "Lollipop Fairy", "emoji": "🧚", "color": "#f9a8d4", "bg": "radial-gradient(circle at 32% 28%,#fcd8ec,#a26d8a 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "草莓兔", "en": "Strawberry Bunny", "emoji": "🐰", "color": "#fda4af", "bg": "radial-gradient(circle at 32% 28%,#fed6db,#a46b72 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "巧克力熊", "en": "Chocolate Bear", "emoji": "🐻", "color": "#b08968", "bg": "radial-gradient(circle at 32% 28%,#dbcabb,#725944 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "薄荷貓", "en": "Mint Cat", "emoji": "🐱", "color": "#6ee7b7", "bg": "radial-gradient(circle at 32% 28%,#bef4df,#489677 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "檸檬鳥", "en": "Lemon Bird", "emoji": "🐤", "color": "#fde047", "bg": "radial-gradient(circle at 32% 28%,#fef1ac,#a4922e 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "葡萄狐", "en": "Grape Fox", "emoji": "🦊", "color": "#a78bfa", "bg": "radial-gradient(circle at 32% 28%,#d7cbfd,#6d5aa2 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "蜜桃豬", "en": "Peach Pig", "emoji": "🐷", "color": "#fbcfe8", "bg": "radial-gradient(circle at 32% 28%,#fde9f5,#a38797 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "藍莓鼠", "en": "Blueberry Mouse", "emoji": "🐭", "color": "#93c5fd", "bg": "radial-gradient(circle at 32% 28%,#cee5fe,#6080a4 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "焦糖松鼠", "en": "Caramel Squirrel", "emoji": "🐿️", "color": "#e7c08a", "bg": "radial-gradient(circle at 32% 28%,#f4e3ca,#967d5a 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "櫻桃鹿", "en": "Cherry Deer", "emoji": "🦌", "color": "#fca5a5", "bg": "radial-gradient(circle at 32% 28%,#fed6d6,#a46b6b 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_CANDY = [{"name": "巨型棉花糖羊", "en": "Cotton Candy Sheep", "emoji": "🐑", "color": "#fbcfe8", "boss": true}, {"name": "傳說巧克力熊", "en": "Chocolate Bear", "emoji": "🐻", "color": "#b08968", "boss": true}, {"name": "暗黑葡萄狐", "en": "Grape Fox", "emoji": "🦊", "color": "#a78bfa", "boss": true}, {"name": "黃金焦糖松鼠", "en": "Caramel Squirrel", "emoji": "🐿️", "color": "#e7c08a", "boss": true}, {"name": "狂暴棉花糖羊", "en": "Cotton Candy Sheep", "emoji": "🐑", "color": "#fbcfe8", "boss": true}, {"name": "遠古巧克力熊", "en": "Chocolate Bear", "emoji": "🐻", "color": "#b08968", "boss": true}, {"name": "幻彩葡萄狐", "en": "Grape Fox", "emoji": "🦊", "color": "#a78bfa", "boss": true}, {"name": "終極焦糖松鼠", "en": "Caramel Squirrel", "emoji": "🐿️", "color": "#e7c08a", "boss": true}];
+var MONSTERS_MEDIEVAL = [
+  {"name": "豬騎士", "en": "Pig Knight", "emoji": "🐷", "color": "#cbd5e1", "bg": "radial-gradient(circle at 32% 28%,#e8ecf2,#848a92 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "貓頭鷹巫師", "en": "Castle Owl Wizard", "emoji": "🦉", "color": "#a78bfa", "bg": "radial-gradient(circle at 32% 28%,#d7cbfd,#6d5aa2 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "石像鬼守衛", "en": "Gargoyle Guard", "emoji": "🗿", "color": "#94a3b8", "bg": "radial-gradient(circle at 32% 28%,#cfd6df,#606a78 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "藍龍王子", "en": "Blue Dragon Prince", "emoji": "🐲", "color": "#60a5fa", "bg": "radial-gradient(circle at 32% 28%,#b7d6fd,#3e6ba2 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "狐狸弓手", "en": "Fox Archer", "emoji": "🦊", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "熊鐵匠", "en": "Bear Blacksmith", "emoji": "🐻", "color": "#b08968", "bg": "radial-gradient(circle at 32% 28%,#dbcabb,#725944 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "兔子牧師", "en": "Bunny Cleric", "emoji": "🐰", "color": "#fef3c7", "bg": "radial-gradient(circle at 32% 28%,#fffae6,#a59e81 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "狼騎士", "en": "Wolf Knight", "emoji": "🐺", "color": "#94a3b8", "bg": "radial-gradient(circle at 32% 28%,#cfd6df,#606a78 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "貓刺客", "en": "Cat Assassin", "emoji": "🐱", "color": "#475569", "bg": "radial-gradient(circle at 32% 28%,#acb2bc,#2e3744 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "鹿公主", "en": "Deer Princess", "emoji": "🦌", "color": "#fbcfe8", "bg": "radial-gradient(circle at 32% 28%,#fde9f5,#a38797 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "青蛙詩人", "en": "Frog Bard", "emoji": "🐸", "color": "#4ade80", "bg": "radial-gradient(circle at 32% 28%,#aef0c6,#309053 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "野豬戰士", "en": "Boar Warrior", "emoji": "🐗", "color": "#a16207", "bg": "radial-gradient(circle at 32% 28%,#d5b88f,#694005 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_MEDIEVAL = [{"name": "巨型貓頭鷹巫師", "en": "Castle Owl Wizard", "emoji": "🦉", "color": "#a78bfa", "boss": true}, {"name": "傳說狐狸弓手", "en": "Fox Archer", "emoji": "🦊", "color": "#fb923c", "boss": true}, {"name": "暗黑狼騎士", "en": "Wolf Knight", "emoji": "🐺", "color": "#94a3b8", "boss": true}, {"name": "黃金青蛙詩人", "en": "Frog Bard", "emoji": "🐸", "color": "#4ade80", "boss": true}, {"name": "狂暴貓頭鷹巫師", "en": "Castle Owl Wizard", "emoji": "🦉", "color": "#a78bfa", "boss": true}, {"name": "遠古狐狸弓手", "en": "Fox Archer", "emoji": "🦊", "color": "#fb923c", "boss": true}, {"name": "幻彩狼騎士", "en": "Wolf Knight", "emoji": "🐺", "color": "#94a3b8", "boss": true}, {"name": "終極青蛙詩人", "en": "Frog Bard", "emoji": "🐸", "color": "#4ade80", "boss": true}];
+var MONSTERS_SAKURA = [
+  {"name": "狸貓神主", "en": "Tanuki Priest", "emoji": "🦝", "color": "#d9a066", "bg": "radial-gradient(circle at 32% 28%,#eed4ba,#8d6842 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "白狐巫女", "en": "White Fox Miko", "emoji": "🦊", "color": "#f8fafc", "bg": "radial-gradient(circle at 32% 28%,#fcfdfe,#a1a2a4 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "櫻花精靈", "en": "Sakura Fairy", "emoji": "🧚", "color": "#f9a8d4", "bg": "radial-gradient(circle at 32% 28%,#fcd8ec,#a26d8a 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "錦鯉仙子", "en": "Koi Fairy", "emoji": "🐠", "color": "#fdba74", "bg": "radial-gradient(circle at 32% 28%,#fee0c0,#a4794b 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "柴犬武士", "en": "Shiba Samurai", "emoji": "🐕", "color": "#f2c14e", "bg": "radial-gradient(circle at 32% 28%,#f9e3af,#9d7d33 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "兔子巫女", "en": "Bunny Miko", "emoji": "🐰", "color": "#fde2e4", "bg": "radial-gradient(circle at 32% 28%,#fef2f3,#a49394 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "鶴神使", "en": "Crane Envoy", "emoji": "🦩", "color": "#f1f5f9", "bg": "radial-gradient(circle at 32% 28%,#f9fafc,#9d9fa2 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "蝴蝶精靈", "en": "Butterfly Fairy", "emoji": "🦋", "color": "#c4b5fd", "bg": "radial-gradient(circle at 32% 28%,#e4defe,#7f76a4 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "松鼠巫女", "en": "Squirrel Miko", "emoji": "🐿️", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "貓頭鷹神官", "en": "Owl Shrine Priest", "emoji": "🦉", "color": "#d9b38c", "bg": "radial-gradient(circle at 32% 28%,#eeddcb,#8d745b 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "金魚姬", "en": "Goldfish Princess", "emoji": "🐠", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "熊貓巫女", "en": "Panda Miko", "emoji": "🐼", "color": "#fbcfe8", "bg": "radial-gradient(circle at 32% 28%,#fde9f5,#a38797 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_SAKURA = [{"name": "巨型白狐巫女", "en": "White Fox Miko", "emoji": "🦊", "color": "#f8fafc", "boss": true}, {"name": "傳說柴犬武士", "en": "Shiba Samurai", "emoji": "🐕", "color": "#f2c14e", "boss": true}, {"name": "暗黑蝴蝶精靈", "en": "Butterfly Fairy", "emoji": "🦋", "color": "#c4b5fd", "boss": true}, {"name": "黃金金魚姬", "en": "Goldfish Princess", "emoji": "🐠", "color": "#fb923c", "boss": true}, {"name": "狂暴白狐巫女", "en": "White Fox Miko", "emoji": "🦊", "color": "#f8fafc", "boss": true}, {"name": "遠古柴犬武士", "en": "Shiba Samurai", "emoji": "🐕", "color": "#f2c14e", "boss": true}, {"name": "幻彩蝴蝶精靈", "en": "Butterfly Fairy", "emoji": "🦋", "color": "#c4b5fd", "boss": true}, {"name": "終極金魚姬", "en": "Goldfish Princess", "emoji": "🐠", "color": "#fb923c", "boss": true}];
+var MONSTERS_HALLOWEEN = [
+  {"name": "吸血蝙蝠伯爵", "en": "Vampire Bat Count", "emoji": "🦇", "color": "#7c3aed", "bg": "radial-gradient(circle at 32% 28%,#c4a6f7,#51269a 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "狼人獵手", "en": "Werewolf Hunter", "emoji": "🐺", "color": "#78716c", "bg": "radial-gradient(circle at 32% 28%,#c2bfbd,#4e4946 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "幽靈女巫", "en": "Ghost Witch", "emoji": "👻", "color": "#f8fafc", "bg": "radial-gradient(circle at 32% 28%,#fcfdfe,#a1a2a4 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "南瓜稻草人", "en": "Pumpkin Scarecrow", "emoji": "🎃", "color": "#fb923c", "bg": "radial-gradient(circle at 32% 28%,#fdcea7,#a35f27 78%)", "cry": "嚟啦，等我考下你！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "黑貓女巫", "en": "Black Cat Witch", "emoji": "🐱", "color": "#6d28d9", "bg": "radial-gradient(circle at 32% 28%,#bd9eee,#471a8d 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "骷髏騎士", "en": "Skeleton Knight", "emoji": "💀", "color": "#e2e8f0", "bg": "radial-gradient(circle at 32% 28%,#f2f5f8,#93979c 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "木乃伊兔", "en": "Mummy Bunny", "emoji": "🐰", "color": "#e8dcc0", "bg": "radial-gradient(circle at 32% 28%,#f5efe3,#978f7d 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "科學怪人熊", "en": "Franken Bear", "emoji": "🐻", "color": "#84cc16", "bg": "radial-gradient(circle at 32% 28%,#c8e896,#56850e 78%)", "cry": "嚟啦，等我考下你！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "蜘蛛寡婦", "en": "Spider Widow", "emoji": "🕷️", "color": "#a78bfa", "bg": "radial-gradient(circle at 32% 28%,#d7cbfd,#6d5aa2 78%)", "cry": "想過我呢關？答啱先講！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"},
+  {"name": "烏鴉占卜師", "en": "Raven Fortune Teller", "emoji": "🐦‍⬛", "color": "#475569", "bg": "radial-gradient(circle at 32% 28%,#acb2bc,#2e3744 78%)", "cry": "呢度係我地盤，估中先俾你過！", "defeat": "嗚…俾你答啱咗，撤退！", "attack": "撲埋嚟攻擊你！"},
+  {"name": "殭屍豬", "en": "Zombie Pig", "emoji": "🐷", "color": "#a3d97e", "bg": "radial-gradient(circle at 32% 28%,#d6eec5,#6a8d52 78%)", "cry": "哼，呢題冇咁易㗎！", "defeat": "好勁…我認輸喇！", "attack": "使出絕招打埋嚟！"},
+  {"name": "惡魔山羊", "en": "Demon Goat", "emoji": "🐐", "color": "#ef4444", "bg": "radial-gradient(circle at 32% 28%,#f8abab,#9b2c2c 78%)", "cry": "嚟啦，等我考下你！", "defeat": "哎呀，俾你打低咗！", "attack": "唔好走，食我一招！"}
+];
+var BOSSES_HALLOWEEN = [{"name": "巨型狼人獵手", "en": "Werewolf Hunter", "emoji": "🐺", "color": "#78716c", "boss": true}, {"name": "傳說黑貓女巫", "en": "Black Cat Witch", "emoji": "🐱", "color": "#6d28d9", "boss": true}, {"name": "暗黑科學怪人熊", "en": "Franken Bear", "emoji": "🐻", "color": "#84cc16", "boss": true}, {"name": "黃金殭屍豬", "en": "Zombie Pig", "emoji": "🐷", "color": "#a3d97e", "boss": true}, {"name": "狂暴狼人獵手", "en": "Werewolf Hunter", "emoji": "🐺", "color": "#78716c", "boss": true}, {"name": "遠古黑貓女巫", "en": "Black Cat Witch", "emoji": "🐱", "color": "#6d28d9", "boss": true}, {"name": "幻彩科學怪人熊", "en": "Franken Bear", "emoji": "🐻", "color": "#84cc16", "boss": true}, {"name": "終極殭屍豬", "en": "Zombie Pig", "emoji": "🐷", "color": "#a3d97e", "boss": true}];
+var THEME_DEFS = {
+  desert: { monsters: MONSTERS_DESERT, bosses: BOSSES_DESERT, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺遺跡陰涼處休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續探險（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  ice: { monsters: MONSTERS_ICE, bosses: BOSSES_ICE, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺冰屋入面休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續闖雪原（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  volcano: { monsters: MONSTERS_VOLCANO, bosses: BOSSES_VOLCANO, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺熔岩島邊休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續闖熔岩島（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  mushroom: { monsters: MONSTERS_MUSHROOM, bosses: BOSSES_MUSHROOM, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺蘑菇屋休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續遊村莊（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  orient: { monsters: MONSTERS_ORIENT, bosses: BOSSES_ORIENT, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺仙境涼亭休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續遊仙境（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  circus: { monsters: MONSTERS_CIRCUS, bosses: BOSSES_CIRCUS, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺馬戲帳篷休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續睇表演（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  dino: { monsters: MONSTERS_DINO, bosses: BOSSES_DINO, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺叢林空地休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續闖叢林（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  pirate: { monsters: MONSTERS_PIRATE, bosses: BOSSES_PIRATE, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺寶島沙灘休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續尋寶（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  candy: { monsters: MONSTERS_CANDY, bosses: BOSSES_CANDY, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺糖果屋休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續遊糖果國（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  medieval: { monsters: MONSTERS_MEDIEVAL, bosses: BOSSES_MEDIEVAL, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺城堡大廳休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續守城（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  sakura: { monsters: MONSTERS_SAKURA, bosses: BOSSES_SAKURA, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺神社庭院休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續參拜（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } },
+  halloween: { monsters: MONSTERS_HALLOWEEN, bosses: BOSSES_HALLOWEEN, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺夜鎮廣場休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續闖夜鎮（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } }
+};
 var TOPIC_DEFS = {
-  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
-  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
-  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
-  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
-  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} },
-  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.7.28"} }
+  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.8.0"} },
+  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.8.0"} },
+  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.8.0"} },
+  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.8.0"} },
+  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.8.0"} },
+  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.8.0"} }
 };
 
 /* ===== v4.0.1: six topics, two portals （個人破產 / 公司清盤） ===== */
@@ -8640,7 +9063,7 @@ var STATES = {};
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
 var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎲 每局隨機抽主題。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.7.28";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.8.0";
 function freshState(){
   return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterDeck:null, monsterDeckTheme:"", lastBossIdx:-1, bossDeck:null, bossDeckTheme:"", lastTrainMonsterIdx:-1, trainMonsterDeck:null, trainMonsterDeckTheme:"", monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, lookedUpKey:"", monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
@@ -8653,11 +9076,11 @@ function loadTopicGlobals(key){
   DATA = def.data; THRESHOLDS = def.thresholds; CHECKPOINTS = def.checkpoints;
   /* v4.7.19: questions / checkpoints / wording stay with the Cap topic,
      but the monster set, Bosses and pawn follow the run's random theme. */
-  var tdef = (typeof RUN_THEME !== "undefined" && RUN_THEME && TOPIC_DEFS[RUN_THEME]) ? TOPIC_DEFS[RUN_THEME] : def;
+  var tdef = (typeof RUN_THEME !== "undefined" && RUN_THEME && (THEME_DEFS[RUN_THEME] || TOPIC_DEFS[RUN_THEME])) ? (THEME_DEFS[RUN_THEME] || TOPIC_DEFS[RUN_THEME]) : def;
   MONSTERS = tdef.monsters; BOSSES = tdef.bosses; SKILLS = (typeof petSkills === "function") ? petSkills() : []; PAWN_SVG = tdef.pawn; THEME = def.theme;
 }
 
-/* ===== v4.7.19: 🎲 random theme pool (6 themes) =====
+/* ===== v4.7.19: 🎲 random theme pool (v4.8.0: 18 themes) =====
    Every quiz run (main / scenario / 今日溫習 / wrong-question training)
    randomly picks ONE theme for the whole run: battle background +
    monster set + Bosses come from that theme, whatever Cap the
@@ -8671,7 +9094,19 @@ var THEME_POOL = [
   { key:"cap6e",  icon:"🌊", name:"海洋",           bg:"assets/battle2d/bg-ocean.webp",      cls:"theme-ocean" },
   { key:"cap32",  icon:"👽", name:"外星殖民",       bg:"assets/battle2d/bg-alien.webp",      cls:"theme-acolony" },
   { key:"cap32h", icon:"⚙️", name:"蒸氣龐克天空城", bg:"assets/battle2d/bg-steamcity.webp",  cls:"theme-acourt" },
-  { key:"cap32d", icon:"🤖", name:"賽博龐克廢土",   bg:"assets/battle2d/bg-cyberwaste.webp", cls:"theme-aexile" }
+  { key:"cap32d", icon:"🤖", name:"賽博龐克廢土",   bg:"assets/battle2d/bg-cyberwaste.webp", cls:"theme-aexile" },
+  { key:"desert", icon:"🏜️", name:"沙漠遺跡", bg:"assets/battle2d/bg-desert.webp", cls:"theme-desert" },
+  { key:"ice", icon:"❄️", name:"冰雪王國", bg:"assets/battle2d/bg-ice.webp", cls:"theme-ice" },
+  { key:"volcano", icon:"🌋", name:"火山熔岩島", bg:"assets/battle2d/bg-volcano.webp", cls:"theme-volcano" },
+  { key:"mushroom", icon:"🍄", name:"蘑菇村莊", bg:"assets/battle2d/bg-mushroom.webp", cls:"theme-mushroom" },
+  { key:"orient", icon:"🏮", name:"東方仙境", bg:"assets/battle2d/bg-orient.webp", cls:"theme-orient" },
+  { key:"circus", icon:"🎪", name:"馬戲嘉年華", bg:"assets/battle2d/bg-circus.webp", cls:"theme-circus" },
+  { key:"dino", icon:"🦖", name:"恐龍世界", bg:"assets/battle2d/bg-dino.webp", cls:"theme-dino" },
+  { key:"pirate", icon:"🏴‍☠️", name:"海盜寶島", bg:"assets/battle2d/bg-pirate.webp", cls:"theme-pirate" },
+  { key:"candy", icon:"🍰", name:"糖果王國", bg:"assets/battle2d/bg-candy.webp", cls:"theme-candy" },
+  { key:"medieval", icon:"⚔️", name:"中世紀城堡", bg:"assets/battle2d/bg-medieval.webp", cls:"theme-medieval" },
+  { key:"sakura", icon:"🌸", name:"櫻花神社", bg:"assets/battle2d/bg-sakura.webp", cls:"theme-sakura" },
+  { key:"halloween", icon:"🎃", name:"萬聖夜鎮", bg:"assets/battle2d/bg-halloween.webp", cls:"theme-halloween" }
 ];
 var RUN_THEME = null;
 function themePoolEntry(key){
@@ -8688,7 +9123,7 @@ function rollRunTheme(){
 function applyThemeBodyClasses(key){
   if(!document.body) return;
   var e = themePoolEntry(key || runThemeKey());
-  ["theme-space", "theme-ocean", "theme-acolony", "theme-acourt", "theme-aexile"].forEach(function(c){
+  ["theme-space", "theme-ocean", "theme-acolony", "theme-acourt", "theme-aexile", "theme-desert", "theme-ice", "theme-volcano", "theme-mushroom", "theme-orient", "theme-circus", "theme-dino", "theme-pirate", "theme-candy", "theme-medieval", "theme-sakura", "theme-halloween"].forEach(function(c){
     document.body.classList.toggle(c, !!e && e.cls === c);
   });
 }
@@ -8698,8 +9133,35 @@ var THEME_PX = {
   cap6e:  [["🫧","🌊","🫧","🌊","🫧"], ["🐚","🪸","🐠","🫧"], ["⚓","🐚","🪸","🌊"]],
   cap32:  [["🛸","🏢","🛸","🌱","🏢"], ["👽","🛸","🌱","👽"], ["☁️","🪐","👽","☁️"]],
   cap32h: [["⚙️","🎈","⚙️","☁️","🎈"], ["🕰️","⚙️","🎩","🕰️"], ["☁️","⚙️","🔧","☁️"]],
-  cap32d: [["📡","✦","📡","✦","📡"], ["🤖","🦾","📡","🤖"], ["⚡","🤖","🧲","⚡"]]
+  cap32d: [["📡","✦","📡","✦","📡"], ["🤖","🦾","📡","🤖"], ["⚡","🤖","🧲","⚡"]],
+  desert: [["🏜️", "☀️", "🏜️", "☀️", "🏜️"], ["🐪", "🌴", "🐪", "🌴"], ["☁️", "🌴", "🏺", "☁️"]],
+  ice: [["❄️", "☃️", "❄️", "☃️", "❄️"], ["🌲", "❄️", "⛄", "❄️"], ["☁️", "❄️", "🏰", "☁️"]],
+  volcano: [["🌋", "🔥", "🌋", "🔥", "🌋"], ["🔥", "🌋", "🔥", "🌋"], ["☁️", "🔥", "🌋", "☁️"]],
+  mushroom: [["🍄", "🌸", "🍄", "🌸", "🍄"], ["🌿", "🍄", "🦋", "🍄"], ["☁️", "🍄", "🌼", "☁️"]],
+  orient: [["🏮", "☁️", "🏮", "☁️", "🏮"], ["🎋", "🏮", "🎋", "🏮"], ["☁️", "🎋", "🏮", "☁️"]],
+  circus: [["🎪", "⭐", "🎪", "⭐", "🎪"], ["🎈", "🎪", "🎈", "🎪"], ["☁️", "🎈", "⭐", "☁️"]],
+  dino: [["🌴", "🦕", "🌴", "🦕", "🌴"], ["🌿", "🌴", "🌿", "🌴"], ["☁️", "🌴", "🌿", "☁️"]],
+  pirate: [["🏴‍☠️", "⚓", "🏴‍☠️", "⚓", "🏴‍☠️"], ["🌴", "⚓", "🌴", "⚓"], ["☁️", "🌴", "⚓", "☁️"]],
+  candy: [["🍭", "🍬", "🍭", "🍬", "🍭"], ["🧁", "🍭", "🧁", "🍭"], ["☁️", "🍬", "🧁", "☁️"]],
+  medieval: [["🏰", "⚔️", "🏰", "⚔️", "🏰"], ["🛡️", "🏰", "🛡️", "🏰"], ["☁️", "🏰", "🛡️", "☁️"]],
+  sakura: [["🌸", "⛩️", "🌸", "⛩️", "🌸"], ["🌸", "🏮", "🌸", "🏮"], ["☁️", "🌸", "⛩️", "☁️"]],
+  halloween: [["🎃", "🦇", "🎃", "🦇", "🎃"], ["🌙", "🎃", "🌙", "🎃"], ["☁️", "🦇", "🎃", "☁️"]]
 };
+var THEME_SCENE = {
+  desert: ["#f7c873","#b45309","#8a5a1e"],
+  ice: ["#bae6fd","#0369a1","#155e8a"],
+  volcano: ["#7f1d1d","#450a0a","#2a0a0a"],
+  mushroom: ["#fbcfe8","#65a30d","#3e7d2c"],
+  orient: ["#99f6e4","#0f766e","#14532d"],
+  circus: ["#fca5a5","#b91c1c","#7f1d1d"],
+  dino: ["#a9d97c","#3e7d2c","#2f5c1e"],
+  pirate: ["#7dd3fc","#075985","#0c4a6e"],
+  candy: ["#fbcfe8","#ec4899","#9d174d"],
+  medieval: ["#aebcf2","#334155","#1e293b"],
+  sakura: ["#fde2e4","#f472b6","#9d4e6b"],
+  halloween: ["#4c1d95","#1e1033","#170a30"]
+};
+var THEME_WX = { desert:["dust","spark"], ice:["snow","mist"], volcano:["ember","mist"], mushroom:["pollen","firefly"], orient:["petal","mist"], circus:["spark","pollen"], dino:["leaf","pollen"], pirate:["bubble","spark"], candy:["petal","pollen"], medieval:["dust","mist"], sakura:["petal","pollen"], halloween:["mist","ember"] };
 function fillThemeParallax(){
   var glyphs = THEME_PX[runThemeKey()] || THEME_PX.cap6;
   ["pxFar", "pxMid", "pxNear"].forEach(function(id, li){
@@ -8713,7 +9175,7 @@ function fillThemeParallax(){
    class, parallax, ambient layer, and pause / checkpoint wording. */
 function applyRunTheme(){
   var e = runThemeEntry(); if(!e) return;
-  var def = TOPIC_DEFS[e.key];
+  var def = THEME_DEFS[e.key] || TOPIC_DEFS[e.key];
   if(def){ MONSTERS = def.monsters; BOSSES = def.bosses; PAWN_SVG = def.pawn; }
   applyThemeBodyClasses(e.key);
   var tt = def && def.theme;
@@ -8755,8 +9217,9 @@ function showThemeIntro(sub){
       if(typeof petDef === "function" && typeof battlePet2dHTML === "function")
         petHtml = battlePet2dHTML(petDef(petChosenId()), petState(petChosenId()));
     }catch(err){}
-    var mons = TOPIC_DEFS[e.key].monsters;
-    var bossDefs = TOPIC_DEFS[e.key].bosses || [];
+    var tdef2 = THEME_DEFS[e.key] || TOPIC_DEFS[e.key];
+    var mons = tdef2.monsters;
+    var bossDefs = tdef2.bosses || [];
     var m = (document.body && document.body.classList.contains("is-scenario") &&
              typeof SC !== "undefined" && SC && SC.boss && SC.boss.def)
       ? SC.boss.def
@@ -8800,7 +9263,7 @@ function applyChrome(){
   if(typeof renderPetHero === "function") renderPetHero();
   setText("startEmoji", (typeof PET !== "undefined" && typeof petDef === "function" && petDef(PET.chosen)) ? petDef(PET.chosen).icon : "🐾");
   setText("startTitle", THEME.startTitle);
-  setText("startDesc", THEME.startDesc + " 🎲 每局隨機抽一個主題（🌲魔法森林／🚀太空／🌊海洋／👽外星殖民／⚙️蒸氣龐克天空城／🤖賽博龐克廢土）：背景同怪獸跟主題，題目照舊係呢一章。");
+  setText("startDesc", THEME.startDesc + " 🎲 每局隨機抽一個主題（共 18 個：🌲魔法森林／🚀太空／🌊海洋／👽外星殖民／⚙️蒸氣龐克天空城／🤖賽博龐克廢土／🏜️沙漠遺跡／❄️冰雪王國／🌋火山熔岩島／🍄蘑菇村莊／🏮東方仙境／🎪馬戲嘉年華／🦖恐龍世界／🏴‍☠️海盜寶島／🍰糖果王國／⚔️中世紀城堡／🌸櫻花神社／🎃萬聖夜鎮）：背景同怪獸跟主題，題目照舊係呢一章。");
   setText("startBtn", THEME.startBtnText);
   setText("startResetBtn", THEME.startResetText);
   setText("playResetBtn", THEME.startResetText);
@@ -10167,7 +10630,19 @@ var MON2D = {
   "Night Watch Raven":"steam-raven","Steam Unicorn":"steam-unicorn","Rainbow Gear Peacock":"steam-peacock","Iridescent Gear Sprite":"steam-sprite",
   "Neon Ronin":"cyber-ronin","Hacker Ghost":"cyber-ghost","Wasteland Robo Dog":"cyber-robodog","Cyborg Boxer":"cyber-boxer",
   "Scavenger Raccoon":"cyber-raccoon","Cyber Biker Cat":"cyber-bikercat","Solar Beetle Samurai":"cyber-beetle","Data Jellyfish":"cyber-jellyfish",
-  "Radiation Mutant Frog":"cyber-frog","Medic Android Angel":"cyber-angel","Shadow Mantis Assassin":"cyber-mantis","Hologram Dragon":"cyber-dragon"
+  "Radiation Mutant Frog":"cyber-frog","Medic Android Angel":"cyber-angel","Shadow Mantis Assassin":"cyber-mantis","Hologram Dragon":"cyber-dragon",
+  "Mummy Cat":"desert-mummycat", "Pharaoh Lion":"desert-pharaohlion", "Rainbow Scarab":"desert-scarab", "Desert Fox Explorer":"desert-sandfox", "Cobra Priest":"desert-cobra", "Camel Merchant":"desert-camel", "Sand Scorpion Warrior":"desert-scorpion", "Vulture Guard":"desert-vulture", "Gold Mouse Miner":"desert-goldmouse", "Lizard Stonemason":"desert-lizard", "Jackal Tomb Guardian":"desert-jackal", "Oasis Hippo":"desert-hippo",
+  "Penguin Knight":"ice-penguin", "Polar Bear King":"ice-polarbear", "Ice Crystal Dragon":"ice-icedragon", "Snow Owl Mage":"ice-snowowl", "Seal Skater":"ice-seal", "Reindeer Sledder":"ice-reindeer", "Arctic Fox Princess":"ice-arcticfox", "Snow Bunny Archer":"ice-snowbunny", "Walrus Elder":"ice-walrus", "Ice Wolf Hunter":"ice-icewolf", "Ferret Messenger":"ice-ferret", "Musk Ox Strongman":"ice-muskox",
+  "Lava Lizard":"volcano-lavalizard", "Magma Giant":"volcano-magmagiant", "Fire Phoenix":"volcano-phoenix", "Volcano Turtle":"volcano-turtle", "Volcano Bat":"volcano-bat", "Ash Fox":"volcano-ashfox", "Obsidian Scorpion":"volcano-scorpion", "Volcano Goat":"volcano-goat", "Molten Crab":"volcano-crab", "Smoke Owl":"volcano-smokeowl", "Salamander Wizard":"volcano-salamander", "Basalt Rhino":"volcano-rhino",
+  "Mushroom Fairy":"mushroom-fairy", "Snail Knight":"mushroom-snail", "Firefly Lantern Keeper":"mushroom-firefly", "Mushroom Elder":"mushroom-elder", "Frog Postman":"mushroom-frog", "Ladybug Tailor":"mushroom-ladybug", "Hedgehog Baker":"mushroom-hedgehog", "Squirrel Mushroom Picker":"mushroom-squirrel", "Glow Moth Dancer":"mushroom-moth", "Vole Farmer":"mushroom-vole", "Bee Beekeeper":"mushroom-bee", "Spider Weaver":"mushroom-spider",
+  "Crane Swordsman":"orient-crane", "Qilin":"orient-qilin", "Nine-tailed Fox Immortal":"orient-fox", "Bamboo Leaf Beast":"orient-bamboo", "White Tiger Taoist":"orient-tiger", "Azure Dragon Whelp":"orient-dragon", "Black Tortoise Elder":"orient-tortoise", "Vermilion Bird Songstress":"orient-vermilion", "Panda Tea Master":"orient-panda", "Golden Koi Fairy":"orient-koi", "Jade Rabbit Herbalist":"orient-rabbit", "Deer Immortal Child":"orient-deer",
+  "Clown Monkey":"circus-monkey", "Lion Ringmaster":"circus-lion", "Magician Bunny":"circus-bunny", "Aerial Squirrel":"circus-squirrel", "Elephant Strongman":"circus-elephant", "Juggling Raccoon":"circus-raccoon", "Circus Seal":"circus-seal", "Clown Pig":"circus-pig", "Knife-throwing Weasel":"circus-weasel", "Circus Tiger":"circus-tiger", "Balloon Parrot":"circus-parrot", "Drummer Hippo":"circus-hippo",
+  "T-Rex Explorer":"dino-trex", "Triceratops Guard":"dino-triceratops", "Pterosaur Pilot":"dino-pterosaur", "Ankylosaurus Craftsman":"dino-ankylosaurus", "Stegosaurus Samurai":"dino-stegosaurus", "Velociraptor Hunter":"dino-raptor", "Diplodocus Lookout":"dino-diplodocus", "Parasaurolophus Musician":"dino-parasaurolophus", "Pachycephalosaurus Boxer":"dino-pachy", "Mosasaurus Fisher":"dino-mosasaurus", "Archaeopteryx Messenger":"dino-archaeopteryx", "Deinonychus Chef":"dino-deinonychus",
+  "Parrot Captain":"pirate-parrot", "Octopus Sailor":"pirate-octopus", "Shark Swordsman":"pirate-shark", "Sea Turtle Navigator":"pirate-turtle", "Crab Cannoneer":"pirate-crab", "Seahorse Messenger":"pirate-seahorse", "Jellyfish Lantern Keeper":"pirate-jellyfish", "Seagull Lookout":"pirate-seagull", "Pufferfish Chef":"pirate-puffer", "Crocodile First Mate":"pirate-crocodile", "Otter Treasure Hunter":"pirate-otter", "Electric Eel Lamp Keeper":"pirate-eel",
+  "Gingerbread Knight":"candy-gingerbread", "Cotton Candy Sheep":"candy-sheep", "Lollipop Fairy":"candy-fairy", "Strawberry Bunny":"candy-bunny", "Chocolate Bear":"candy-bear", "Mint Cat":"candy-cat", "Lemon Bird":"candy-bird", "Grape Fox":"candy-fox", "Peach Pig":"candy-pig", "Blueberry Mouse":"candy-mouse", "Caramel Squirrel":"candy-squirrel", "Cherry Deer":"candy-deer",
+  "Pig Knight":"medieval-pig", "Castle Owl Wizard":"medieval-owl", "Gargoyle Guard":"medieval-gargoyle", "Blue Dragon Prince":"medieval-dragon", "Fox Archer":"medieval-fox", "Bear Blacksmith":"medieval-bear", "Bunny Cleric":"medieval-bunny", "Wolf Knight":"medieval-wolf", "Cat Assassin":"medieval-cat", "Deer Princess":"medieval-deer", "Frog Bard":"medieval-frog", "Boar Warrior":"medieval-boar",
+  "Tanuki Priest":"sakura-tanuki", "White Fox Miko":"sakura-fox", "Sakura Fairy":"sakura-fairy", "Koi Fairy":"sakura-koi", "Shiba Samurai":"sakura-shiba", "Bunny Miko":"sakura-bunny", "Crane Envoy":"sakura-crane", "Butterfly Fairy":"sakura-butterfly", "Squirrel Miko":"sakura-squirrel", "Owl Shrine Priest":"sakura-owl", "Goldfish Princess":"sakura-goldfish", "Panda Miko":"sakura-panda",
+  "Vampire Bat Count":"halloween-vampirebat", "Werewolf Hunter":"halloween-werewolf", "Ghost Witch":"halloween-ghost", "Pumpkin Scarecrow":"halloween-pumpkin", "Black Cat Witch":"halloween-blackcat", "Skeleton Knight":"halloween-skeleton", "Mummy Bunny":"halloween-mummybunny", "Franken Bear":"halloween-frankenbear", "Spider Widow":"halloween-spider", "Raven Fortune Teller":"halloween-raven", "Zombie Pig":"halloween-zombiepig", "Demon Goat":"halloween-demongoat"
 };
 var BOSS_CROWN_SVG = '<svg class="boss-crown" viewBox="0 0 100 62" aria-hidden="true" focusable="false">' +
   '<path d="M6 52 L14 16 L34 36 L50 8 L66 36 L86 16 L94 52 Z" fill="#f5b921" stroke="#b97f06" stroke-width="3" stroke-linejoin="round"/>' +
@@ -10194,16 +10669,16 @@ function monster2dHTML(m, isBoss, topic){
 }
 function battlePet2dHTML(def, st){
   var scale = [0.86,0.94,1.0,1.05,1.1][Math.max(1, Math.min(5, st.stage)) - 1];
-  /* v4.7.26: battle pet stands left, monster right — artwork that
-     naturally faces/turns left is flipped horizontally in battle
-     (and the theme-intro VS peek) so it faces the monster.
-     Homepage / pet page keep the natural facing. Only the <img>
-     flips; the accessory overlay is a centred sibling, so its
-     alignment is unchanged. Front/right-facing stages: no flip. */
-  var flip = { "dragon-3":1, "dragon-4":1, "dragon-5":1, "turtle-5":1 }[def.id + "-" + st.stage] ? -1 : 1;
-  return '<span class="battle-pet"><img class="pet2d-img' + (flip < 0 ? " face-right" : "") + '" data-pet2d="' + def.id + '-' + st.stage +
-    '" src="assets/battle2d/pet-' + def.id + '-' + st.stage + '.webp" alt="' + esc(def.stages[st.stage - 1]) +
-    '" draggable="false" decoding="async" style="--pet2d-scale:' + scale + ';--pet2d-flip:' + flip + '">' +
+  /* v4.7.31: battle pet stands left, monster right, so every pet x
+     stage has dedicated battle artwork (pet-*-battle.webp) redrawn
+     in a three-quarter / side-profile pose facing right toward the
+     enemy — the canonical pet-*.webp art is mostly front-facing and
+     flipping it never made it face the monster. The theme-intro VS
+     peek uses this same battle pose. Homepage / pet page / picker /
+     evolution route keep the natural front-facing petImg() art. */
+  return '<span class="battle-pet"><img class="pet2d-img face-right" data-pet2d="' + def.id + '-' + st.stage +
+    '" src="assets/battle2d/pet-' + def.id + '-' + st.stage + '-battle.webp" alt="' + esc(def.stages[st.stage - 1]) +
+    '" draggable="false" decoding="async" style="--pet2d-scale:' + scale + ';--pet2d-flip:1">' +
     petAccHTML() + '</span><span class="pet-shield-bubble" aria-hidden="true"></span>';
 }
 
@@ -10635,6 +11110,11 @@ function defaultSceneSVG(){
     scCoral(40, 108, 1.1, "#ff8a7d") + scCoral(356, 108, 1, "#f9a8d4") + scKelp(318, 110, 46, "#1d9d7d") +
     scWave(92, "#0e5a75", 0.6) + scWave(102, "#083d52", 0.85) +
     scBubbles(611, 12, 10, 390, 14, 94, "#e6fbff"));
+  var nsc = THEME_SCENE[runThemeKey()];
+  if(nsc) return scWrap(nsc[0], nsc[1],
+    '<ellipse cx="52" cy="24" rx="26" ry="26" fill="url(#scGlow)"/><circle cx="52" cy="24" r="12" fill="#fff7ae"/>' +
+    scDots(991, 16, "#ffffff", 20, 380, 2) +
+    '<path d="M0 104 Q200 96 400 104 V110 H0 Z" fill="' + nsc[2] + '"/>');
   if(runThemeKey() === "cap6a") return scWrap("#050914", "#101d3d",
     scStars(401, 24) +
     '<circle cx="338" cy="98" r="42" fill="#1d3a6e"/><ellipse cx="338" cy="89" rx="42" ry="11" fill="#2c5296" opacity="0.6"/><circle cx="322" cy="86" r="6" fill="#16294e"/><circle cx="352" cy="100" r="4" fill="#16294e"/>' +
@@ -10802,7 +11282,8 @@ function renderMonster(){
   /* Entrance only when this monster has just spawned. After a wrong
      answer the SAME monster stays for the next question (until a
      correct answer defeats it), so it must not re-enter or look new. */
-  if(G.monsterFresh){ G.monsterFresh = false; playMonsterEntrance(av); }
+  if(G.monsterFresh){ G.monsterFresh = false; playMonsterEntrance(av);
+    if(isBoss) showBossWarning("battleArena", m.name); }
   if(isBoss && G.boss && !G.boss.ultShown){ G.boss.ultShown = true; setTimeout(function(){ playUltimate("boss"); }, reducedMotion() ? 0 : 420); }
   renderMonsterHp();
   syncSpellCard("main");
@@ -10908,12 +11389,20 @@ function startBoss(defIdx, isFinal){
    monster shows it — normal monsters 1 drop, Bosses 3 drops, lost
    drops greyed out. G.monsterHp / G.monsterMaxHp mirror the current
    monster (the Boss object keeps its own hp across questions). */
+/* v4.7.30: one colour language for every HP bar — green >50%,
+   yellow >25%, red at or below a quarter. */
+function hpStageClass(hp, maxHp){
+  var r = maxHp > 0 ? hp / maxHp : 0;
+  return r > 0.5 ? "hp-high" : r > 0.25 ? "hp-mid" : "hp-low";
+}
 function renderMonsterHp(){
   var bar = $("monsterBlood"); if(!bar) return;
   var m = G.currentMonster;
   var isBoss = !!(G.boss && m && m.boss);
   bar.classList.toggle("is-boss", isBoss);
   var hp = Math.max(0, G.monsterHp), maxHp = Math.max(1, G.monsterMaxHp);
+  bar.classList.remove("hp-high", "hp-mid", "hp-low");
+  bar.classList.add(hpStageClass(hp, maxHp));
   var dropsEl = $("monsterBloodDrops"), numEl = $("monsterBloodNum");
   if(dropsEl){
     var drops = "";
@@ -10934,7 +11423,7 @@ function renderBlood(){
   var low = !G.trainMode && blood <= 3;
   var row = $("playerBlood");
   if(row){
-    row.className = "blood-row" + (low ? " low" : "") + (G.trainMode ? " train" : "");
+    row.className = "blood-row " + hpStageClass(blood, G.maxBlood) + (low ? " low" : "") + (G.trainMode ? " train" : "");
     var segs = "";
     for(var i = 0; i < G.maxBlood; i++) segs += '<i class="' + (i < blood ? "" : "off") + '"></i>';
     row.innerHTML = '<span class="blood-ico" aria-hidden="true">🩸</span><span class="blood-segs" aria-hidden="true">' + segs + '</span><span class="blood-num">' + (G.trainMode ? "訓練 · 唔扣血" : blood + "/" + G.maxBlood) + '</span>';
@@ -11229,6 +11718,21 @@ function playMonsterEntrance(av, mfEl){
   if(cls === "enter-pop") setTimeout(function(){ spawnPuffs(av, "✨", 3); }, 240);
   setTimeout(function(){ av.classList.remove(cls); if(mf) mf.classList.remove("entering"); }, 920);
 }
+/* v4.7.30: Boss entrance warning banner over the arena. Overlay
+   only — no layout shift, taps pass through, removed after the
+   sweep (sooner under reduced motion, where it simply appears). */
+function showBossWarning(arenaId, name){
+  var arena = $(arenaId); if(!arena) return;
+  var old = arena.querySelector(".boss-warning");
+  if(old) old.remove();
+  var el = document.createElement("div");
+  el.className = "boss-warning";
+  el.setAttribute("role", "status");
+  el.setAttribute("aria-label", "警告：Boss " + name + " 出場");
+  el.innerHTML = "<b>⚠️ BOSS 出場 ⚠️</b><span>👑 " + esc(name) + "</span>";
+  arena.appendChild(el);
+  setTimeout(function(){ el.remove(); }, reducedMotion() ? 1000 : 1750);
+}
 function spawnPuffs(anchorEl, glyph, n){
   if(!anchorEl || reducedMotion()) return;
   var r = anchorEl.getBoundingClientRect();
@@ -11521,7 +12025,8 @@ function buildWeather(m, isBoss, layerId, topic){
   topic = topic || runThemeKey();
   layer.innerHTML = "";
   if(reducedMotion()) return;
-  var kinds = isBoss ? (topic === "cap6a" ? ["meteor","nebula"] : topic === "cap6e" ? ["bubble","mist"] : sideOfTopic(topic || TOPIC) === "co" ? ["mist","dust"] : ["ember","mist"])
+  var kinds = (typeof THEME_WX !== "undefined" && THEME_WX[topic]) ? THEME_WX[topic]
+            : isBoss ? (topic === "cap6a" ? ["meteor","nebula"] : topic === "cap6e" ? ["bubble","mist"] : sideOfTopic(topic || TOPIC) === "co" ? ["mist","dust"] : ["ember","mist"])
                      : (WEATHER_MAP[m && m.en] || (topic === "cap6a" ? ["nebula","meteor"] : topic === "cap6e" ? ["bubble","mist"] : sideOfTopic(topic || TOPIC) === "co" ? ["dust","mist"] : ["leaf","firefly"]));
   kinds.forEach(function(kind, ki){
     var cfg = WX_CFG[kind]; if(!cfg) return;
@@ -11618,7 +12123,7 @@ function defeatMonsterFX(){
   if(reducedMotion()) impact();
   else setTimeout(function(){ launchProjectile(pfAv, av, impact); }, 210);
   var st = $("battleStatus");
-  if(st){ st.className = "battle-status win"; st.textContent = bossKill ? ("👑 打低 Boss！" + (G.lastBossHeal > 0 ? "回復 " + G.lastBossHeal + " 滴血（🩸 " + G.blood + "/" + G.maxBlood + "）" : "血已滿")) : ("✅ 答啱！" + (typeof petAttackLabel === "function" ? petAttackLabel() : "") + "怪獸血量歸零"); }
+  if(st){ st.className = "battle-status win"; st.textContent = bossKill ? ("👑 打低 Boss！" + (G.lastBossHeal > 0 ? "回復 " + G.lastBossHeal + " 滴血（🩸 " + G.blood + "/" + G.maxBlood + "）" : "血已滿")) : ((typeof petAttackLabel === "function" ? petAttackLabel() : "⚔️") + "怪獸血量歸零"); }
 }
 /* Charge-up sparks : while the monster winds up, energy glyphs gather
    into it from all sides so the charge reads clearly before the lunge. */
@@ -11659,7 +12164,7 @@ function monsterAttackFX(){
     spawnBattleParticles("hurt", pfAv);
   }, rm ? 0 : 680);
   var st = $("battleStatus");
-  if(st){ st.className = "battle-status lose"; st.textContent = "❌ 答錯"; }
+  if(st){ st.className = "battle-status lose"; st.textContent = "💥 怪獸反擊！"; }
   setTimeout(function(){ if(mf) mf.classList.remove("attacking"); if(pf) pf.classList.remove("hurt"); if(ar) ar.classList.remove("arena-shake"); setMonsterAngry(false); }, rm ? 1000 : 1450);
 }
 
@@ -12214,7 +12719,7 @@ function applyBattleMsg(){
     if(st){
       if(G.battleMsg === "shield"){ st.className = "battle-status win"; st.textContent = "🛡️ 護盾擋住咗怪獸攻擊，冇扣血！（🩸 " + G.blood + "/" + G.maxBlood + "）"; }
       else if(G.battleMsg === "ended"){ st.className = "battle-status lose"; st.textContent = "🩸 血扣晒 — Game Over！"; }
-      else if(G.battleMsg === "lost"){ st.className = "battle-status lose"; st.textContent = "❌ 答錯"; } /* v4.7.12: 答案框唔show答錯扣1血嗰句 */
+      else if(G.battleMsg === "lost"){ st.className = "battle-status lose"; st.textContent = "💥 怪獸反擊！"; } /* v4.7.12: 答案框唔show答錯扣1血嗰句 */
     }
     G.battleMsg = "";
   }
@@ -12408,12 +12913,64 @@ function submitAnswer(n){
   }
   saveAll();
 }
+/* v4.7.34: structured feedback head — verdict pill + largest answer
+   number + small reward pill, then English name, Chinese name, Cue and
+   (wrong only) what you built, each on its own line. Shared by the main
+   game and scenario / 今日溫習 feedback so both read the same. */
+function fbStructuredHTML(ok, disp, en, zh, cue, diffHtml, rewardText){
+  /* v4.7.34: the comparison row (你砌咗 vs 正確 chips) replaces the
+     old separate "you built" line and sits above the Cue, so it is
+     fully visible even when a long Cue needs the tight layout. The
+     verdict pill here is the only verdict label on screen. */
+  var h = '<div class="fb-head"><span class="fb-verdict">' +
+    (ok ? "✅ 答啱" : "❌ 答錯") + '</span>' +
+    '<span class="fb-answer">' + esc(disp) + '</span>' +
+    (rewardText ? '<span class="fb-reward"><span class="fb-coins">' + esc(rewardText) + '</span></span>' : "") +
+    '</div>' + (diffHtml || "") +
+    '<div class="fb-names"><div class="fb-en">' + esc(en) + '</div>' +
+    (zh ? '<div class="fb-zh">' + esc(zh) + '</div>' : "") + '</div>' +
+    (cue ? '<div class="fb-cue">💡 ' + esc(cue) + '</div>' : "");
+  return h;
+}
+/* v4.7.34 item 1: stretch the expanded feedback sheet over the question
+   area in place — top just below the spell-card tabs, bottom at the tray
+   bottom, aligned to the card's left/right — instead of growing up from
+   the tray and half-covering the question title. Peek (sheet-peek)
+   clears the placement so the question and built tiles show again.
+   Layout skeleton never moves: the sheet is absolutely positioned and
+   the question text only toggles visibility (CSS :has above). */
+function placeFeedbackSheet(areaId){
+  var area = $(areaId); if(!area) return;
+  var fb = area.querySelector(".feedback");
+  var card = $(areaId === "scFeedback" ? "scTextCard" : "qCard");
+  var battle = document.body && (document.body.classList.contains("is-playing") ||
+    document.body.classList.contains("is-sc-boss"));
+  if(!fb || !card || !battle || fb.classList.contains("sheet-peek")){
+    area.classList.remove("fb-placed");
+    area.style.top = ""; area.style.height = "";
+    area.style.left = ""; area.style.right = ""; area.style.width = "";
+    return;
+  }
+  var parent = area.offsetParent || area.parentNode;
+  if(!parent || !parent.getBoundingClientRect) return;
+  var pr = parent.getBoundingClientRect(), cr = card.getBoundingClientRect();
+  var top = cr.top - pr.top + 14;
+  var height = pr.bottom - cr.top - 14 - 4;
+  if(height < 120 || height > window.innerHeight * 0.94) return;
+  area.classList.add("fb-placed");
+  area.style.top = Math.round(top) + "px";
+  area.style.height = Math.round(height) + "px";
+  area.style.left = Math.round(cr.left - pr.left) + "px";
+  area.style.right = "auto";
+  area.style.width = Math.round(cr.width) + "px";
+}
 function toggleFbPeek(btn){
   var fb = btn && btn.closest ? btn.closest(".feedback") : null;
   if(!fb) return;
   var peek = fb.classList.toggle("sheet-peek");
   btn.setAttribute("aria-expanded", peek ? "false" : "true");
   btn.textContent = peek ? "👀 展開回饋 ▴" : "👀 收埋回饋 · 睇返砌咗咩 ▾";
+  if(fb.parentNode && fb.parentNode.id) placeFeedbackSheet(fb.parentNode.id);
   if(!peek && fb.parentNode && fb.parentNode.id) fitFeedbackSheet(fb.parentNode.id);
 }
 /* v4.7.7: feedback sheet must show everything on one screen with
@@ -12426,26 +12983,129 @@ function fitFeedbackSheet(areaId){
   var area = $(areaId); if(!area) return;
   var fb = area.querySelector(".feedback");
   if(!fb || fb.classList.contains("sheet-peek")) return;
+  var sc = fb.querySelector(".fb-scroll");
+  function fits(){ return !sc || sc.scrollHeight <= sc.clientHeight + 1; }
+  function setScale(v){
+    fb.style.setProperty("--fb-scale", String(Math.round(v * 100) / 100));
+  }
+  /* v4.7.34: shrink further than before (floor 0.5, finer steps);
+     if even that cannot fit (longest names/Cues on a short phone),
+     .fb-tight trims the fixed chrome and caps the Cue/why box, then
+     the type regrows as far as the tight layout allows. Either way
+     the comparison row and action buttons stay fully on screen. */
+  fb.classList.remove("fb-tight");
   var scale = 1, guard = 0;
-  fb.style.setProperty("--fb-scale", "1");
-  while(guard < 12){
-    var sc = fb.querySelector(".fb-scroll");
-    var need = sc ? sc.scrollHeight : 0;
-    var have = sc ? sc.clientHeight : 0;
-    if(need <= have + 1) break;
-    scale -= 0.05;
-    if(scale < 0.6) break;
-    fb.style.setProperty("--fb-scale", String(Math.round(scale * 100) / 100));
+  setScale(1);
+  while(!fits() && guard < 16){
+    scale -= 0.04;
+    if(scale < 0.5){ scale = 0.5; setScale(scale); break; }
+    setScale(scale);
     guard++;
+  }
+  if(!fits()){
+    fb.classList.add("fb-tight");
+    guard = 0;
+    while(scale < 1 && guard < 16){
+      setScale(scale + 0.04);
+      if(!fits()){ setScale(scale); break; }
+      scale += 0.04;
+      guard++;
+    }
   }
 }
 var fbFitResizeTimer = null;
 window.addEventListener("resize", function(){
   if(fbFitResizeTimer) clearTimeout(fbFitResizeTimer);
   fbFitResizeTimer = setTimeout(function(){
+    placeFeedbackSheet("feedbackArea");
+    placeFeedbackSheet("scFeedback");
     fitFeedbackSheet("feedbackArea");
     fitFeedbackSheet("scFeedback");
   }, 160);
+});
+/* v4.7.34: 按空白位置去下一題 — after answer feedback is on screen,
+   tapping a blank / non-interactive area does exactly what the
+   下一題 (or 睇結果 / 返去答題) button does: advance() for the main
+   game (incl. wrong-question training, Part/Division, challenge),
+   scNext() for scenario / 今日溫習 / single-scenario detours.
+   Never fires from buttons, tiles, slots, skills, links, inputs or
+   anything with its own click handler; never while any dialog /
+   modal is open (法例原文 panel + highlighting, treasure choice,
+   Game Over, skill info, settings, theme intro, ...); never on a
+   drag/scroll, a long press, or while text is selected. A short
+   grace period after the feedback appears stops the submitting tap
+   (or a rapid double-tap on a tile) from skipping the feedback —
+   the 下一題 button itself stays immediately tappable as before. */
+var fbArmed = true, fbArmTimer = null, blankTapDown = null;
+function armBlankTapSoon(){
+  fbArmed = false;
+  if(fbArmTimer) clearTimeout(fbArmTimer);
+  fbArmTimer = setTimeout(function(){ fbArmed = true; fbArmTimer = null; }, 350);
+}
+function markFeedbackShown(){ armBlankTapSoon(); }
+function blankTapInteractive(el){
+  if(!el || el.nodeType !== 1 || !el.closest) return true;
+  return !!el.closest('button,a,input,select,textarea,label,[onclick],' +
+    '[role="button"],[role="link"],[role="tab"],[role="menuitem"],' +
+    '[role="switch"],[role="checkbox"],[contenteditable="true"],' +
+    '.tile-btn,.tile-slot,.skill-btn,#lawModal,#lawSelBtn,.tab-bar');
+}
+function blankTapModalOpen(){
+  var els = document.querySelectorAll(
+    '[role="dialog"],[role="alertdialog"],#treasureModal,#themeIntro,#skillInfoPop');
+  for(var i = 0; i < els.length; i++){
+    var el = els[i];
+    if(el.classList && el.classList.contains("hidden")) continue;
+    var cs = window.getComputedStyle ? getComputedStyle(el) : null;
+    if(cs && (cs.display === "none" || cs.visibility === "hidden")) continue;
+    var r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if(r && r.width > 0 && r.height > 0) return true;
+  }
+  return false;
+}
+document.addEventListener("pointerdown", function(e){
+  blankTapDown = { x:e.clientX, y:e.clientY, t:Date.now(), ts:e.timeStamp, target:e.target };
+}, true);
+document.addEventListener("pointercancel", function(){ blankTapDown = null; }, true);
+document.addEventListener("click", function(e){
+  /* Consume the press record: a click with no matching pointerdown
+     (keyboard / synthetic) must not be judged against a stale press
+     from an earlier tap on a button or tile. */
+  var down = blankTapDown; blankTapDown = null;
+  if(down && Date.now() - down.t > 3000) down = null;
+  if(e.defaultPrevented) return;
+  if(e.button != null && e.button !== 0) return;
+  if(!fbArmed) return;
+  if(down){
+    var dx = e.clientX - down.x, dy = e.clientY - down.y;
+    var held = (e.timeStamp != null && down.ts != null)
+      ? e.timeStamp - down.ts : Date.now() - down.t;
+    if(held > 700) return;                              /* long press */
+    if(dx * dx + dy * dy > 14 * 14) return;             /* drag / scroll */
+    if(blankTapInteractive(down.target)) return;
+  }
+  if(blankTapInteractive(e.target)) return;
+  var sel = window.getSelection ? window.getSelection() : null;
+  if(sel && !sel.isCollapsed && String(sel).length) return;
+  if(blankTapModalOpen()) return;
+  /* Scenario first: a single-scenario detour sits over the main game,
+     whose answered feedback is still in the DOM underneath. */
+  var scView = $("scenarioView"), scFb = $("scFeedback");
+  if(typeof SC !== "undefined" && SC && SC.answered && SC.current &&
+     scView && !scView.classList.contains("hidden") &&
+     scFb && scFb.querySelector(".feedback")){
+    armBlankTapSoon();
+    scNext();
+    return;
+  }
+  var mainLayout = $("mainLayout"), playView = $("playView"), fbArea = $("feedbackArea");
+  if(typeof G !== "undefined" && G && G.answered && G.currentQ &&
+     (!mainLayout || !mainLayout.classList.contains("hidden")) &&
+     playView && !playView.classList.contains("hidden") &&
+     fbArea && fbArea.querySelector(".feedback")){
+    armBlankTapSoon();
+    advance();
+  }
 });
 function showFeedback(ok, q, title){
   /* Compact in-place feedback: built slots stay marked green/red; below a
@@ -12453,8 +13113,7 @@ function showFeedback(ok, q, title){
      clear 下一題 button. A wrong answer also
      goes straight to 下一題 — there is NO retry of the same question. */
   G.feedbackQ = q;
-  var cueTxt = "";
-  if(q.c && q.c !== "—" && q.c !== "---") cueTxt = ' · 💡 ' + esc(q.c);
+  var cueTxt = (q.c && q.c !== "—" && q.c !== "---") ? q.c : "";
   var bossFightOn = !!(G.bossQMode && G.boss && !G.boss.dead);
   var bossDone = !!(G.bossQMode && G.boss && G.boss.dead && !G.gameOverPending);
   var isLastQ = !G.bossQMode && G.qPos >= G.queue.length && !(G.boss && !G.boss.dead) && G.pendingBoss < 0;
@@ -12467,32 +13126,38 @@ function showFeedback(ok, q, title){
   else if(ok && (G.pendingAllDone || bossDone) && !bossFightOn) nextBtn = '<button class="btn btn-sun" onclick="advance()">完成尋寶 🏆</button>';
   else if(!ok && (isLastQ || bossDone)) nextBtn = '<button class="btn btn-sun" onclick="advance()">睇結果 🏆</button>';
   else nextBtn = '<button class="btn btn-navy" onclick="advance()">下一題 →</button>';
-  var titleHtml = title ? '<div class="fb-line" style="margin-bottom:4px;font-size:.88rem">' + esc(title) + '</div>' : '';
+  var titleHtml = title ? '<div class="fb-note">' + esc(title) + '</div>' : '';
   var trainHtml = (G.trainMode && G.trainMsg) ? '<div class="fb-train-line">' + esc(G.trainMsg) + '</div>' : '';
   /* No rebuild practice after a wrong answer: show the correct number,
      name, Cue and difference, with 下一題 available immediately. */
   var diffHtml = (!ok && G.lastYours) ? diffHTML(G.lastYours, tileAnswerOf(q)) : "";
   var rewardGain = ok ? takeRewardGain() : null;
-  var coinHtml = rewardGain ? '<div><span class="fb-coins">' + esc(rewardGainText(rewardGain)) + '</span></div>' : "";
+  var rewardTxt = rewardGain ? rewardGainText(rewardGain) : "";
   var lookupHtml = (ok && isLookedUpMain(q)) ? '<div class="fb-train-line">🔎 查過總覽：呢題唔計分、唔派金幣經驗，當練習學返。</div>' : "";
   $("feedbackArea").innerHTML =
     '<div class="feedback ' + (ok?"ok":"no") + '">' +
       '<button type="button" class="fb-peek" onclick="toggleFbPeek(this)" aria-expanded="true">👀 收埋回饋 · 睇返砌咗咩 ▾</button>' +
       '<div class="fb-scroll">' +
       titleHtml +
-      '<div class="fb-line">' + (ok ? "✅ 正確答案：" : "❌ 正確答案：") + ' <b>' + esc(provDisp(TOPIC, q)) + '</b> ' + esc(q.t) + ((ZH_NAMES[TOPIC] && ZH_NAMES[TOPIC][lawNumKey(q.n)]) ? ' · ' + esc(ZH_NAMES[TOPIC][lawNumKey(q.n)]) : "") + cueTxt + (G.lastYours && !ok ? ' <span class="fb-rep">（你砌咗 ' + esc(G.lastYours) + '）</span>' : '') + '</div>' +
-      diffHtml +
+      fbStructuredHTML(ok, provDisp(TOPIC, q), q.t,
+        (ZH_NAMES[TOPIC] && ZH_NAMES[TOPIC][lawNumKey(q.n)]) || "",
+        cueTxt, diffHtml, rewardTxt) +
       trainHtml +
       lookupHtml +
-      coinHtml +
       '</div>' +
       '<div class="fb-actions">' +
         '<button type="button" class="btn law-btn" onclick="openLaw()">📖 法例原文</button>' +
         (!ok ? '<button type="button" class="btn sc-link-btn" onclick="openScenarioForProvision(\'' + TOPIC + '\',\'' + esc(q.n) + '\')">🎭 睇情境題</button>' : "") +
         nextBtn +
       '</div>' +
+      '<div class="fb-blank-hint" aria-hidden="true">👆 撳空白位置繼續</div>' +
     '</div>';
+  markFeedbackShown();
+  placeFeedbackSheet("feedbackArea");
   fitFeedbackSheet("feedbackArea");
+  if(window.requestAnimationFrame) requestAnimationFrame(function(){
+    placeFeedbackSheet("feedbackArea"); fitFeedbackSheet("feedbackArea");
+  });
   if(rewardGain) flyRewardToHud(rewardGain, "main");
   updateBest();
   announce((ok ? "答啱。" : "答錯。") + "正確答案係 " + provDisp(TOPIC, q) + " " + q.t);
@@ -12947,7 +13612,7 @@ function trainAnswer(ok, q){
     G.trainTotal = G.trainCleared + G.wrong.length;
     if(G.trainQueue.length === 0) G.trainSession = false;
     var stOk = $("battleStatus");
-    if(stOk){ stOk.className = "battle-status win"; stOk.textContent = "答啱 +1 分 · " + (res.removed ? "已清除呢題錯題" : "仲要隔開再答啱先剔走") + "。仲剩 " + G.wrong.length + " 題"; }
+    if(stOk){ stOk.className = "battle-status win"; stOk.textContent = "+1 分 · " + (res.removed ? "已清除呢題錯題" : "仲要隔開再答啱先剔走") + "。仲剩 " + G.wrong.length + " 題"; }
     updateTrainPills();
     renderSkills();
     renderBlood();
@@ -12967,7 +13632,7 @@ function trainAnswer(ok, q){
     }
     G.trainMsg = "📌 呢題留喺錯題簿再練（仲剩 " + G.wrong.length + " 題）";
     var stNo = $("battleStatus");
-    if(stNo){ stNo.className = "battle-status lose"; stNo.textContent = "📌 答錯 — 呢題留喺錯題簿再練（唔扣血）"; }
+    if(stNo){ stNo.className = "battle-status lose"; stNo.textContent = "📌 呢題留喺錯題簿再練（唔扣血）"; }
     updateTrainPills();
     renderSkills();
     renderWrong();
@@ -13278,7 +13943,7 @@ function flipQuestionCard(){
    keeps its own records. */
 var SAVE_KEY = "bankruptcyQuiz.v1";
 var SESSION_ID = "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
-var SETTINGS = { musicOn:true, musicVol:0.25, sfxOn:true, anim:"rich", vibrate:true, todaySide:"all", todaySideChosen:false, readFont:1, uiFont:1, introLen:"full", lawLang:"both", seenV42:false, seenV44:false, seenV441:false, seenV45:false, storageWarnSeen:false, reportEnabled:true, nickname:"", nickAsked:false, deviceId:"", opens:0 };
+var SETTINGS = { musicOn:true, musicVol:0.25, sfxOn:true, anim:"rich", vibrate:true, autoSubmit:true, todaySide:"all", todaySideChosen:false, readFont:1, uiFont:1, introLen:"full", lawLang:"both", seenV42:false, seenV44:false, seenV441:false, seenV45:false, storageWarnSeen:false, reportEnabled:true, nickname:"", nickAsked:false, deviceId:"", opens:0 };
 var lastTopicPlayed = "";
 var HAD_SAVE = false;          /* a save existed before this load (returning player) */
 var STORAGE_OK = true;         /* localStorage probe / last saveAll result */
@@ -13819,6 +14484,7 @@ function applySettings(){
   }
   var sa = $("setAnim"); if(sa) sa.value = SETTINGS.anim || "rich";
   var sv = $("setVibrate"); if(sv) sv.checked = !!SETTINGS.vibrate;
+  var sas = $("setAutoSubmit"); if(sas) sas.checked = SETTINGS.autoSubmit !== false;
   applyReadFont();
   applyUiFont();
   var si = $("setIntroLen"); if(si) si.value = SETTINGS.introLen || "full";
@@ -13836,6 +14502,17 @@ function setAnimLevel(v){
   saveAll();
 }
 function setVibrate(on){ SETTINGS.vibrate = !!on; if(on) vibrate(20); saveAll(); }
+/* v4.7.30: auto-submit is a player choice (default on, saved).
+   Off = filling the last slot waits; the player taps 出招 to submit,
+   and can still remove/clear tiles first. Turning it off cancels any
+   auto-submit already counting down. */
+function autoSubmitOn(){ return SETTINGS.autoSubmit !== false; }
+function setAutoSubmit(on){
+  SETTINGS.autoSubmit = !!on;
+  if(!on){ tileAutoToken++; scTileAutoToken++; }
+  saveAll();
+  toast(on ? "🧩 砌滿自動提交：開" : "🧩 砌滿自動提交：關（砌滿要自己撳出招）");
+}
 /* Reading font size (總覽 / 原文 / 白話 only — battle keeps its
    one-screen anti-zoom layout untouched). Saved in SETTINGS. */
 function applyReadFont(){
@@ -13952,7 +14629,7 @@ function diffHTML(yours, correct){
     }
     return '<div class="diff-row"><span>' + label + "</span>" + chips + "</div>";
   }
-  return '<div class="diff-box">' + row("你砌：", y, c) + row("正確：", c, y) + "</div>";
+  return '<div class="diff-box">' + row("你砌咗", y, c) + row("正確", c, y) + "</div>";
 }
 
 /* ---------- overview filters / bookmarks ---------- */
@@ -14936,8 +15613,8 @@ function openScenarioForProvision(topic, n){
     if(!found){ toast("🎭 情境題載入唔到，請檢查網絡再試"); return; }
     var detourTheme = (G && G.runTheme && themePoolEntry(G.runTheme)) ? G.runTheme : (RUN_THEME || TOPIC);
     var detourExclude = -1;
-    if(G && G.currentMonster && TOPIC_DEFS[detourTheme]){
-      var detourMons = TOPIC_DEFS[detourTheme].monsters;
+    if(G && G.currentMonster && (THEME_DEFS[detourTheme] || TOPIC_DEFS[detourTheme])){
+      var detourMons = (THEME_DEFS[detourTheme] || TOPIC_DEFS[detourTheme]).monsters;
       for(var dmi = 0; dmi < detourMons.length; dmi++)
         if(detourMons[dmi].en === G.currentMonster.en){ detourExclude = dmi; break; }
     }
@@ -15244,8 +15921,8 @@ function scMechOf(boss){
   return bossMechanicFor(["shield","regen","weakness"].indexOf((boss && boss.mechanic) || "shield"));
 }
 function scSpawnBoss(topic){
-  topic = (SC && SC.theme && TOPIC_DEFS[SC.theme]) ? SC.theme : topic;
-  var bosses = TOPIC_DEFS[topic].bosses;
+  topic = (SC && SC.theme && (THEME_DEFS[SC.theme] || TOPIC_DEFS[SC.theme])) ? SC.theme : topic;
+  var bosses = (THEME_DEFS[topic] || TOPIC_DEFS[topic]).bosses;
   var di = drawDeckIndex(SC, "bossDeck", "bossDeckTheme", "lastBossIdx", bosses.length, topic, -1);
   var mech = bossMechanicFor(SC.bossSeq);
   var hp = BOSS_HP;
@@ -15269,8 +15946,8 @@ function scSpawnBoss(topic){
    element rotating by definition index like the main game. The same
    monster stays across questions until defeated. */
 function scSpawnMonster(topic){
-  topic = (SC && SC.theme && TOPIC_DEFS[SC.theme]) ? SC.theme : topic;
-  var mons = TOPIC_DEFS[topic].monsters;
+  topic = (SC && SC.theme && (THEME_DEFS[SC.theme] || TOPIC_DEFS[SC.theme])) ? SC.theme : topic;
+  var mons = (THEME_DEFS[topic] || TOPIC_DEFS[topic]).monsters;
   var idx = drawDeckIndex(SC, "monsterDeck", "monsterDeckTheme", "lastMonsterIdx", mons.length, topic, -1);
   var rare = !SC.returnToGame && (!!mons[idx].rareMon || Math.random() < 0.08);
   var mhp = rare ? 3 : monsterHpRoll(scenarioMonsterProgress());
@@ -15303,7 +15980,7 @@ function scRenderBlood(){
   var low = blood <= 3;
   var row = $("scPlayerBlood");
   if(row){
-    row.className = "blood-row" + (low ? " low" : "");
+    row.className = "blood-row " + hpStageClass(blood, SC.maxBlood) + (low ? " low" : "");
     var segs = "";
     for(var i = 0; i < SC.maxBlood; i++) segs += '<i class="' + (i < blood ? "" : "off") + '"></i>';
     row.innerHTML = '<span class="blood-ico" aria-hidden="true">🩸</span><span class="blood-segs" aria-hidden="true">' + segs + '</span><span class="blood-num">' + blood + "/" + SC.maxBlood + '</span>';
@@ -15320,6 +15997,8 @@ function scRenderBossHp(pop){
   var bar = $("scMonsterBlood");
   if(!bar || !SC || !SC.boss) return;
   var hp = Math.max(0, SC.boss.hp), maxHp = Math.max(1, SC.boss.maxHp);
+  bar.classList.remove("hp-high", "hp-mid", "hp-low");
+  bar.classList.add(hpStageClass(hp, maxHp));
   var dropsEl = $("scMonsterBloodDrops"), numEl = $("scMonsterBloodNum");
   if(dropsEl){
     var drops = "";
@@ -15403,6 +16082,7 @@ function scRenderBattle(){
     if(boss.fresh){
       boss.fresh = false;
       playMonsterEntrance(av, $("scMonsterFighter"));
+      if(boss.boss) showBossWarning("scBattleArena", boss.def.name);
       if(boss.boss && !boss.ultShown){
         boss.ultShown = true;
         var ultTopic = boss.topic, scRef = SC;
@@ -15679,7 +16359,7 @@ function scMonsterAttackFX(result){
   else if(result === "ended")
     scSetBattleStatus("🩸 血扣晒 — Game Over！", "lose");
   else
-    scSetBattleStatus("❌ 答錯", "lose"); /* v4.7.12: 答案框唔show答錯扣1血嗰句 */
+    scSetBattleStatus("💥 " + foeWord + "反擊！", "lose"); /* v4.7.12: 答案框唔show答錯扣1血嗰句 */
   setTimeout(function(){
     if(mf) mf.classList.remove("attacking","enraged");
     if(pf) pf.classList.remove("hurt");
@@ -15953,6 +16633,7 @@ function scBuildTilePool(q){
   return pool;
 }
 function scRenderTiles(q, animate){
+  scTileAutoToken++;
   SC.tileAnswer = tileAnswerOf(q);
   SC.tilePool = scBuildTilePool(q);
   SC.tileBuilt = [];
@@ -15987,7 +16668,7 @@ function scPaintTiles(animate){
         '<button type="button" class="btn btn-ghost tile-clear" onclick="scTileClear()"' + (SC.tileBuilt.length && !SC.answered ? "" : " disabled") + '>🧹 清除</button>' +
         '<button type="button" class="btn btn-play tile-submit" onclick="scTileSubmit()"' + (full && !SC.answered ? "" : " disabled") + '>' + (full ? "⚔️ 蓄力完成 · 出招 " + prefix + esc(scBuiltString()) : "✅ 提交") + '</button>' +
       '</div>' +
-      '<p class="tile-hint">🧩 砌磚蓄力 · 砌滿出招攻擊 · 撳格仔拎走</p>' +
+      '<p class="tile-hint">🧩 砌磚蓄力 · ' + (autoSubmitOn() ? "砌滿自動出招" : "砌滿撳出招提交") + ' · 撳格仔拎走</p>' +
     '</div>';
   moveSlotsToCloud("scSlotCloud", area);
   scSyncTileCharge();
@@ -16001,12 +16682,28 @@ function scTileTap(idx){
   var to = tileCenterOf(document.querySelectorAll("#scSlotCloud .tile-slot")[slotIdx]);
   SC.tileBuilt.push(idx);
   scPaintTiles();
+  vibrate(12);
+  tilePressFlash(document.querySelector('#scTileArea .tile-btn[data-tile="' + idx + '"]'));
   flyTileSpark(from, to, 0, "sc");
   popTileEl(document.querySelector('#scTileArea .tile-btn[data-tile="' + idx + '"]'), "tile-used-pop", 0);
-  popTileEl(document.querySelectorAll("#scSlotCloud .tile-slot")[slotIdx], "slot-pop", 240);
+  var scSlotsAfter = document.querySelectorAll("#scSlotCloud .tile-slot");
+  tilePressFlash(scSlotsAfter[slotIdx]);
+  popTileEl(scSlotsAfter[slotIdx], "slot-pop", 240);
+  var scAutoToken = ++scTileAutoToken;
+  if(autoSubmitOn() && SC.tileBuilt.length >= SC.tileAnswer.length){
+    var scAutoQ = SC.current;
+    setTimeout(function(){
+      if(scAutoToken !== scTileAutoToken || !autoSubmitOn()) return;
+      if(!SC || SC.answered || SC.current !== scAutoQ) return;
+      if(SC.tileBuilt.length < SC.tileAnswer.length) return;
+      scTileSubmit();
+    }, 380);
+  }
 }
 function scTileRemove(slotIdx){
   if(!SC || SC.answered || slotIdx < 0 || slotIdx >= SC.tileBuilt.length) return;
+  scTileAutoToken++;
+  vibrate(8);
   var tileIdx = SC.tileBuilt[slotIdx];
   var from = tileCenterOf(document.querySelectorAll("#scSlotCloud .tile-slot")[slotIdx]);
   var to = tileCenterOf(document.querySelector('#scTileArea .tile-btn[data-tile="' + tileIdx + '"]'));
@@ -16018,6 +16715,8 @@ function scTileRemove(slotIdx){
 }
 function scTileClear(){
   if(!SC || SC.answered || !SC.tileBuilt.length) return;
+  scTileAutoToken++;
+  vibrate(8);
   var slotsBefore = document.querySelectorAll("#scSlotCloud .tile-slot");
   var pairs = SC.tileBuilt.map(function(tileIdx, i){
     return { tileIdx:tileIdx, from:tileCenterOf(slotsBefore[i]),
@@ -16048,6 +16747,7 @@ function scMarkTiles(ok){
 }
 function scTileSubmit(){
   if(!SC || SC.answered || !SC.current) return;
+  scTileAutoToken++;
   if(SC.tileBuilt.length < SC.tileAnswer.length) return;
   var built = scBuiltString();
   var q = SC.current;
@@ -16198,8 +16898,7 @@ function scTileSubmit(){
 function scShowFeedback(ok, title){
   var q = SC.current;
   var prefix = scPrefix(q.topic, q.n);
-  var cueTxt = (q.c && q.c !== "—" && q.c !== "---") ? ' · 💡 ' + esc(q.c) : "";
-  var zhTxt = q.zh ? ' · ' + esc(q.zh) : "";
+  var cueTxt = (q.c && q.c !== "—" && q.c !== "---") ? q.c : "";
   var willExtend = SC.pos >= SC.order.length - 1 && scWillExtendBonus();
   var isLast = SC.gameOverPending ||
     (SC.pos >= SC.order.length - 1 && !willExtend);
@@ -16209,24 +16908,29 @@ function scShowFeedback(ok, title){
     '<div class="feedback ' + (ok ? "ok" : "no") + '">' +
       '<button type="button" class="fb-peek" onclick="toggleFbPeek(this)" aria-expanded="true">👀 收埋回饋 · 睇返砌咗咩 ▾</button>' +
       '<div class="fb-scroll">' +
-      (title ? '<div class="fb-line" style="margin-bottom:4px;font-size:.88rem">' + esc(title) + '</div>' : "") +
-      '<div class="fb-line">' + (ok ? "✅ 正確答案：" : "❌ 正確答案：") + ' <b>' + esc(scFullDisp(q)) + '</b> ' + esc(q.t) + zhTxt + cueTxt +
-        (SC.lastYours && !ok ? ' <span class="fb-rep">（你砌咗 ' + esc(SC.lastYours) + '）</span>' : "") + '</div>' +
-      diffHtml +
-      (q.why ? '<div class="sc-why">📌 點解啱：' + esc(q.why) + '</div>' : "") +
+      (title ? '<div class="fb-note">' + esc(title) + '</div>' : "") +
+      fbStructuredHTML(ok, scFullDisp(q), q.t, q.zh || "", cueTxt,
+        diffHtml,
+        rewardGain ? rewardGainText(rewardGain) : "") +
+      (q.why ? '<div class="sc-why fb-why"><span class="fb-why-label">📌 點解啱</span>' + esc(q.why) + '</div>' : "") +
       (SC.lastRes && SC.lastRes.removed
         ? '<div class="fb-train-line">🎯 隔開答啱第二次，呢題已剔出錯題簿。</div>'
         : !ok
           ? '<div class="fb-train-line">📌 呢題已入錯題簿（同主線共用），錯題訓練同今日溫習會再出；隔開答啱兩次先剔走。</div>' : "") +
       (SC.battleNote ? '<div class="fb-train-line">' + esc(SC.battleNote) + '</div>' : "") +
-      (rewardGain ? '<div><span class="fb-coins">' + esc(rewardGainText(rewardGain)) + '</span></div>' : "") +
       '</div><div class="fb-actions">' +
         '<button type="button" class="btn law-btn" onclick="scOpenLaw()">📖 法例原文</button>' +
         '<button type="button" class="btn btn-navy" onclick="scNext()">' +
           (SC.returnToGame ? "⬅️ 返去答題" : SC.gameOverPending ? "🩸 Game Over — 睇結果" : isLast ? "睇結果 🏆" : "下一題 →") + '</button>' +
       '</div>' +
+      '<div class="fb-blank-hint" aria-hidden="true">👆 撳空白位置繼續</div>' +
     '</div>';
+  markFeedbackShown();
+  placeFeedbackSheet("scFeedback");
   fitFeedbackSheet("scFeedback");
+  if(window.requestAnimationFrame) requestAnimationFrame(function(){
+    placeFeedbackSheet("scFeedback"); fitFeedbackSheet("scFeedback");
+  });
   if(rewardGain) flyRewardToHud(rewardGain, "sc");
   announce((ok ? "答啱。" : "答錯。") + "正確答案係 " + scFullDisp(q) + " " + q.t + "。" + q.why);
   var fbEl = $("scFeedback").firstElementChild;
@@ -17094,8 +17798,9 @@ function petState(id){
 }
 /* v4.7.26: one canonical 2D painted artwork per pet x stage
    (assets/battle2d/pet-*), same chibi painted style as the monsters,
-   used everywhere: homepage, pet home, evolution route, switch cards,
-   picker, intro, battle and results. */
+   used on the homepage, pet home, evolution route, switch cards,
+   picker and results. v4.7.31: battle + theme intro use the separate
+   right-facing pet-*-battle.webp pose (see battlePet2dHTML). */
 function petImg(id, stage){
   stage = Math.max(1, Math.min(5, stage || 1));
   return "assets/battle2d/pet-" + id + "-" + stage + ".webp";
