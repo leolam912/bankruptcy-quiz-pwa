@@ -1,4 +1,4 @@
-/* 破產清盤Quiz service worker (v4.9.6)
+/* 破產清盤Quiz service worker (v4.9.7)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
@@ -18,7 +18,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v4.9.6";
+var CACHE_VERSION = "bo-quiz-v4.9.7";
 var SHELL = [
   "./",
   "index.html",
