@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<!-- PWA (v4.9.4): add to iPhone home screen -> standalone full-screen app.
+<!-- PWA (v4.9.5): add to iPhone home screen -> standalone full-screen app.
      The service worker (sw.js) sits beside this file so its scope covers
      the whole app; manifest sits at the app root beside sw.js, icons live under assets/. All paths are
      relative so the public link works under any prefix. iOS uses the
@@ -5981,7 +5981,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
 <div class="title-strip">
   <span class="firefly f1" aria-hidden="true"></span><span class="firefly f2" aria-hidden="true"></span><span class="firefly f3" aria-hidden="true"></span><span class="firefly f4" aria-hidden="true"></span>
   <div class="title-row"><img class="app-logo" src="assets/pwa/icon-192.png" alt="App logo：戴圓眼鏡嘅森林精靈睇緊法典，下面有金色「破產清盤」字" width="58" height="58"><h1 class="gamefont" id="titleH1">⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span></h1></div>
-  <p id="titleDesc">同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎲 每局隨機抽主題。答題賺經驗，升 Lv 進化。</p>
+  <p id="titleDesc">同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎨 每局開波前揀主題（18 個＋🎲隨機）。答題賺經驗，升 Lv 進化。</p>
 </div>
 
 
@@ -6016,10 +6016,6 @@ body.is-playing #answerArea .btnrow{display:none !important}
     </div>
   </div>
   <p class="home-guide hidden" id="homeGuide">👋 第一次玩？<b>建議由 Cap. 6 破產條例開始</b>，或者撳上面「今日溫習」即刻試一局。</p>
-  <button type="button" class="theme-choice-entry" onclick="openThemePicker()" aria-haspopup="dialog" aria-label="揀主題：18 個主題或者隨機，所有模式適用">
-    <span class="tce-txt"><b>🎨 主題：<span class="theme-choice-label">🎲 隨機主題</span></b><span>18 個主題揀定一個，或者每局隨機抽 · 所有模式適用</span></span>
-    <span class="tce-badge">揀 ▶</span>
-  </button>
   <div class="portal-row" id="portalRow">
     <button type="button" class="portal-card bk" onclick="openPortal('bk')" aria-label="個人破產入口：Cap. 6、Cap. 6A、Cap. 6E，共 482 條">
       <span class="portal-ico" aria-hidden="true">👤</span>
@@ -6045,7 +6041,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="topic-card forest topic-row">
       <span class="topic-emoji" aria-hidden="true">🌲</span>
       <span class="topic-main"><b class="topic-name">Cap. 6 破產條例</b><span class="topic-prog" id="topicProgCap6">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap6')">🎲 隨機主題 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap6')">🎨 揀主題開局 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap6')">📚 總覽（189）</button>
         <span class="topic-wrong-pill" id="topicWrongCap6">📕 錯題 0</span>
@@ -6054,7 +6050,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="topic-card space topic-row">
       <span class="topic-emoji" aria-hidden="true">🚀</span>
       <span class="topic-main"><b class="topic-name">Cap. 6A 破產規則</b><span class="topic-prog" id="topicProgCap6a">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap6a')">🎲 隨機主題 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap6a')">🎨 揀主題開局 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap6a')">📚 總覽（266）</button>
         <span class="topic-wrong-pill" id="topicWrongCap6a">📕 錯題 0</span>
@@ -6063,7 +6059,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="topic-card ocean topic-row">
       <span class="topic-emoji" aria-hidden="true">🌊</span>
       <span class="topic-main"><b class="topic-name">Cap. 6E 債權證明規則</b><span class="topic-prog" id="topicProgCap6e">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap6e')">🎲 隨機主題 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap6e')">🎨 揀主題開局 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap6e')">📚 總覽（27）</button>
         <span class="topic-wrong-pill" id="topicWrongCap6e">📕 錯題 0</span>
@@ -6074,7 +6070,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="topic-card acolony topic-row">
       <span class="topic-emoji" aria-hidden="true">👽</span>
       <span class="topic-main"><b class="topic-name">Cap. 32 公司（清盤及雜項條文）條例</b><span class="topic-prog" id="topicProgCap32">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32')">🎲 隨機主題 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32')">🎨 揀主題開局 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap32')">📚 總覽（299）</button>
         <span class="topic-wrong-pill" id="topicWrongCap32">📕 錯題 0</span>
@@ -6083,7 +6079,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="topic-card acourt topic-row">
       <span class="topic-emoji" aria-hidden="true">⚙️</span>
       <span class="topic-main"><b class="topic-name">Cap. 32H 公司（清盤）規則</b><span class="topic-prog" id="topicProgCap32h">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32h')">🎲 隨機主題 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32h')">🎨 揀主題開局 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap32h')">📚 總覽（225）</button>
         <span class="topic-wrong-pill" id="topicWrongCap32h">📕 錯題 0</span>
@@ -6092,7 +6088,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="topic-card aexile topic-row">
       <span class="topic-emoji" aria-hidden="true">🤖</span>
       <span class="topic-main"><b class="topic-name">董事取消資格 32I／32J／32K</b><span class="topic-prog" id="topicProgCap32d">未開始</span></span>
-      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32d')">🎲 隨機主題 ▶</button>
+      <button class="btn btn-play topic-enter" onclick="selectTopic('cap32d')">🎨 揀主題開局 ▶</button>
       <span class="topic-subrow">
         <button class="btn btn-overview" onclick="openOverviewFromTopic('cap32d')">📚 總覽（17）</button>
         <span class="topic-wrong-pill" id="topicWrongCap32d">📕 錯題 0</span>
@@ -6125,7 +6121,6 @@ body.is-playing #answerArea .btnrow{display:none !important}
         <button type="button" class="btn btn-ghost sc-exit" onclick="exitScenario()">🔀 返第一頁</button>
       </div>
       <p class="sc-home-sub">1,023 題，每條條文一題；揀一類集中練，唔限時，每題打怪、答錯扣 1 滴血。</p>
-      <button type="button" class="btn btn-ghost theme-choice-btn" onclick="openThemePicker()" aria-haspopup="dialog">🎨 主題：<b class="theme-choice-label">🎲 隨機主題</b> · 揀主題 ▶</button>
       <details class="howto-details sc-howto"><summary>📖 情境題玩法說明（撳開睇）</summary>
       <p class="sc-home-sub">1,023 題，每條條文一題（👤 個人破產 482 題＋🏢 公司清盤 541 題），上面可以揀系列。揀一類集中練，進度逐類存喺呢部機。唔限時；每題都有打怪畫面：寵物企左邊打怪獸，答啱扣怪獸血（🌿🌊🔥 屬性剋制傷害加倍），答錯扣自己 1 滴血（共 10 滴），同一隻怪獸留低再戰；普通怪獸 1–3 滴血（前期多數 1 滴，後期多啲血；✨ 稀有怪 3 滴，打低有額外獎勵），每答啱 10 題出現 👑 Boss（5 滴血，護盾／再生／弱點機制，打低回 2 滴兼有寶藏揀）。屬性剋制答啱打 2 血，一擊打低 2 血怪；3 血怪要用剋制加技能／大招，或者答啱三次。血扣晒 Game Over——今次完結，但已賺嘅金幣經驗、錯題同進度全部保留。技能同連擊大招同主線一樣。完成獎勵按答啱比例派。🌅 今日溫習一樣有打怪畫面同扣血。</p>
       </details>
@@ -6303,11 +6298,10 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div id="startView">
       <div class="start-hero">
         <span class="big-emoji" aria-hidden="true" id="startEmoji">🐢</span>
-        <h2 id="startTitle">準備好未？🎲 今局隨機主題</h2>
+        <h2 id="startTitle">準備好未？🎨 開波前揀主題</h2>
         <p id="startDesc">189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！</p>
-        <button class="btn btn-play btn-big" id="startBtn" onclick="startJourney()">▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）</button>
-        <button type="button" class="btn btn-ghost theme-choice-btn" onclick="openThemePicker()" aria-haspopup="dialog">🎨 主題：<b class="theme-choice-label">🎲 隨機主題</b> · 揀主題 ▶</button>
-        <div class="mode-box" role="group" aria-label="玩法選擇">
+        <button class="btn btn-play btn-big" id="startBtn" onclick="startJourney()">▶️ 開始冒險（🎨 揀主題 · 🧩 砌編號）</button>
+          <div class="mode-box" role="group" aria-label="玩法選擇">
           <div class="mode-row" id="modeRow">
             <button type="button" class="mode-btn" data-mode="full" onclick="setMode('full')">🏰 全程</button>
             <button type="button" class="mode-btn" data-mode="short10" onclick="setMode('short10')">⚡ 10 題</button>
@@ -6429,8 +6423,8 @@ body.is-playing #answerArea .btnrow{display:none !important}
         <div class="btnrow">
           <button class="btn btn-train btn-sm train-entry-btn" onclick="startTraining()" disabled>🎯🧩 錯題砌編號訓練（暫時冇錯題）</button>
           <button class="btn btn-ghost btn-sm" onclick="backToTopics()">🔀 返去揀課題（進度會保留）</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openThemePicker()" aria-haspopup="dialog">🎨 揀主題（<b class="theme-choice-label">🎲 隨機主題</b>）</button>
-          <button class="btn btn-ghost btn-sm" id="leaveThemeBtn" onclick="askLeaveTheme()">🚪 離開主題（下次隨機新主題）</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openThemePicker()" aria-haspopup="dialog">🎨 換主題（而家：<b class="theme-choice-label">未揀</b>）</button>
+          <button class="btn btn-ghost btn-sm" id="leaveThemeBtn" onclick="askLeaveTheme()">🚪 離開主題（下次入嚟再揀）</button>
         </div>
       </div>
     </div>
@@ -6555,7 +6549,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.9.4</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.9.5</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -6598,7 +6592,6 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>🔎 閱讀字體（總覽／原文／白話）</span><select id="setReadFont" onchange="setReadFont(this.value)" aria-label="閱讀字體大小"><option value="1">標準</option><option value="1.15">大</option><option value="1.3">特大</option></select></div>
     <div class="set-row"><span>🔤 全域字體</span><select id="setUiFont" onchange="setUiFont(this.value)" aria-label="全域字體大小"><option value="1">標準</option><option value="1.12">大</option></select></div>
     <div class="set-row"><span>🎲 主題動畫</span><select id="setIntroLen" onchange="setIntroLen(this.value)" aria-label="入場主題動畫長度"><option value="full">完整（5 秒）</option><option value="short">簡短</option><option value="off">關</option></select></div>
-    <div class="set-row"><span>🎨 主題選擇</span><button type="button" class="btn btn-ghost btn-sm" onclick="openThemePicker()" aria-haspopup="dialog"><b class="theme-choice-label">🎲 隨機主題</b> · 揀 ▶</button></div>
     <div class="set-row"><span>📖 原文語言</span><select id="setLawLang" onchange="setLawLang(this.value)" aria-label="法例原文語言"><option value="both">中英對照（預設）</option><option value="zh">中文</option><option value="en">英文</option></select></div>
     <div class="set-row"><span>📳 震動回饋</span><label class="set-check"><input type="checkbox" id="setVibrate" onchange="setVibrate(this.checked)"> 開</label></div>
     <div class="set-row"><span>🧩 砌滿自動提交</span><label class="set-check"><input type="checkbox" id="setAutoSubmit" onchange="setAutoSubmit(this.checked)"> 開</label></div>
@@ -6606,7 +6599,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
     <p class="set-note">音樂跟 checkpoint 場景變，Boss 戰加速。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.9.4<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v4.9.5<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <p class="set-note set-note-tiny">💾 紀錄只存喺呢條連結／呢部裝置，兩條連結（Muse 同主畫面版）嘅進度唔互通，唔好撈亂用。</p>
@@ -6615,10 +6608,10 @@ body.is-playing #answerArea .btnrow{display:none !important}
 </div>
 <div id="themePickerModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="themePickerTitle" onclick="if(event.target===this) closeThemePicker()">
   <div class="app-card theme-pick-card">
-    <h2 id="themePickerTitle">🎨 揀主題</h2>
-    <p class="theme-pick-note">揀定一個主題，之後每一局（主線／情境／今日溫習／錯題訓練／挑戰）都用佢，背景同怪獸跟主題；揀「🎲 隨機」就每局抽。選擇會記住，喺暫停畫面揀會即刻換（進度保留）。</p>
+    <h2 id="themePickerTitle">🎨 揀今局主題</h2>
+    <p class="theme-pick-note" id="themePickNote">揀今局主題：18 個主題揀一個，或者「🎲 隨機」抽一個。揀完即刻開波；每一局都會再揀過，續玩就保留原本主題。</p>
     <div class="theme-pick-grid" id="themePickGrid" role="group" aria-label="18 個主題加隨機"></div>
-    <div class="btnrow"><button type="button" class="btn btn-sun" onclick="closeThemePicker()">完成</button></div>
+    <div class="btnrow"><button type="button" class="btn btn-ghost hidden" id="themePickCancel" onclick="closeThemePicker()">取消，唔開局住</button><button type="button" class="btn btn-sun" id="themePickDone" onclick="closeThemePicker()">完成</button></div>
   </div>
 </div>
 <div id="nicknameModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="nicknameTitle">
@@ -9424,12 +9417,12 @@ var THEME_DEFS = {
   halloween: { monsters: MONSTERS_HALLOWEEN, bosses: BOSSES_HALLOWEEN, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺夜鎮廣場休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續闖夜鎮（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } }
 };
 var TOPIC_DEFS = {
-  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.4"} },
-  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.4"} },
-  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.4"} },
-  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.4"} },
-  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.4"} },
-  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.9.4"} }
+  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.5"} },
+  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.5"} },
+  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.5"} },
+  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.5"} },
+  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v4.9.5"} },
+  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v4.9.5"} }
 };
 
 /* ===== v4.0.1: six topics, two portals （個人破產 / 公司清盤） ===== */
@@ -9552,14 +9545,14 @@ var STATES = {};
    shows its own "返去第一頁" return bars. */
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
-var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎲 每局隨機抽主題。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.9.4";
+var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎨 每局開波前揀主題（18 個＋🎲隨機）。答題賺經驗，升 Lv 進化。";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v4.9.5";
 function freshState(){
   return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterDeck:null, monsterDeckTheme:"", lastBossIdx:-1, bossDeck:null, bossDeckTheme:"", lastTrainMonsterIdx:-1, trainMonsterDeck:null, trainMonsterDeckTheme:"", monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, lookedUpKey:"", monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
     trainMode:false, trainSession:false, trainQueue:[], trainCleared:0, trainTotal:0, trainScore:0, trainMsg:"", trainStreak:0, trainSessionSeq:0, trainProgressed:0,
     mode:"full", pendingMode:"full", partName:"", pendingPart:"", challengeCode:"", runTotal:0, runAnswered:0, runWrong:0, runCoins:0, runExp:0, trainCoins:0, trainExp:0, bossDefeated:0, runRecorded:false, learn:{}, bookmarks:{}, stats:{attempts:0,correct:0,best:0,bestShort:0}, answerSeq:0,
-    tilePool:[], tileBuilt:[], tileAnswer:"", runTheme:"", trainTheme:"", themeLeft:false };
+    tilePool:[], tileBuilt:[], tileAnswer:"", runTheme:"", runThemePicked:false, trainTheme:"", trainThemePicked:false, themeLeft:false };
 }
 function loadTopicGlobals(key){
   var def = TOPIC_DEFS[key]; if(!def) return;
@@ -9605,61 +9598,72 @@ function themePoolEntry(key){
 }
 function runThemeKey(){ return RUN_THEME || TOPIC; }
 function runThemeEntry(){ return themePoolEntry(runThemeKey()); }
-/* v4.9.4: 🎨 player-chosen theme. SETTINGS.themeChoice is "random"
-   (default: roll every run, as before) or one THEME_POOL key (that
-   theme every run). rollRunTheme() is the single entry every mode
-   uses to start a run — main / scenario / 今日溫習 / wrong training /
-   challenge / Game-Over restart — so the choice applies everywhere.
-   🚪 離開主題 still clears the current run's theme; the next entry
-   then re-applies the choice (random rolls fresh, a chosen theme
-   comes back — pick another in the picker to change it). */
-function themeChoiceKey(){
-  var k = (typeof SETTINGS !== "undefined" && SETTINGS) ? SETTINGS.themeChoice : "";
-  return (k && k !== "random" && themePoolEntry(k)) ? k : "";
+/* v4.9.5: 🎨 choose the theme at the start of EVERY new game.
+   v4.9.4 remembered a fixed theme in SETTINGS; Chi clarified the
+   choice happens each time a game is entered, so there is no
+   remembered/fixed theme any more: every new run (main / scenario /
+   今日溫習 / wrong training / challenge / Game-Over restart / replay)
+   opens the picker (18 themes + 🎲 random) BEFORE the theme intro,
+   and cancelling the picker cancels entering the game. Continue /
+   resume of a run already in progress keeps its theme with no
+   picker; the only resume that asks is after 🚪 離開主題 cleared the
+   theme (progress kept, pick the replacement). The pause screen can
+   still swap the current run's theme immediately. */
+var themePickPending = null;
+function resolveThemePick(key){
+  if(key === "random")
+    return { entry: THEME_POOL[Math.floor(Math.random() * THEME_POOL.length)], picked:false };
+  var e = themePoolEntry(key);
+  return e ? { entry:e, picked:true } : null;
 }
-function themeChoiceEntry(){ return themePoolEntry(themeChoiceKey()); }
-function themeChoiceLabel(){
-  var e = themeChoiceEntry();
-  return e ? e.icon + " " + e.name : "🎲 隨機主題";
+function rollRunTheme(key){
+  var r = resolveThemePick(key || "random");
+  RUN_THEME = r.entry.key;
+  return r.entry;
 }
-function rollRunTheme(){
-  var e = themeChoiceEntry() || THEME_POOL[Math.floor(Math.random() * THEME_POOL.length)];
-  RUN_THEME = e.key;
-  return e;
+function currentThemePicked(){
+  if(document.body && document.body.classList.contains("is-scenario") &&
+     typeof SC !== "undefined" && SC) return !!SC.themePicked;
+  if(typeof G !== "undefined" && G)
+    return !!(G.trainMode ? G.trainThemePicked : G.runThemePicked);
+  return false;
 }
-/* Wording that assumed a random theme follows the choice instead. */
+/* Wording that assumed a random theme now says: pick before the run. */
 function themeWording(str){
-  var e = themeChoiceEntry();
-  if(!e || !str) return str;
+  if(!str) return str;
   return String(str)
-    .split("🎲 今局隨機主題").join("今局主題：" + e.icon + " " + e.name)
-    .split("🎲 每局隨機抽主題").join("每局主題：" + e.icon + " " + e.name)
-    .split("下次隨機新主題").join("下次用返 " + e.icon + " " + e.name)
-    .split("🎲 隨機主題大冒險").join(e.icon + " " + e.name + "主題大冒險")
-    .split("🎲 隨機主題").join(e.icon + " " + e.name)
+    .split("🎲 今局隨機主題").join("🎨 開波前揀主題")
+    .split("🎲 每局隨機抽主題").join("🎨 每局開波前揀主題")
+    .split("下次隨機新主題").join("下次入嚟再揀主題")
+    .split("🎲 隨機主題大冒險").join("🎨 主題大冒險")
+    .split("🎲 隨機主題").join("🎨 揀主題")
     .split("RANDOM THEME").join("THEME");
 }
 function refreshThemeChoiceUI(){
-  var label = themeChoiceLabel(), e = themeChoiceEntry();
+  var cur = (typeof G !== "undefined" && G && G.runTheme) ? themePoolEntry(G.runTheme) : null;
   var labels = document.querySelectorAll(".theme-choice-label");
-  for(var i = 0; i < labels.length; i++) labels[i].textContent = label;
+  for(var i = 0; i < labels.length; i++)
+    labels[i].textContent = cur ? cur.icon + " " + cur.name : "未揀";
   var enters = document.querySelectorAll(".topic-enter");
-  for(var j = 0; j < enters.length; j++)
-    enters[j].textContent = e ? e.icon + " " + e.name + " ▶" : "🎲 隨機主題 ▶";
+  for(var j = 0; j < enters.length; j++){
+    var m = (enters[j].getAttribute("onclick") || "").match(/selectTopic\('([a-z0-9]+)'\)/);
+    var st = (m && typeof STATES !== "undefined") ? STATES[m[1]] : null;
+    enters[j].textContent = (st && typeof runInProgress === "function" && runInProgress(st))
+      ? "▶️ 繼續（保留主題）" : "🎨 揀主題開局 ▶";
+  }
   var leave = $("leaveThemeBtn");
-  if(leave) leave.textContent = e
-    ? "🚪 離開主題（下次用返 " + e.icon + " " + e.name + "）"
-    : "🚪 離開主題（下次隨機新主題）";
+  if(leave) leave.textContent = "🚪 離開主題（下次入嚟再揀）";
   var tv = $("topicView");
   if(tv && !tv.classList.contains("hidden")) setText("titleDesc", themeWording(GENERIC_TITLE_DESC));
 }
-function buildThemePicker(){
+function buildThemePicker(curKey, gate){
   var grid = $("themePickGrid"); if(!grid) return;
-  var cur = themeChoiceKey() || "random";
+  var cur = curKey || "";
   var html = '<button type="button" class="theme-pick theme-pick-random' + (cur === "random" ? " on" : "") +
     '" data-theme="random" aria-pressed="' + (cur === "random") + '" onclick="chooseTheme(\'random\')">' +
     '<span class="tp-dice" aria-hidden="true">🎲</span>' +
-    '<span class="tp-rand-txt"><b>隨機主題</b><span>每局隨機抽一個（共 18 個）</span></span>' +
+    '<span class="tp-rand-txt"><b>隨機主題</b><span>' +
+    (gate ? "今局隨機抽一個（共 18 個）" : "即刻隨機抽一個新主題換") + '</span></span>' +
     '<span class="tp-check" aria-hidden="true">✓</span></button>';
   THEME_POOL.forEach(function(e){
     html += '<button type="button" class="theme-pick' + (cur === e.key ? " on" : "") +
@@ -9671,33 +9675,58 @@ function buildThemePicker(){
   });
   grid.innerHTML = html;
 }
-function openThemePicker(){
-  buildThemePicker();
+function showThemePicker(){
   var m = $("themePickerModal"); if(!m) return;
   m.classList.remove("hidden");
-  var on = m.querySelector(".theme-pick.on");
+  var on = m.querySelector(".theme-pick.on") || m.querySelector(".theme-pick-random");
   if(on && on.scrollIntoView) on.scrollIntoView({ block:"nearest" });
 }
+/* Manual picker: pause screen only — swap the current run's theme. */
+function openThemePicker(){
+  themePickPending = null;
+  setText("themePickerTitle", "🎨 換主題");
+  setText("themePickNote", "揀一個主題即刻換今局（進度、血量保留，怪獸／Boss 換成新主題嘅）；揀「🎲 隨機」就即刻隨機抽一個新主題。");
+  var c = $("themePickCancel"), d = $("themePickDone");
+  if(c) c.classList.add("hidden");
+  if(d) d.classList.remove("hidden");
+  buildThemePicker((typeof G !== "undefined" && G && G.runTheme) || "", false);
+  showThemePicker();
+}
+/* Gate picker: shown before every new game; cb(entry, picked) runs
+   only when a theme (or 🎲 random) is tapped. Closing the picker
+   cancels entering the game. */
+function pickThemeThen(label, cb){
+  themePickPending = cb;
+  setText("themePickerTitle", "🎨 揀今局主題");
+  setText("themePickNote", (label ? label + " · " : "") +
+    "揀今局主題：18 個主題揀一個，或者「🎲 隨機」抽一個。揀完即刻開波；每一局都會再揀過，續玩就保留原本主題。");
+  var c = $("themePickCancel"), d = $("themePickDone");
+  if(c) c.classList.remove("hidden");
+  if(d) d.classList.add("hidden");
+  buildThemePicker("", true);
+  showThemePicker();
+  if(typeof announce === "function") announce("揀今局主題：18 個主題或者隨機，揀完即刻開波。");
+}
 function closeThemePicker(){
+  themePickPending = null; /* cancelling the gate = do not enter */
   var m = $("themePickerModal"); if(m) m.classList.add("hidden");
 }
 function chooseTheme(key){
-  if(key !== "random" && !themePoolEntry(key)) return;
-  SETTINGS.themeChoice = key;
-  saveAll();
-  buildThemePicker();
-  refreshThemeChoiceUI();
+  var r = resolveThemePick(key); if(!r) return;
+  var e = r.entry;
+  if(themePickPending){
+    var cb = themePickPending; themePickPending = null;
+    var m = $("themePickerModal"); if(m) m.classList.add("hidden");
+    cb(e, r.picked);
+    return;
+  }
   closeThemePicker();
-  var e = themeChoiceEntry();
-  /* Picked from the pause screen: swap the current run to the chosen
-     theme right away (foe swapped, HP / progress kept — same swap
-     🚪 離開主題 + resume performs). Picking 🎲 random keeps the
-     current run's theme and rolls fresh from the next run. */
   var pv = $("pauseView");
   var paused = pv && !pv.classList.contains("hidden") &&
     typeof G !== "undefined" && G && G.started && !G.finished && !G.gameOver && !G.trainMode;
-  if(paused && e && G.runTheme !== e.key){
-    G.runTheme = e.key; G.themeLeft = true; RUN_THEME = e.key;
+  if(paused){
+    if(G.runTheme === e.key){ toast("🎨 而家已經係 " + e.icon + " " + e.name); return; }
+    G.runTheme = e.key; G.runThemePicked = r.picked; G.themeLeft = true; RUN_THEME = e.key;
     loadTopicGlobals(TOPIC);
     applyChrome();
     applyRunTheme();
@@ -9709,18 +9738,7 @@ function chooseTheme(key){
     toast("🎨 已換主題：" + e.icon + " " + e.name + "（進度保留）");
     return;
   }
-  var ml = $("mainLayout");
-  if(ml && !ml.classList.contains("hidden") && typeof THEME !== "undefined" && THEME){
-    applyChrome();
-    if(typeof G !== "undefined" && G && G.runTheme && themePoolEntry(G.runTheme)){
-      RUN_THEME = G.runTheme; applyRunTheme();
-    }
-    if(typeof renderModeUI === "function") renderModeUI();
-    refreshPauseThemeUI();
-    refreshThemeChoiceUI();
-  }
-  toast(e ? "🎨 主題已揀定：" + e.icon + " " + e.name + "（之後每一局都用佢）"
-          : "🎲 主題：隨機（每局抽一個）");
+  toast("🎨 主題喺開新局嗰陣揀");
 }
 function applyThemeBodyClasses(key){
   if(!document.body) return;
@@ -9784,7 +9802,7 @@ function applyRunTheme(){
   if(tt){
     setText("pauseEmoji", e.icon);
     setText("pauseTitle", tt.pauseTitle);
-    setText("pauseDesc", (themeChoiceKey() === e.key ? "🎨 今次主題：" : "🎲 今次主題：") + e.icon + " " + e.name + " · " + tt.pauseDesc);
+    setText("pauseDesc", (currentThemePicked() ? "🎨 你揀嘅主題：" : "🎲 隨機主題：") + e.icon + " " + e.name + " · " + tt.pauseDesc);
     setText("pauseBtn", tt.pauseBtnText);
     setText("treasureHeading", e.icon + " " + e.name + " · " + tt.treasureHeading);
   }
@@ -9832,7 +9850,7 @@ function showThemeIntro(sub){
     if(typeof monster2dHTML === "function") monHtml = monster2dHTML(m, !!m.boss, e.key);
     peek.innerHTML = '<span class="ti-pet">' + petHtml + '</span><span class="ti-vs">VS</span><span class="ti-mon">' + monHtml + "</span>";
   }
-  var tiHead = (themeChoiceKey() === e.key) ? "🎨 你揀嘅主題" : "🎲 今次主題";
+  var tiHead = currentThemePicked() ? "🎨 你揀嘅主題" : "🎲 隨機抽到嘅主題";
   var tiDice = el.querySelector(".ti-dice"); if(tiDice) tiDice.textContent = tiHead;
   el.setAttribute("aria-label", tiHead + "：" + e.icon + " " + e.name + (sub ? "。" + sub : ""));
   el.classList.remove("hidden"); el.classList.remove("show");
@@ -9867,10 +9885,8 @@ function applyChrome(){
   if(typeof renderPetHero === "function") renderPetHero();
   setText("startEmoji", (typeof PET !== "undefined" && typeof petDef === "function" && petDef(PET.chosen)) ? petDef(PET.chosen).icon : "🐾");
   setText("startTitle", themeWording(THEME.startTitle));
-  var _ce = themeChoiceEntry();
-  setText("startDesc", THEME.startDesc + (_ce
-    ? " 🎨 今局主題：" + _ce.icon + " " + _ce.name + "（你揀定嘅）：背景同怪獸跟主題，題目照舊係呢一章。撳下面「🎨 揀主題」可以換主題，或者揀返🎲隨機。"
-    : " 🎲 每局隨機抽一個主題（共 18 個：🌲魔法森林／🚀太空／🌊海洋／👽外星殖民／⚙️蒸氣龐克天空城／🤖賽博龐克廢土／🏜️沙漠遺跡／❄️冰雪王國／🌋火山熔岩島／🍄蘑菇村莊／🏮東方仙境／🎪馬戲嘉年華／🦖恐龍世界／🏴‍☠️海盜寶島／🍰糖果王國／⚔️中世紀城堡／🌸櫻花神社／🎃萬聖夜鎮）：背景同怪獸跟主題，題目照舊係呢一章。想指定主題就撳下面「🎨 揀主題」。"));
+  setText("startDesc", THEME.startDesc +
+    " 🎨 撳開始之後會先揀今局主題（18 個：🌲魔法森林／🚀太空／🌊海洋／👽外星殖民／⚙️蒸氣龐克天空城／🤖賽博龐克廢土／🏜️沙漠遺跡／❄️冰雪王國／🌋火山熔岩島／🍄蘑菇村莊／🏮東方仙境／🎪馬戲嘉年華／🦖恐龍世界／🏴‍☠️海盜寶島／🍰糖果王國／⚔️中世紀城堡／🌸櫻花神社／🎃萬聖夜鎮，或者🎲隨機抽）：背景同怪獸跟主題，題目照舊係呢一章；續玩就保留原本主題，唔使再揀。");
   setText("startBtn", themeWording(THEME.startBtnText));
   setText("startResetBtn", THEME.startResetText);
   setText("playResetBtn", THEME.startResetText);
@@ -13159,7 +13175,19 @@ function resumeJourney(){
   G.trainMode = false;
   if(G.gameOverPending || G.gameOver){ showGameOver(); return; }
   if(!G.queue.length || G.qPos >= G.queue.length){ startNewRun(); return; }
-  if(!G.runTheme || !themePoolEntry(G.runTheme)) G.runTheme = rollRunTheme().key;
+  if(!G.runTheme || !themePoolEntry(G.runTheme)){
+    /* 🚪 theme was left (or a pre-theme save): progress is kept,
+       pick the replacement theme before re-entering. A run that
+       still has its theme resumes straight away, no picker. */
+    pickThemeThen(TOPIC_LABEL[TOPIC] + " · 續玩", function(e, picked){
+      G.runTheme = e.key; G.runThemePicked = picked;
+      resumeJourneyWithTheme();
+    });
+    return;
+  }
+  resumeJourneyWithTheme();
+}
+function resumeJourneyWithTheme(){
   RUN_THEME = G.runTheme;
   loadTopicGlobals(TOPIC);
   applyRunTheme();
@@ -13188,15 +13216,10 @@ function refreshPauseThemeUI(){
   var btn = $("leaveThemeBtn");
   if(btn) btn.classList.toggle("hidden", !(G && G.runTheme && themePoolEntry(G.runTheme)));
   if(G && G.themeLeft && !G.runTheme){
-    var ce = themeChoiceEntry();
-    setText("pauseEmoji", ce ? ce.icon : "🎲");
+    setText("pauseEmoji", "🎨");
     setText("pauseTitle", "已離開上個主題");
-    setText("pauseDesc", ce
-      ? "🎨 進度保留，撳繼續會用你揀嘅主題：" + ce.icon + " " + ce.name + "！想換就撳「🎨 揀主題」。"
-      : "🎲 進度保留，撳繼續會隨機抽一個新主題！");
-    setText("pauseBtn", ce
-      ? "▶️ 繼續（" + ce.icon + " " + ce.name + " · 🧩 砌編號）"
-      : "▶️ 繼續（🎲 隨機新主題 · 🧩 砌編號）");
+    setText("pauseDesc", "🎨 進度保留，撳繼續會先揀新主題（18 個＋🎲隨機），揀完即刻入返去打！");
+    setText("pauseBtn", "▶️ 繼續（🎨 揀新主題 · 🧩 砌編號）");
   }
 }
 function askLeaveTheme(){
@@ -13204,9 +13227,7 @@ function askLeaveTheme(){
   var e = themePoolEntry(G.runTheme);
   askConfirm("離開主題？",
     "離開「" + e.icon + " " + e.name + "」？今局進度（已答啱 " + G.score + " 題、🩸 " + G.blood + "/10）、錯題簿、掌握度同紀錄全部保留；" +
-    (themeChoiceEntry()
-      ? "下次入嚟會用返你揀嘅主題（" + themeChoiceLabel() + "），想換主題就喺暫停畫面撳「🎨 揀主題」；"
-      : "下次入嚟會隨機抽一個新主題，") +
+    "下次入嚟會先揀新主題（18 個＋🎲隨機）先繼續，" +
     "而家打緊嘅怪獸／Boss 會換成新主題嘅，血量照舊。",
     "離開主題", leaveTheme);
 }
@@ -13216,7 +13237,7 @@ function leaveTheme(){
   hideThemeIntro();
   saveAll();
   backToTopics();
-  toast(themeChoiceEntry() ? "🚪 已離開主題，下次入嚟用返 " + themeChoiceLabel() : "🚪 已離開主題，下次入嚟隨機抽新主題");
+  toast("🚪 已離開主題，下次入嚟先揀新主題");
 }
 function swapFoeToRunTheme(){
   if(!G.themeLeft) return;
@@ -14014,16 +14035,18 @@ function showGameOver(){
   window.scrollTo(0, 0);
 }
 function restartFromGameOver(){
-  hideGameOverModal();
-  G.runTheme = rollRunTheme().key;
-  resetJourneySilent();
-  applyRunTheme();
-  G.started = true; G.playing = true;
-  showState("play");
-  renderBoard();
-  renderWrong();
-  renderQuestion();
-  showThemeIntro(TOPIC_LABEL[TOPIC]);
+  pickThemeThen(TOPIC_LABEL[TOPIC] + " · 再玩一次", function(e, picked){
+    hideGameOverModal();
+    G.runTheme = e.key; G.runThemePicked = picked; RUN_THEME = e.key;
+    resetJourneySilent();
+    applyRunTheme();
+    G.started = true; G.playing = true;
+    showState("play");
+    renderBoard();
+    renderWrong();
+    renderQuestion();
+    showThemeIntro(TOPIC_LABEL[TOPIC]);
+  });
 }
 function advance(){
   if(G.answered) G.lookedUpKey = "";
@@ -14138,28 +14161,40 @@ function startTrainingFromTopic(key){
   selectTopic(key);
   startTraining();
 }
-function startTraining(){
+function startTraining(forceFresh){
   if(G.wrong.length === 0){
     renderWrong();
     var rp = $("reviewPanel");
     if(rp && rp.scrollIntoView) rp.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
     return;
   }
+  /* Continuing a training session keeps its theme (no picker); a
+     fresh session picks first, like every other new game. */
+  var continuing = !!(!forceFresh && G.trainSession && G.trainQueue.length &&
+    G.trainTheme && themePoolEntry(G.trainTheme));
+  if(continuing){
+    startTrainingWithTheme(themePoolEntry(G.trainTheme), !!G.trainThemePicked);
+    return;
+  }
+  pickThemeThen("🎯 錯題訓練 · " + TOPIC_LABEL[TOPIC], function(e, picked){
+    startTrainingWithTheme(e, picked, forceFresh);
+  });
+}
+function startTrainingWithTheme(e, picked, forceFresh){
   hideTreasure();
-  /* 🎲 training gets its own random theme each entry; the main run's
-     monster is snapshotted and restored on exit. */
+  /* The main run's monster is snapshotted and restored on exit. */
   if(!G.trainMode){
     G._mainMonster = { m:G.currentMonster, alive:G.monsterAlive, hp:G.monsterHp,
       maxHp:G.monsterMaxHp, el:G.monsterElement, rare:G.monsterRare, idx:G.lastMonsterIdx };
   }
-  G.trainTheme = rollRunTheme().key;
+  G.trainTheme = e.key; G.trainThemePicked = picked; RUN_THEME = e.key;
   applyRunTheme();
   G.currentMonster = null; G.monsterAlive = false;
-  var freshTrainDeck = (!G.trainSession || G.trainQueue.length === 0);
+  var freshTrainDeck = !!(forceFresh || !G.trainSession || G.trainQueue.length === 0);
   if(!freshTrainDeck && G.trainMonsterDeckTheme && G.trainMonsterDeckTheme !== G.trainTheme){
     G.trainMonsterDeck = null; G.trainMonsterDeckTheme = ""; G.lastTrainMonsterIdx = -1;
   }
-  if(!G.trainSession || G.trainQueue.length === 0){
+  if(forceFresh || !G.trainSession || G.trainQueue.length === 0){
     G.trainQueue = shuffleArr(G.wrong.map(function(w){ return w.n; }));
     G.trainCleared = 0;
     G.trainProgressed = 0;
@@ -14217,10 +14252,10 @@ function playPauseOrExit(){
 }
 function playResetOrRestartTraining(){
   if(G.trainMode){
-    /* Restart the training session from the current wrong list. */
-    G.trainSession = false;
-    G.trainQueue = [];
-    startTraining();
+    /* Restart the training session from the current wrong list.
+       forceFresh only takes effect once a theme is picked, so
+       cancelling the picker leaves the session untouched. */
+    startTraining(true);
     return;
   }
   resetJourney();
@@ -14927,7 +14962,7 @@ function serializeState(st){
     answerSeq:st.answerSeq || 0, wrong:st.wrong, learn:st.learn, bookmarks:st.bookmarks, stats:st.stats,
     trainSession:!!st.trainSession, trainQueue:st.trainQueue || [], trainCleared:st.trainCleared || 0,
     trainTotal:st.trainTotal || 0, trainScore:st.trainScore || 0, trainProgressed:st.trainProgressed || 0,
-    runTheme:st.runTheme || "", trainTheme:st.trainTheme || "", themeLeft:!!st.themeLeft
+    runTheme:st.runTheme || "", runThemePicked:!!st.runThemePicked, trainTheme:st.trainTheme || "", trainThemePicked:!!st.trainThemePicked, themeLeft:!!st.themeLeft
   };
 }
 function saveAll(){
@@ -15035,8 +15070,9 @@ function loadAll(){
     if(["full", "short", "off"].indexOf(SETTINGS.introLen) < 0) SETTINGS.introLen = "full";
     /* 原文語言: older saves have no lawLang — default 中英對照. */
     if(["both", "zh", "en"].indexOf(SETTINGS.lawLang) < 0) SETTINGS.lawLang = "both";
-    /* v4.9.4: 🎨 chosen theme — "random" or a THEME_POOL key. */
-    if(SETTINGS.themeChoice !== "random" && !themePoolEntry(SETTINGS.themeChoice)) SETTINGS.themeChoice = "random";
+    /* v4.9.5: no remembered fixed theme — the picker shows at every
+       new game, so any v4.9.4 fixed choice is dropped. */
+    SETTINGS.themeChoice = "random";
     lastTopicPlayed = parsed.lastTopic || "";
     lastPlayedAt = parsed.lastPlayedAt || 0;
     LEADERBOARD = Array.isArray(parsed.leaderboard) ? parsed.leaderboard.filter(function(e){ return e && e.id; }).slice(0, 50) : [];
@@ -15299,19 +15335,21 @@ function setPart(name){
   saveAll();
 }
 function startNewRun(){
-  G.mode = G.pendingMode || "full";
-  G.partName = G.pendingPart || G.partName || "";
-  if(G.mode !== "challenge") G.challengeCode = "";
-  G.runTheme = rollRunTheme().key;
-  resetJourneySilent();
-  applyRunTheme();
-  G.started = true; G.playing = true; G.trainMode = false;
-  showState("play");
-  renderBoard();
-  renderWrong();
-  renderQuestion();
-  markPlayed();
-  showThemeIntro(TOPIC_LABEL[TOPIC]);
+  pickThemeThen(TOPIC_LABEL[TOPIC], function(e, picked){
+    G.mode = G.pendingMode || "full";
+    G.partName = G.pendingPart || G.partName || "";
+    if(G.mode !== "challenge") G.challengeCode = "";
+    G.runTheme = e.key; G.runThemePicked = picked; RUN_THEME = e.key;
+    resetJourneySilent();
+    applyRunTheme();
+    G.started = true; G.playing = true; G.trainMode = false;
+    showState("play");
+    renderBoard();
+    renderWrong();
+    renderQuestion();
+    markPlayed();
+    showThemeIntro(TOPIC_LABEL[TOPIC]);
+  });
 }
 
 /* ---------- answer difference display ---------- */
@@ -15672,24 +15710,26 @@ function parseChallengeCode(raw){
 function startChallenge(code){
   var parsed = parseChallengeCode(code);
   if(!parsed){ toast("⚠️ 挑戰碼格式唔啱，例如 C6-ABC123"); return; }
-  if(parsed.topic !== TOPIC) selectTopic(parsed.topic);
-  G.mode = "challenge";
-  G.pendingMode = "challenge";
-  G.challengeCode = parsed.code;
-  resetJourneySilent();
-  G.mode = "challenge";
-  G.challengeCode = parsed.code;
-  buildQueueForMode();
-  G.runTheme = rollRunTheme().key;
-  applyRunTheme();
-  G.started = true; G.playing = true; G.trainMode = false;
-  showState("play");
-  renderBoard();
-  renderWrong();
-  renderQuestion();
-  markPlayed();
-  toast("🏆 挑戰開始：" + parsed.code + "（20 題）");
-  showThemeIntro("🏆 挑戰碼 " + parsed.code + " · " + TOPIC_LABEL[TOPIC]);
+  pickThemeThen("🏆 挑戰碼 " + parsed.code, function(e, picked){
+    if(parsed.topic !== TOPIC) selectTopic(parsed.topic);
+    G.mode = "challenge";
+    G.pendingMode = "challenge";
+    G.challengeCode = parsed.code;
+    resetJourneySilent();
+    G.mode = "challenge";
+    G.challengeCode = parsed.code;
+    buildQueueForMode();
+    G.runTheme = e.key; G.runThemePicked = picked; RUN_THEME = e.key;
+    applyRunTheme();
+    G.started = true; G.playing = true; G.trainMode = false;
+    showState("play");
+    renderBoard();
+    renderWrong();
+    renderQuestion();
+    markPlayed();
+    toast("🏆 挑戰開始：" + parsed.code + "（20 題）");
+    showThemeIntro("🏆 挑戰碼 " + parsed.code + " · " + TOPIC_LABEL[TOPIC]);
+  });
 }
 function startChallengeFromInput(){
   var v = $("challengeInput").value;
@@ -16213,8 +16253,9 @@ function startScenarioRun(selKey, len){
       return { q:q, k:Math.pow(Math.random(), 1 / w) };
     }).sort(function(a, b){ return b.k - a.k; }).map(function(x){ return x.q; });
     if(len && len > 0) order = order.slice(0, Math.min(len, order.length));
+    pickThemeThen("🎭 情境題 · " + scCatName(selKey), function(e, picked){
     SC = {
-      selKey:selKey, runLen:len || 0, label:scCatName(selKey), theme:rollRunTheme().key,
+      selKey:selKey, runLen:len || 0, label:scCatName(selKey), theme:e.key, themePicked:picked,
       order:order, pos:0, score:0, correct:0, wrong:[],
       answered:false, lastYours:"", coinsGained:0, expGained:0, clearedWrong:0,
       tilePool:[], tileBuilt:[], tileAnswer:"", current:null
@@ -16227,10 +16268,12 @@ function startScenarioRun(selKey, len){
     $("scDone").classList.add("hidden");
     $("scPlay").classList.remove("hidden");
     if(document.body) document.body.classList.add("is-scenario");
+    RUN_THEME = e.key;
     applyRunTheme();
     renderScenarioQuestion();
     window.scrollTo(0, 0);
     showThemeIntro(SC.label + " · 章節照舊標明");
+    });
   }, scSide);
 }
 /* v4.2 completion next steps （今日溫習 + scenario share scDone):
@@ -16316,7 +16359,7 @@ function openScenarioForProvision(topic, n){
     }
     SC = {
       selKey:"single", runLen:1, label:"🎭 情境題", returnToGame:true,
-      theme:detourTheme, lastMonsterIdx:detourExclude, monsterDeck:null, monsterDeckTheme:"",
+      theme:detourTheme, themePicked:!!(G && G.runThemePicked), lastMonsterIdx:detourExclude, monsterDeck:null, monsterDeckTheme:"",
       order:[found], pos:0, score:0, correct:0, wrong:[],
       answered:false, lastYours:"", coinsGained:0, expGained:0, clearedWrong:0,
       tilePool:[], tileBuilt:[], tileAnswer:"", current:null
@@ -16532,8 +16575,9 @@ function startTodayReview(side){
       });
     }
     if(!items.length){ toast("🌅 今日溫習暫時組唔到題目"); return; }
+    pickThemeThen("🌅 今日溫習", function(e, picked){
     SC = {
-      selKey:"review", runLen:items.length, reviewSide:side, theme:rollRunTheme().key,
+      selKey:"review", runLen:items.length, reviewSide:side, theme:e.key, themePicked:picked,
       label:"🌅 今日溫習" + (side === "all" ? "" : " · " + sideLabel(side)), review:true,
       order:shuffleArr(items), pos:0, score:0, correct:0, wrong:[],
       answered:false, lastYours:"", coinsGained:0, expGained:0, clearedWrong:0, lastRes:null,
@@ -16553,10 +16597,12 @@ function startTodayReview(side){
     if(document.body) document.body.classList.add("is-scenario");
     if(document.body) document.body.classList.remove("is-playing", "is-paused", "is-tile");
     syncTabBar("play");
+    RUN_THEME = e.key;
     applyRunTheme();
     renderScenarioQuestion();
     window.scrollTo(0, 0);
     showThemeIntro(SC.label + " · 章節照舊標明");
+    });
   }, side);
 }
 
