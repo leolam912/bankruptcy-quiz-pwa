@@ -1,4 +1,4 @@
-/* 破產清盤Quiz service worker (v5.4.1)
+/* 破產清盤Quiz service worker (v5.5.1)
    Bump CACHE_VERSION on every release so old caches are dropped.
 
    This file sits beside index.html at the app root, so its default
@@ -18,7 +18,7 @@
      coins, pets, wrong lists, highlights and settings are untouched. */
 "use strict";
 
-var CACHE_VERSION = "bo-quiz-v5.4.1";
+var CACHE_VERSION = "bo-quiz-v5.5.1";
 var SHELL = [
   "./",
   "index.html",
@@ -52,7 +52,31 @@ var SHELL = [
   "assets/battle2d/pet-dragon-branch-heal.webp",
   "assets/battle2d/pet-turtle-branch-atk.webp",
   "assets/battle2d/pet-turtle-branch-def.webp",
-  "assets/battle2d/pet-turtle-branch-heal.webp"
+  "assets/battle2d/pet-turtle-branch-heal.webp",
+  "assets/battle2d/pet-deer-1.webp",
+  "assets/battle2d/pet-deer-2.webp",
+  "assets/battle2d/pet-deer-3.webp",
+  "assets/battle2d/pet-deer-4.webp",
+  "assets/battle2d/pet-deer-5.webp",
+  "assets/battle2d/pet-deer-branch-atk.webp",
+  "assets/battle2d/pet-deer-branch-def.webp",
+  "assets/battle2d/pet-deer-branch-heal.webp",
+  "assets/battle2d/pet-phoenix-1.webp",
+  "assets/battle2d/pet-phoenix-2.webp",
+  "assets/battle2d/pet-phoenix-3.webp",
+  "assets/battle2d/pet-phoenix-4.webp",
+  "assets/battle2d/pet-phoenix-5.webp",
+  "assets/battle2d/pet-phoenix-branch-atk.webp",
+  "assets/battle2d/pet-phoenix-branch-def.webp",
+  "assets/battle2d/pet-phoenix-branch-heal.webp",
+  "assets/battle2d/pet-octopus-1.webp",
+  "assets/battle2d/pet-octopus-2.webp",
+  "assets/battle2d/pet-octopus-3.webp",
+  "assets/battle2d/pet-octopus-4.webp",
+  "assets/battle2d/pet-octopus-5.webp",
+  "assets/battle2d/pet-octopus-branch-atk.webp",
+  "assets/battle2d/pet-octopus-branch-def.webp",
+  "assets/battle2d/pet-octopus-branch-heal.webp"
 ];
 
 self.addEventListener("install", function (event) {
