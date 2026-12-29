@@ -3356,6 +3356,9 @@
   body.is-playing.theme-medieval::before,body.is-sc-boss.theme-medieval::before{background-image:url(assets/battle2d/bg-medieval.webp)}
   body.is-playing.theme-sakura::before,body.is-sc-boss.theme-sakura::before{background-image:url(assets/battle2d/bg-sakura.webp)}
   body.is-playing.theme-halloween::before,body.is-sc-boss.theme-halloween::before{background-image:url(assets/battle2d/bg-halloween.webp)}
+  /* v5.8.0: 地圖闖關每個地點有自己嘅戰鬥背景（90 張，18 主題 × 5 地點），
+     入嗰格嗰陣 --node-bg 覆蓋主題背景；其他模式唔受影響。 */
+  body.is-playing.has-node-bg::before,body.is-sc-boss.has-node-bg::before{background-image:var(--node-bg)}
   body.is-playing::after,body.is-sc-boss::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(2,10,6,.42),rgba(2,10,6,0) 22%,rgba(2,10,6,0) 58%,rgba(2,10,6,.55) 100%)}
   body.is-playing .title-strip,body.is-sc-boss .title-strip,
@@ -6208,16 +6211,33 @@ body.is-playing #answerArea .btnrow{display:none !important}
   .map-region{position:relative;flex:1 1 auto;min-height:0;margin:2px 10px 8px;border-radius:22px;overflow:hidden;border:3px solid rgba(255,255,255,.65);background-size:cover;background-position:center}
   .map-region::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,50,.12),rgba(0,20,50,.34));pointer-events:none}
   .map-path{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-  .map-node{position:absolute;z-index:2;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border-radius:50%;border:3px solid #fff;font-family:inherit;font-weight:900;font-size:1.12rem;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  .map-node{position:absolute;z-index:2;transform:translate(-50%,-50%);width:48px;height:48px;padding:0;border-radius:50%;border:3px solid #fff;font-family:inherit;font-weight:900;font-size:1.12rem;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
   .map-node.cleared{background:radial-gradient(circle at 35% 30%,#7ee787,#1d9e4b 70%)}
   .map-node.current{background:radial-gradient(circle at 35% 30%,#ffe27a,#ff9d00 72%);color:#5a3800;box-shadow:0 0 0 3px #fff3c4,0 0 24px #ffd94d}
   .map-node.locked{background:radial-gradient(circle at 35% 30%,#9aa7b5,#5b6875 72%);cursor:not-allowed;font-size:1.05rem}
-  .map-node.boss{width:56px;height:56px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#c40f2e 72%)}
+  .map-node.boss{width:60px;height:60px;background:radial-gradient(circle at 35% 30%,#ff8a8a,#c40f2e 72%)}
   .map-node.boss.locked{filter:saturate(.45) brightness(.88)}
   .mn-bosslab{display:flex;flex-direction:column;align-items:center;line-height:1.02;transform:translateY(6px)}
   .mn-bosslab .mn-crown{font-size:.82rem}
   .mn-bosslab b{font-size:1.08rem}
   .map-node.boss.cleared{background:radial-gradient(circle at 35% 30%,#7ee787,#1d9e4b 72%)}
+  /* v5.8.0: 每格用返嗰個地點嘅場景圖做圓形小圖示（同入去打嗰陣嘅
+     戰鬥背景同一張圖，順便預載）；狀態改用邊框顏色＋數字牌表示：
+     綠邊＝已過關、金邊發光＝而家打緊、灰階＝未解鎖、紅邊＝大Boss。 */
+  .map-node.has-icon{background-size:cover;background-position:50% 30%}
+  .map-node.has-icon.cleared{border-color:#37d67a;box-shadow:0 0 0 2px rgba(55,214,122,.55),0 4px 10px rgba(0,0,0,.5)}
+  .map-node.has-icon.current{border-color:#ffd94d}
+  .map-node.has-icon.locked{filter:grayscale(.85) brightness(.72)}
+  .map-node.has-icon.boss{border-color:#ff5a5a;box-shadow:0 0 0 2px rgba(255,90,90,.5),0 4px 10px rgba(0,0,0,.5)}
+  .map-node.has-icon.boss.cleared{border-color:#37d67a;box-shadow:0 0 0 2px rgba(55,214,122,.55),0 4px 10px rgba(0,0,0,.5)}
+  .map-node.has-icon.boss.locked{filter:grayscale(.7) brightness(.78)}
+  .map-node .mn-num,.map-node .mn-bosslab b{display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;border-radius:999px;background:rgba(8,34,78,.85);border:2px solid rgba(255,255,255,.92);color:#fff;font-size:.95rem;font-weight:900;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.55)}
+  .map-node.current .mn-num{background:#ffd94d;color:#5a3800;border-color:#fff3c4}
+  .map-node.cleared .mn-num,.map-node.boss.cleared .mn-bosslab b{background:#1d9e4b;border-color:#b8f5cd}
+  .map-node.locked .mn-num,.map-node.boss.locked .mn-bosslab b{background:rgba(51,64,79,.92);color:#d7dee8}
+  .map-node.boss .mn-bosslab b{background:rgba(143,15,43,.92);border-color:#ffd94d;color:#ffe9a8}
+  .map-node.has-icon .mn-bosslab{transform:translateY(1px)}
+  .map-node.has-icon .mn-crown{font-size:1rem;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
   .map-node.sel{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 7px #ff9d00,0 0 30px #ffd94d,0 4px 10px rgba(0,0,0,.5)}
   .map-node.sel::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid #ffd94d;pointer-events:none;animation:mapSelPulse 1.25s ease-out infinite}
   @keyframes mapSelPulse{0%{transform:scale(.8);opacity:.95}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
@@ -6719,7 +6739,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
         <span class="lb-end" aria-hidden="true"><span class="lb-end-ico">🏆</span><span class="lb-end-txt">終點</span></span>
       </div>
       <div class="quest-head">
-        <button type="button" class="scene-fab scene-back" onclick="playPauseOrExit()" aria-label="返回（暫停，進度保留）">‹</button>
+        <button type="button" class="scene-fab scene-back" id="sceneBackBtn" onclick="playPauseOrExit(true)" aria-label="返回（暫停，進度保留）">‹</button>
         <button type="button" class="scene-fab scene-sound sfx-toggle" onclick="toggleSfx()" aria-pressed="true" aria-label="遊戲音效開關">🔊</button>
         <span class="pill" id="qProgress">尋寶進度 0 / 189</span>
         <span class="pill" id="qNext">下一個 checkpoint：蘑菇屋</span>
@@ -6929,7 +6949,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
   </section>
 </div>
 
-<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.7.5</footer>
+<footer id="footerText">題庫：👤 個人破產 Cap. 6（189 條）／6A（266 條）／6E（27 條）＋🏢 公司清盤 Cap. 32（299 條）／32H（225 條）／董事取消資格 32I／32J／32K（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.8.2</footer>
 
 <div id="srLive" class="sr-only" aria-live="polite" role="status"></div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -6988,7 +7008,7 @@ body.is-playing #answerArea .btnrow{display:none !important}
     <div class="set-row"><span>📡 傳送活動統計</span><label class="set-check"><input type="checkbox" id="setReport" onchange="setReportEnabled(this.checked)"> 開</label></div>
     <div class="set-row set-pwa-row"><span>📱 加到主畫面</span><button type="button" class="btn btn-ghost btn-sm" id="pwaSettingsBtn" onclick="openInstallHelp()">睇教學</button></div>
     <p class="set-note">🎵 18 個主題各有自己嘅背景音樂同環境聲（音階、速度、音色都唔同），Boss 戰加速；音樂開關同音量同時控制環境聲。設定會自動保存。</p>
-    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v5.7.5<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
+    <p class="version-line" id="versionLine">破產及公司清盤法例大冒險 v5.8.2<br>法例版本：Cap. 6／6A／32／32H 2025-07-14 · Cap. 6E 2023-12-29 · Cap. 32I 2018-07-30 · Cap. 32J 2025-05-23 · Cap. 32K 2019-04-11（律政司電子版香港法例；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）</p>
     <div class="set-row set-danger-row"><span>🗑️ 清除所有紀錄</span><button type="button" class="btn btn-ghost btn-sm set-danger" onclick="askClearRecords()">清除紀錄</button></div>
     <p class="set-note set-note-tiny">部分遊玩數據會回報以改善遊戲體驗，可隨時停用。</p>
     <p class="set-note set-note-tiny">💾 紀錄只存喺呢條連結／呢部裝置，兩條連結（Muse 同主畫面版）嘅進度唔互通，唔好撈亂用。</p>
@@ -7983,7 +8003,7 @@ function tileAnswerOf(q){ return q.a || String(q.n).replace(/\.$/, ""); }
    Looking a provision up mid-question (全條例總覽 / topic overview /
    original text) marks that question looked-up: a correct answer then
    earns no score, coins, exp or mastery — it is practice only. */
-var APP_VERSION = "5.7.5";
+var APP_VERSION = "5.8.2";
 /* v5.4.0: Cap.32 data lazy-loads on demand (not on home), so totals/mastery
    fall back to these counts + the saved learn record until it arrives. */
 var TOPIC_TOTALS = {cap6:189,cap6a:266,cap6e:27,cap32:299,cap32h:225,cap32d:17};
@@ -8050,7 +8070,26 @@ function monsterHpRoll(progress){
   var r = Math.random();
   return r < w[0] ? 1 : r < w[0] + w[1] ? 2 : 3;
 }
+/* v5.8.2: 地圖闖關每格只係 10 題，成局分數永遠低，普通怪幾乎
+   全部 1 血。闖關改用區格進度（第幾區第幾格 / 全 Cap 格數）計
+   血量：第一區熱身多數 1 血，去到最後區多數 2-3 血。其他模式
+   照舊用成局進度。Boss／小Boss 血量不變。 */
+function mapMonsterProgress(){
+  if(!G || G.mode !== "map" || G.mapRegion < 0 || G.mapNode < 0 ||
+     typeof mapLayout !== "function") return null;
+  var layout = mapLayout(TOPIC);
+  if(!layout.length || G.mapRegion >= layout.length) return null;
+  var total = 0, idx = G.mapNode;
+  for(var r = 0; r < layout.length; r++){
+    total += layout[r];
+    if(r < G.mapRegion) idx += layout[r];
+  }
+  if(total <= 1) return 0;
+  return idx / (total - 1);
+}
 function mainMonsterProgress(){
+  var mapP = mapMonsterProgress();
+  if(mapP != null) return mapP;
   var byScore = (G.score || 0) / 160;
   var segFrac = (typeof CHECKPOINTS !== "undefined" && CHECKPOINTS.length)
     ? currentSeg() / CHECKPOINTS.length * 0.9 : 0;
@@ -9267,12 +9306,12 @@ var THEME_DEFS = {
   halloween: { monsters: MONSTERS_HALLOWEEN, bosses: BOSSES_HALLOWEEN, pawn: PAWN_SVG_CAP6, theme: { pauseTitle:"喺夜鎮廣場休息緊…", pauseDesc:"進度保留，準備好就繼續！", pauseBtnText:"▶️ 繼續闖夜鎮（🧩 砌編號）", treasureHeading:"寶箱開啟！Checkpoint 通過！" } }
 };
 var TOPIC_DEFS = {
-  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.7.5"} },
-  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.7.5"} },
-  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v5.7.5"} },
-  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.7.5"} },
-  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.7.5"} },
-  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v5.7.5"} }
+  cap6:  { data: DATA_CAP6,  thresholds: THRESHOLDS_CAP6,  checkpoints: CHECKPOINTS_CAP6,  monsters: MONSTERS_CAP6,  bosses: BOSSES_CAP6,  pawn: PAWN_SVG_CAP6, theme: {"prefix": "s.", "titleHTML": "🌲 破產條例 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY ORDINANCE · RANDOM THEME · CAP. 6</span>", "titleDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "寶藏", "progressWord": "尋寶", "reviewJourney": "尋寶途中", "playerEmoji": "🧙", "playerAvatarEmoji": "🧙", "startEmoji": "🧙", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "189 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "189 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🍄", "pauseTitle": "喺森林休息緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續尋寶（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "尋寶完成！", "completeDesc": "完成晒 189 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新尋寶", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會行前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿森林小徑行咗前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達寶藏聖殿！", "fbChest": "寶箱開喇！", "finishedTitle": "寶藏聖殿 — 尋寶完成！", "finishedGuardian": "森林之王已經為你加冕，10 件寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續尋寶 →", "browseTitle": "📖 條文總覽 — 全部 189 條", "browseSub": "全部 189 條，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋條文名稱、編號或口訣，例如：discharge / 43 / dividend", "footerText": "題庫：《破產條例》第 6 章（189 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.8.2"} },
+  cap6a: { data: DATA6A,     thresholds: THRESHOLDS_CAP6A, checkpoints: CHECKPOINTS_CAP6A, monsters: MONSTERS_CAP6A, bosses: BOSSES_CAP6A, pawn: PAWN_SVG_SPACE, theme: {"prefix": "r.", "titleHTML": "🚀 破產規則 · 🎲 隨機主題大冒險<span class=\"en\">BANKRUPTCY RULES · RANDOM THEME · CAP. 6A</span>", "titleDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "星際寶藏", "progressWord": "航行", "reviewJourney": "探險途中", "playerEmoji": "🚀", "playerAvatarEmoji": "🧑‍🚀", "startEmoji": "🚀", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "266 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開補給艙！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "266 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛰️", "pauseTitle": "太空船停泊緊…", "pauseDesc": "進度保留，準備好就繼續！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "遠征完成！", "completeDesc": "完成晒 266 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探險", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "太空船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達銀河艦橋！", "fbChest": "補給艙開喇！", "finishedTitle": "銀河艦橋 — 遠征完成！", "finishedGuardian": "銀河艦長已經為你授勳，10 件星際寶藏全部到手 🎖️", "cpDoneLabel": "✅ 已開補給艙", "treasureHeading": "補給艙開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 266 條", "browseSub": "全部 266 條規則，按 Part 分組，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：petition / 88 / service", "footerText": "題庫：《破產規則》第 6A 章（266 條），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.8.2"} },
+  cap6e: { data: DATA_CAP6E, thresholds: THRESHOLDS_CAP6E, checkpoints: CHECKPOINTS_CAP6E, monsters: MONSTERS_CAP6E, bosses: BOSSES_CAP6E, pawn: PAWN_SVG_OCEAN, theme: {"prefix": "r.", "titleHTML": "🌊 債權證明規則 · 🎲 隨機主題大冒險<span class=\"en\">PROOF OF DEBTS RULES · RANDOM THEME · CAP. 6E</span>", "titleDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "海底寶藏", "progressWord": "航行", "reviewJourney": "航行途中", "playerEmoji": "⛵", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "🌊", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "27 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "27 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 5 個 Checkpoint", "每到一個開寶箱，集齊 5 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "⚓", "pauseTitle": "喺海灣停泊緊…", "pauseDesc": "進度保留，準備好就繼續航行！", "pauseBtnText": "▶️ 繼續航行（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "航行完成！", "completeDesc": "完成晒 27 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新出海", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會向前航行一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "帆船向前航行咗一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達海底寶藏殿！", "fbChest": "寶箱開喇！", "finishedTitle": "海底寶藏殿 — 航行完成！", "finishedGuardian": "海洋之王已經為你加冕，5 件海底寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續航行 →", "browseTitle": "📖 規則總覽 — 全部 27 條", "browseSub": "全部 27 條規則，按分組排列，連口訣（Cue）。撳「📖 睇法例原文」睇原文，可揀中英對照／中文／英文。", "browsePlaceholder": "🔍 搜尋規則名稱、編號或口訣，例如：secured / 5A / dividend", "footerText": "題庫：《債權證明規則》第 6E 章（27 條），律政司電子版香港法例 2023-12-29 版本。進度存喺呢部裝置嘅瀏覽器。· v5.8.2"} },
+  cap32: { data: DATA_CAP32, thresholds: THRESHOLDS_CAP32, checkpoints: CHECKPOINTS_CAP32, monsters: MONSTERS_CAP32, bosses: BOSSES_CAP32, pawn: PAWN_SVG_CAP32, theme: {"prefix": "s.", "titleHTML": "👽 公司清盤 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING UP · RANDOM THEME · CAP. 32</span>", "titleDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "公司寶藏", "progressWord": "探索", "reviewJourney": "探索途中", "playerEmoji": "🛸", "playerAvatarEmoji": "👽", "startEmoji": "👽", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "299 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "299 題隨機出。用數字／字母磚砌 section 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🛸", "pauseTitle": "喺飛碟入面休息緊…", "pauseDesc": "進度保留，準備好就繼續探索！", "pauseBtnText": "▶️ 繼續探索（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "探索完成！", "completeDesc": "完成晒 299 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新探索", "qHint": "🧩 呢條文係 section 幾？撳磚砌返個編號出嚟，答啱寵物會探索前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿殖民地小路探索前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達總督府！", "fbChest": "寶箱開喇！", "finishedTitle": "總督府 — 探索完成！", "finishedGuardian": "外星殖民地總督已經為你頒獎，10 件公司寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續探索 →", "browseTitle": "📖 條文總覽 — 全部 299 條", "browseSub": "全部 299 條，按 Part／Division 分組。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：petition / 177 / liquidator", "footerText": "題庫：《公司（清盤及雜項條文）條例》第 32 章（299 條，廢除條文同附表不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.8.2"} },
+  cap32h:{ data: DATA_CAP32H, thresholds: THRESHOLDS_CAP32H, checkpoints: CHECKPOINTS_CAP32H, monsters: MONSTERS_CAP32H, bosses: BOSSES_CAP32H, pawn: PAWN_SVG_CAP32H, theme: {"prefix": "r.", "titleHTML": "⚙️ 公司（清盤）規則 · 🎲 隨機主題大冒險<span class=\"en\">COMPANIES WINDING-UP RULES · RANDOM THEME · CAP. 32H</span>", "titleDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "天空城寶藏", "progressWord": "登城", "reviewJourney": "登城途中", "playerEmoji": "⚙️", "playerAvatarEmoji": "🧑‍✈️", "startEmoji": "⚙️", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "225 題隨機出，每題一隻怪獸（1–3 血，後期多啲血；每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，前期多數 1 滴、後期多啲血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "225 題隨機出。用數字／字母磚砌 rule 編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🎩", "pauseTitle": "喺天空城茶座休息緊…", "pauseDesc": "進度保留，準備好就繼續登城！", "pauseBtnText": "▶️ 繼續登城（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "登城完成！", "completeDesc": "完成晒 225 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新登城", "qHint": "🧩 呢條規則係 rule 幾？撳磚砌返個編號出嚟，答啱寵物會沿齒輪橋登前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿齒輪橋登前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達天空城主塔！", "fbChest": "寶箱開喇！", "finishedTitle": "天空城主塔 — 登城完成！", "finishedGuardian": "幻彩齒輪精靈女王已經打開主塔大門，10 件天空城寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續登城 →", "browseTitle": "📖 規則總覽 — 全部 225 條", "browseSub": "全部 225 條規則，按分組排列。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋規則名稱、編號，例如：petition / 79 / proof", "footerText": "題庫：《公司（清盤）規則》第 32H 章（225 條，廢除條文同附表表格不包括），律政司電子版香港法例 2025-07-14 版本。進度存喺呢部裝置嘅瀏覽器。· v5.8.2"} },
+  cap32d:{ data: DATA_CAP32D, thresholds: THRESHOLDS_CAP32D, checkpoints: CHECKPOINTS_CAP32D, monsters: MONSTERS_CAP32D, bosses: BOSSES_CAP32D, pawn: PAWN_SVG_CAP32D, theme: {"prefix": "Cap. 32", "titleHTML": "🤖 董事取消資格 · 🎲 隨機主題大冒險<span class=\"en\">DIRECTORS DISQUALIFICATION · RANDOM THEME · CAP. 32I / 32J / 32K</span>", "titleDesc": "17 題隨機出（Cap. 32I 4 條 + 32J 3 條 + 32K 10 條），每題一隻怪獸（1–3 血）。答啱扣怪獸血、賺經驗升 Lv，打敗先換下一隻；答錯扣 1 滴血，即睇正確答案。", "mapTitle": "🗺️ 冒險地圖", "treasureWord": "廢土寶藏", "progressWord": "闖廢土", "reviewJourney": "闖廢土途中", "playerEmoji": "🤖", "playerAvatarEmoji": "🦾", "startEmoji": "🤖", "startTitle": "準備好未？🎲 今局隨機主題", "startDesc": "17 題隨機出，嚟自 Cap. 32I／32J／32K，題目會標明邊一章（每答啱 10 題打 5 血 Boss）。答啱扣怪獸血、行前一步，打敗先換下一隻；答錯扣 1 滴血（共 10 滴，唔限時），即睇正確答案。去到 checkpoint 開寶箱！", "startBtnText": "▶️ 開始冒險（🎲 隨機主題 · 🧩 砌編號）", "startResetText": "↺ 重新開始", "howto": [["👾 每題一隻怪獸", "普通怪獸 1–3 滴血，✨ 稀有怪 3 滴。答啱扣怪獸血，打敗先換下一隻；答錯扣你 1 滴，怪獸留低再戰。"], ["🐾 寵物主角", "你揀嘅屬性寵物就係主角，做 quiz 賺經驗升 Lv，Lv.15／30／45／60 進化，階段越高越大隻。"], ["🧩 隨機砌編號", "17 題隨機出，嚟自 Cap. 32I／32J／32K 三份法例，題目會標明邊一章。用數字磚砌編號，唔使打字。"], ["🏰 10 個 Checkpoint", "每到一個開寶箱，集齊 10 個寶藏完成冒險。"], ["🩸 回合制血條", "唔限時。你有 10 滴血：答啱 +1 分，答錯扣 1 滴，扣晒 Game Over。音樂／音效可分別開關。"]], "pauseEmoji": "🏕️", "pauseTitle": "喺廢土營地休息緊…", "pauseDesc": "進度保留，準備好就繼續闖廢土！", "pauseBtnText": "▶️ 繼續闖廢土（🧩 砌編號）", "completeEmoji": "🏆", "completeTitle": "闖廢土完成！", "completeDesc": "完成晒 17 題！錯題可喺下面溫習。", "completeResetText": "🔁 重新闖廢土", "qHint": "🧩 呢條係幾號？撳磚砌返個編號出嚟，答啱寵物會闖廢土前一步 🐾", "hurtLine": "寵物受傷喇", "fbStep": "沿霓虹廢街行前一步 +1 分", "fbFinal": "最後一步都行埋喇 — 抵達全息龍巢！", "fbChest": "寶箱開喇！", "finishedTitle": "全息龍巢 — 闖廢土完成！", "finishedGuardian": "幻彩全息龍王已經打開龍巢，10 件廢土寶藏全部到手 👑", "cpDoneLabel": "✅ 已開寶箱", "treasureHeading": "寶箱開啟！Checkpoint 通過！", "treasureBtnText": "收好寶藏，繼續闖廢土 →", "browseTitle": "📖 條文總覽 — 全部 17 條", "browseSub": "Cap. 32I（4 條）＋32J（3 條）＋32K（10 條），按章節分組，每條標明章節。撳「📖 睇法例原文」睇原文同白話解釋，可揀中英對照／中文／英文。新課題暫時未有口訣（Cue）。", "browsePlaceholder": "🔍 搜尋條文名稱、編號，例如：32I / disqualification / 報告", "footerText": "題庫：《公司（取消資格令）規例》第 32I 章（4 條，2018-07-30 版本）、《公司（董事行為操守報告）規例》第 32J 章（3 條，2025-05-23 版本）及《公司（董事資格的取消）法律程序規則》第 32K 章（10 條，2019-04-11 版本），律政司電子版香港法例，附表表格不包括。進度存喺呢部裝置嘅瀏覽器。· v5.8.2"} }
 };
 
 /* ===== v4.0.1: six topics, two portals （個人破產 / 公司清盤） ===== */
@@ -9411,7 +9450,7 @@ var STATES = {};
 var browseFromHome = false;
 var GENERIC_TITLE_HTML = '⚖️ 破產及公司清盤大冒險<span class="en">BANKRUPTCY &amp; COMPANIES WINDING UP · CAP. 6 SERIES + CAP. 32 SERIES</span>';
 var GENERIC_TITLE_DESC = "同你嘅屬性寵物一齊冒險：👤 個人破產（Cap. 6／6A／6E）｜🏢 公司清盤（Cap. 32／32H／32I·J·K），🎨 每局開波前揀主題（18 個＋🎲隨機）。答題賺經驗，升 Lv 進化。";
-var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.7.5";
+var GENERIC_FOOTER = "題庫：👤 個人破產《破產條例》第 6 章（189 條）、《破產規則》第 6A 章（266 條）、《債權證明規則》第 6E 章（27 條）；🏢 公司清盤《公司（清盤及雜項條文）條例》第 32 章（299 條）、《公司（清盤）規則》第 32H 章（225 條）、董事取消資格第 32I／32J／32K 章（17 條），共 1,023 條。律政司電子版香港法例（Cap. 6／6A／32／32H：2025-07-14 版本；Cap. 6E：2023-12-29；Cap. 32I：2018-07-30；Cap. 32J：2025-05-23；Cap. 32K：2019-04-11；廢除條文同附表／表格不包括，Cap. 32C 費用不包括）。進度存喺呢部裝置嘅瀏覽器。· 破產及公司清盤法例大冒險 v5.8.2";
 function freshState(){
   return { started:false, playing:false, queue:[], qPos:0, score:0, wrong:[], answered:false, blood:10, maxBlood:10, monsterHp:1, monsterMaxHp:1, lastBossHeal:0, currentQ:null, lastYours:"", finished:false, pendingTreasure:-1, pendingAllDone:false, streak:0, bestStreak:0, walking:false, feedbackQ:null, treasureShown:false, currentMonster:null, lastMonsterIdx:-1, monsterDeck:null, monsterDeckTheme:"", lastBossIdx:-1, bossDeck:null, bossDeckTheme:"", lastTrainMonsterIdx:-1, trainMonsterDeck:null, trainMonsterDeckTheme:"", monsterAlive:false, monsterFresh:false,
     boss:null, pendingBoss:-1, bossQMode:false, finalBossDone:false, bonus:0, energy:0, ultArmed:false, monsterElement:"", monsterRare:false, pendingTreasureChoice:false, bossJustDefeated:-1, bossJustDefeatedTreasure:-2, bossBonusFlash:false, battleMsg:"", bossSeq:0, nextBossAt:10, pendingBossTreasure:false, gameOver:false, gameOverPending:false, gameOverMonsterName:"", gameOverWasBoss:false, skills:{ fireArmed:false, fireCd:0, shieldArmed:false, shieldCd:0 },
@@ -9485,6 +9524,44 @@ function mapNodeName(themeKey, node, nodes){
   if(!a) return "冒險小徑";
   if(nodes && node >= nodes - 1) return a[4];
   return a[Math.max(0, Math.min(node, 3))];
+}
+/* v5.8.0: 每個地點一張專屬場景圖（assets/battle2d/node-<主題>-<1-5>.webp，
+   18 主題 × 5 地點 = 90 張，同 MAP_NODE_NAMES 一一對應）。地圖上面做
+   圓形小圖示，入嗰格打嗰陣做全屏戰鬥背景＋主題介紹＋過關卡背景。
+   區入面唔夠 5 格嗰陣，尾格照用第 5 張（Boss 場景），同命名一致。 */
+function mapNodeSlot(node, nodes){
+  if(nodes && node >= nodes - 1) return 4;
+  return Math.max(0, Math.min(node, 3));
+}
+function mapNodeBg(themeKey, node, nodes){
+  return "assets/battle2d/node-" + themeKey + "-" + (mapNodeSlot(node, nodes) + 1) + ".webp";
+}
+var NODE_BG_URL = "";
+/* Point the battle background at the current map node's own scene,
+   or clear it for every other mode (main / scenario / training /
+   challenge / 今日溫習 keep the theme background). Called from
+   applyRunTheme and showState("play") so every battle entry —
+   start, resume, pause theme-swap, training exit — lands right. */
+function syncNodeBattleBg(){
+  if(!document.body) return;
+  var url = "";
+  try{
+    if(typeof G !== "undefined" && G && G.mode === "map" && !G.trainMode &&
+       !document.body.classList.contains("is-scenario") &&
+       G.mapRegion >= 0 && G.mapNode >= 0 && typeof mapCapPeek === "function"){
+      var cs = mapCapPeek(TOPIC);
+      var reg = cs && cs.regions[G.mapRegion];
+      if(reg) url = mapNodeBg(reg.theme, G.mapNode, mapLayout(TOPIC)[G.mapRegion]);
+    }
+  }catch(err){ url = ""; }
+  NODE_BG_URL = url;
+  if(url){
+    document.body.style.setProperty("--node-bg", "url(" + url + ")");
+    document.body.classList.add("has-node-bg");
+  }else{
+    document.body.classList.remove("has-node-bg");
+    document.body.style.removeProperty("--node-bg");
+  }
 }
 var RUN_THEME = null;
 function themePoolEntry(key){
@@ -9722,6 +9799,7 @@ function applyRunTheme(){
   var sl0 = $("sceneLayer");
   if(sl0 && typeof defaultSceneSVG === "function") sl0.innerHTML = defaultSceneSVG();
   if(typeof buildAmbient === "function") buildAmbient();
+  syncNodeBattleBg(); /* v5.8.0: map node scene bg / clear elsewhere */
 }
 function themeHeadingPrefix(){
   var e = RUN_THEME ? themePoolEntry(RUN_THEME) : null;
@@ -9861,7 +9939,9 @@ function showThemeIntro(sub){
   var e = runThemeEntry(), el = $("themeIntro");
   if(!e || !el) return;
   var bg = $("themeIntroBg");
-  if(bg) bg.style.backgroundImage = "url(" + e.bg + ")";
+  /* v5.8.0: 入地圖地點嗰陣，介紹畫面都用嗰個地點嘅場景圖 */
+  if(bg) bg.style.backgroundImage = "url(" +
+    ((document.body && document.body.classList.contains("has-node-bg") && NODE_BG_URL) ? NODE_BG_URL : e.bg) + ")";
   setText("themeIntroName", e.icon + " " + e.name);
   setText("themeIntroSub", sub || "");
   var peek = $("themeIntroPeek");
@@ -9943,7 +10023,7 @@ function applyChrome(){
   var hb = $("howtoBox");
   if(hb) hb.innerHTML = THEME.howto.map(function(h){ return "<div><b>" + h[0] + "</b>" + h[1] + "</div>"; }).join("") +
     "<div><b>👑 Boss 戰</b>每答啱 10 題打 Boss（5 滴血，護盾／再生／弱點機制）。打低 +5 分、回 2 滴血，兼有寶藏三揀一。短局打到尾都未打低 Boss 會加時打完先結算。</div>" +
-    "<div><b>🗺️ 地圖闖關</b>喺課題卡撳「🗺️ 地圖闖關」入嗰個 Cap 嘅專屬地圖，淨玩嗰個 Cap，題目隨機唔重覆。每區 5 個地點、每個地點 10 題（區數跟總題數），主題隨機抽，清晒一區先開下一區。每個地點最後 3 題有 ⚔️ 小Boss（3 滴血）；最後地點 👑 大Boss 一階段 5 滴血，打到 0 血會 ⚡ 二段進化再打 3 滴血，寶箱獎勵加倍。答啱 9 題 3★、7 題 2★、5 題 1★ 過關，可以重玩刷高星評；清晒成個 Cap 拎大師徽章。</div>" +
+    "<div><b>🗺️ 地圖闖關</b>喺課題卡撳「🗺️ 地圖闖關」入嗰個 Cap 嘅專屬地圖，淨玩嗰個 Cap，題目隨機唔重覆。每區 5 個地點、每個地點 10 題（區數跟總題數），主題隨機抽，清晒一區先開下一區。每個地點最後 3 題有 ⚔️ 小Boss（3 滴血）；最後地點 👑 大Boss 一階段 5 滴血，打到 0 血會 ⚡ 二段進化再打 3 滴血，寶箱獎勵加倍。答啱 9 題 3★、7 題 2★、5 題 1★ 過關，可以重玩刷高星評；清晒成個 Cap 拎大師徽章。每個地點都有跟返地點名嘅專屬場景畫面：地圖上面每格係場景小圖示，入去打嗰陣成個背景都係嗰個地點。</div>" +
      "<div><b>✨ 寵物技能</b>每招有兩個解鎖方法，任一達成即解鎖：" + SKILLS.map(function(s){ return s.icon + " " + s.name + "（掌握 " + s.unlockMast + " 條，或寵物進化至第 " + s.unlockStage + " 階段）"; }).join("、") + "。撳技能掣使用。</div>" +
     "<div><b>🧩 砌磚小貼士</b>撳磚砌編號，撳格仔可拎走，「清除」重砌，砌好「提交」。</div>" +
     "<div><b>🎯🧩 錯題砌編號訓練</b>只做錯題，唔限時唔扣血。隔開答啱兩次先由錯題簿剔走。</div>" +
@@ -13504,6 +13584,10 @@ function showState(which){
      no vertical scrolling (see the body.is-playing phone CSS). */
   if(document.body){ document.body.classList.toggle("is-playing", which==="play"); document.body.classList.toggle("is-tile", which==="play"); document.body.classList.toggle("is-paused", which==="pause"); }
   if(which === "pause" && typeof refreshPauseThemeUI === "function") refreshPauseThemeUI();
+  if(which === "play" && typeof syncNodeBattleBg === "function") syncNodeBattleBg(); /* v5.8.0 */
+  if(which === "play"){ var sbb = $("sceneBackBtn"); if(sbb) sbb.setAttribute("aria-label",
+    (typeof G !== "undefined" && G && G.mode === "map" && !G.trainMode)
+      ? "返回揀關地圖（進度保留）" : "返回（暫停，進度保留）"); } /* v5.8.1 */
   updateMusicPlayback();
   var qcc = $("questCard"); if(qcc && !reducedMotion()){ qcc.classList.remove("card-flip-in"); void qcc.offsetWidth; qcc.classList.add("card-flip-in"); }
   if(typeof mapSyncResultBtns === "function") mapSyncResultBtns(which);
@@ -14610,8 +14694,14 @@ function exitTraining(){
   renderWrong();
   window.scrollTo(0, 0);
 }
-function playPauseOrExit(){
+function playPauseOrExit(fromArrow){
   if(G.trainMode){ exitTraining(); return; }
+  /* v5.8.1: 闖關模式撳左上角返回箭嘴，直接返去揀關地圖（嗰區
+     嘅地點版面，進度保留，撳返嗰格可以繼續）；下面個暫停掣
+     照舊去暫停頁。 */
+  if(fromArrow && G.mode === "map" && typeof exitMapRunToMap === "function"){
+    exitMapRunToMap(); return;
+  }
   pauseJourney();
 }
 function playResetOrRestartTraining(){
@@ -16511,17 +16601,17 @@ function renderMapView(){
     for(var n = 0; n < nodes; n++){
       var st = mapStars(cap, r, n), un = mapNodeUnlocked(cap, r, n);
       var isCurNode = pos && pos.region === r && pos.node === n;
-      var cls = "map-node" + (n === finalNode ? " boss" : "") +
+      var cls = "map-node has-icon" + (n === finalNode ? " boss" : "") +
         (st >= 1 ? " cleared" : un ? " current" : " locked") + (n === sel ? " sel" : "");
       var nname = mapNodeName(reg.theme, n, nodes);
       html += '<button type="button" class="' + cls + '" style="left:' + posArr[n][0] + '%;top:' + posArr[n][1] +
-        '%" onclick="mapSelectNode(' + n + ')" aria-label="' + e2.name + "「" + nname + '」' +
+        '%;background-image:url(' + mapNodeBg(reg.theme, n, nodes) + ')" onclick="mapSelectNode(' + n + ')" aria-label="' + e2.name + "「" + nname + '」' +
         (n === finalNode ? "，大 Boss 守關，有二段進化" : "，最後 3 題有小 Boss") +
 (un ? (st >= 1 ? "，已過關 " + st + " 星，可以重玩" : "，答 " + mapNodeQCount(cap, r, n) + " 題") : "，未解鎖") +
         (n === sel ? "，你揀咗呢度" : "") + '" aria-pressed="' + (n === sel) + '">'+
         '<span class="mn-name ' + (n === finalNode ? "above" : posArr[n][0] <= 48 ? "side-r" : "side-l") +
         '" aria-hidden="true">' + nname + '</span>' +
-        (n === finalNode ? '<span class="mn-bosslab"><span class="mn-crown" aria-hidden="true">👑</span><b>' + (n + 1) + '</b></span>' : (n + 1)) +
+        (n === finalNode ? '<span class="mn-bosslab"><span class="mn-crown" aria-hidden="true">👑</span><b>' + (n + 1) + '</b></span>' : '<span class="mn-num" aria-hidden="true">' + (n + 1) + '</span>') +
         (n < finalNode ? '<span class="mn-mini" aria-hidden="true" title="尾段小Boss">👹</span>' : "") +
         (un ? "" : '<span class="mn-lock" aria-hidden="true">🔒</span>') +
         (st >= 1 ? '<span class="mn-stars" aria-hidden="true">' + mapStarsHTML(st) + '</span>' : "") +
@@ -16608,8 +16698,16 @@ function exitMapRunToMap(){
   G.playing = false;
   hideThemeIntro();
   saveAll();
-  openMap(mapCap || TOPIC);
-  if(G.mapRegion >= 0) mapOpenRegion(G.mapRegion);
+  openMap(TOPIC);
+  if(G.mapRegion >= 0){
+    mapOpenRegion(G.mapRegion);
+    /* v5.8.1: 揀返啱啱打緊嗰格，寵物企返嗰度，面板顯示繼續 */
+    if(G.mapNode >= 0 && mapNodeUnlocked(TOPIC, G.mapRegion, G.mapNode)){
+      mapSelNode = G.mapNode;
+      renderMapView();
+    }
+  }
+  if(typeof updateMusicPlayback === "function") updateMusicPlayback();
 }
 function mapOnRunEnd(outcome){
   var cap = TOPIC, region = G.mapRegion, node = G.mapNode;
@@ -16679,7 +16777,8 @@ function showMapClear(res){
   var nextName = next ? mapNodeName(nextTheme, next.node, mapLayout(cap)[next.region]) : "";
   var sign = next ? (next.region === res.region ? "「" + nextName + "」"
                     : themePoolEntry(nextTheme).name + "「" + nextName + "」") : "🏆 制霸";
-  ov.innerHTML = '<div class="map-clear-card" style="background-image:url(' + e.bg + ')">' +
+  ov.innerHTML = '<div class="map-clear-card" style="background-image:url(' +
+    mapNodeBg(cs.regions[res.region].theme, res.node, nodes) + ')">' +
     '<div class="map-clear-inner">' +
     '<div class="map-clear-banner">' + (cleared ? "🎉 過關！" : res.outcome === "gameover" ? "🩸 未過關" : "💪 差少少") + '</div>' +
     '<div class="map-clear-stars" role="img" aria-label="今關星評 ' + res.stars + ' 星">' +
